@@ -2717,12 +2717,13 @@ fieldset {
   display: contents;
 }
 
-/* Mobile (< 58rem) : photo bien dégagée en haut avec titre en bas, puis vignettes, puis formulaire */
+/* Petit mobile (< 40rem / 640px) : photo 100 % dégagée en haut, vignettes, texte hors-photo, puis formulaire */
 .hero-media-frame {
   position: relative;
   grid-row: 1;
   grid-column: 1;
-  min-block-size: clamp(21rem, 56vw, 27rem);
+  aspect-ratio: 4 / 3;
+  min-block-size: 14rem;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--bg-forest-deep);
@@ -2742,22 +2743,13 @@ fieldset {
 .hero-stage-scrim {
   position: absolute;
   inset: 0;
+  opacity: 0;
   background: linear-gradient(
     180deg,
     rgb(15 44 51 / 0.14) 0%,
     rgb(15 44 51 / 0.45) 45%,
     rgb(15 44 51 / 0.86) 100%
   );
-}
-
-.hero-stage-copy {
-  position: relative;
-  z-index: 2;
-  grid-row: 1;
-  grid-column: 1;
-  align-self: end;
-  padding: clamp(1.15rem, 4vw, 1.85rem);
-  color: var(--text-on-dark);
 }
 
 .hero-thumbs-overlap {
@@ -2774,13 +2766,80 @@ fieldset {
 }
 
 .hero-thumb-card {
-  flex: 0 0 11.5rem;
+  flex: 0 0 11rem;
   scroll-snap-align: start;
 }
 
-.hero-glass-card {
+.hero-stage-copy {
+  position: relative;
+  z-index: 2;
   grid-row: 3;
   grid-column: 1;
+  padding: 0.25rem 0;
+  color: var(--text-primary);
+}
+
+@media (max-width: 39.99rem) {
+  .hero-stage-copy h1 {
+    color: var(--text-primary);
+    text-shadow: none;
+    font-size: clamp(1.75rem, 6.5vw, 2.25rem);
+  }
+
+  .hero-stage-subline {
+    color: var(--bg-forest);
+  }
+
+  .hero-badge-pill {
+    background-color: var(--accent-sage-soft);
+    border-color: var(--border-celadon);
+    color: var(--bg-forest);
+  }
+
+  .hero-host-pill {
+    background-color: var(--bg-sand);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+  }
+}
+
+.hero-glass-card {
+  grid-row: 4;
+  grid-column: 1;
+}
+
+/* Tablette (40rem à 57.99rem / 640px à 927px) : texte sur photo avec marge haute anti-collision + 3 vignettes pleine largeur */
+@media (min-width: 40rem) and (max-width: 57.99rem) {
+  .hero-media-frame {
+    aspect-ratio: auto;
+    min-block-size: clamp(23rem, 52vw, 28rem);
+  }
+
+  .hero-stage-scrim {
+    opacity: 1;
+  }
+
+  .hero-stage-copy {
+    grid-row: 1;
+    align-self: end;
+    padding: 4.5rem 1.75rem 1.75rem;
+    color: var(--text-on-dark);
+  }
+
+  .hero-thumbs-overlap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    overflow: visible;
+  }
+
+  .hero-thumb-card {
+    flex: none;
+  }
+
+  .hero-glass-card {
+    grid-row: 3;
+  }
 }
 
 /* Desktop (>= 58rem) : scène plein cadre unifiée + glassmorphism à droite + 3 vignettes en chevauchement */
@@ -2806,6 +2865,7 @@ fieldset {
   .hero-media-frame {
     position: absolute;
     inset: 0;
+    aspect-ratio: auto;
     min-block-size: 0;
     border-radius: 0;
     box-shadow: none;
@@ -2814,6 +2874,7 @@ fieldset {
   }
 
   .hero-stage-scrim {
+    opacity: 1;
     background: linear-gradient(
       105deg,
       rgb(15 44 51 / 0.80) 0%,
@@ -2827,6 +2888,7 @@ fieldset {
     grid-column: auto;
     align-self: center;
     padding: 0;
+    color: var(--text-on-dark);
   }
 
   .hero-glass-card {
@@ -3274,4 +3336,13 @@ fieldset {
 
 .is-zoomable {
   cursor: zoom-in;
+}
+
+/* Blocage du scroll arrière-plan lorsqu'une modale <dialog> est ouverte */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.hero-lightbox {
+  overscroll-behavior: contain;
 }
