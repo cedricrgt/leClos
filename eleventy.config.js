@@ -1,4 +1,9 @@
+import { HtmlBasePlugin } from "@11ty/eleventy";
+
 export default function (eleventyConfig) {
+  // Préfixage automatique des URLs HTML si --pathprefix est utilisé (ex. GitHub Pages /leClos/)
+  eleventyConfig.addPlugin(HtmlBasePlugin);
+
   // Assets statiques copiés tels quels dans dist/
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/api": "api" });
