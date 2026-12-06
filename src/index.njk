@@ -4,7 +4,7 @@ title: "Gîtes de charme 4★ proche Caen & Plages D-Day | Le Clos"
 description: "3 gîtes 4★ indépendants à Baron-sur-Odon, 10 min de Caen et 25 min des Plages du Débarquement : Le Ranch (4 pers.), L'Écrin (4 pers.) et Le Cottage (9 pers.)."
 ogTitle: "Le Clos de Baron-sur-Odon — Trois gîtes de charme 4★ en Normandie"
 ogDescription: "Le Ranch, L'Écrin et Le Cottage aux portes de Caen et des plages du Débarquement. Accueil par Stéphanie & Cyril (9,7/10 Booking, 4,8/5 Google)."
-ogImage: "/assets/photos/le-cottage/gite-le-cottage-05.webp"
+ogImage: "/assets/photos/hero.webp"
 permalink: "/index.html"
 ---
 
@@ -78,29 +78,46 @@ permalink: "/index.html"
 </script>
 {% endblock %}
 
-<!-- 1. HERO -->
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <span class="eyebrow">★ ★ ★ ★ Manoir du XVIIIe · {{ site.ratings.bookingScore }} Booking.com (Accueil {{ site.ratings.bookingWelcome }}) &amp; {{ site.ratings.googleScore }} Google</span>
-      <h1 id="contenu-principal" tabindex="-1">Gîtes de charme 4★ à Baron-sur-Odon, proche Caen et Plages du Débarquement</h1>
-      <p class="hero-subline">Trois maisons de charme, entre pierres normandes, forêt et chevaux.</p>
-      <p class="hero-lead">
-        À 10 minutes de Caen et 25 minutes des plages du Débarquement, choisissez la maison adaptée à votre séjour : <strong>Le Ranch</strong> de plain-pied (4 pers.), <strong>L'Écrin</strong> 2 chambres (4 pers.) ou <strong>Le Cottage</strong> avec balnéo et babyfoot (9 pers., ou jusqu'à 15 pers. en réunissant le Clos).
-      </p>
-
-      <div class="host-welcome-chip">
-        <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/07/cyril-steph-768x1024.jpg"
-             alt="Stéphanie et Cyril, vos hôtes au Clos de Baron-sur-Odon"
-             width="104" height="104">
-        <p>
-          <strong>Accueillis en personne par Stéphanie &amp; Cyril (note Accueil 10/10).</strong> En réservant ici en direct, vous bénéficiez du meilleur tarif garanti sans commission plateforme.
-        </p>
+<!-- 1. HERO IMMERSIF (Photo plein cadre, Glassmorphism & 3 vignettes d'ambiance) -->
+{% set heroMainDim = photosMeta['/assets/photos/hero.webp'] %}
+{% set thumb2Dim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-01.webp'] %}
+{% set thumb3Dim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-02.webp'] %}
+<section class="hero-immersive">
+  <div class="container hero-stage-shell">
+    <div class="hero-stage">
+      <!-- Cadre image + scrim (mobile : bannière dédiée en haut ; desktop : fond plein cadre) -->
+      <div class="hero-media-frame">
+        <img class="hero-stage-img"
+             data-hero-main-img
+             src="/assets/photos/hero.webp"
+             alt="Le Clos de Baron-sur-Odon : domaine normand du XVIIIe siècle et ses gîtes de charme 4 étoiles"
+             fetchpriority="high"
+             width="{{ heroMainDim.width or 1014 }}" height="{{ heroMainDim.height or 768 }}">
+        <div class="hero-stage-scrim" aria-hidden="true"></div>
       </div>
 
-      <search aria-label="Vérification rapide des disponibilités">
-        <form class="quick-book-bar" action="/reservation/" method="get">
-          <div class="quick-book-grid">
+      <div class="hero-stage-copy">
+        <span class="hero-badge-pill">★ ★ ★ ★ 4 étoiles · {{ site.ratings.bookingScore }} Booking (Accueil {{ site.ratings.bookingWelcome }}) · {{ site.ratings.googleScore }} Google</span>
+        <h1 id="contenu-principal" tabindex="-1">Gîtes de charme 4★ à Baron-sur-Odon, proche Caen et Plages du Débarquement</h1>
+        <p class="hero-stage-subline">Trois maisons de charme, entre pierres normandes, forêt et chevaux.</p>
+
+        <div class="hero-host-pill">
+          <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/07/cyril-steph-768x1024.jpg"
+               alt="Stéphanie et Cyril, vos hôtes au Clos de Baron-sur-Odon"
+               width="88" height="88">
+          <span><strong>Accueillis par Stéphanie &amp; Cyril</strong> · Meilleur tarif direct garanti sans commission</span>
+        </div>
+      </div>
+
+      <!-- Bandeau de réservation (mobile : sous la photo & vignettes ; desktop : glassmorphism à droite) -->
+      <search class="hero-glass-card" aria-label="Vérification rapide des disponibilités">
+        <form action="/reservation/" method="get">
+          <div class="hero-glass-head">
+            <strong>Réserver en direct</strong>
+            <span>Dès 145 € / nuit · -10 à -15 % vs OTA</span>
+          </div>
+
+          <div class="hero-glass-fields">
             <div class="field">
               <label for="quick-checkin">Arrivée</label>
               <input type="date" id="quick-checkin" name="checkin" value="2027-05-14">
@@ -109,60 +126,71 @@ permalink: "/index.html"
               <label for="quick-checkout">Départ</label>
               <input type="date" id="quick-checkout" name="checkout" value="2027-05-17">
             </div>
-            <div class="field">
+            <div class="field hero-glass-full">
               <label for="quick-guests">Gîte souhaité</label>
               <select id="quick-guests" name="unit">
-                <option value="140" selected>Le Cottage (9 pers. max)</option>
-                <option value="55">Le Ranch (4 pers. max)</option>
-                <option value="65">L'Écrin (4 pers. max)</option>
+                <option value="140" selected>Le Cottage (140 m² · 9 pers. max)</option>
+                <option value="55">Le Ranch (55 m² · plain-pied · 4 pers.)</option>
+                <option value="65">L'Écrin (65 m² · 2 chambres · 4 pers.)</option>
               </select>
             </div>
-            <button type="submit" class="btn btn-forest quick-book-submit">Voir le tarif direct</button>
           </div>
-          <ul class="quick-reassurance" role="list">
-            <li>✓ <strong>Dès 145 € / nuit</strong> meilleur tarif direct</li>
+
+          <button type="submit" class="btn btn-forest" style="inline-size:100%;margin-block-start:0.9rem;">
+            Voir les disponibilités &amp; tarifs directs
+          </button>
+
+          <ul class="hero-glass-reassurance" role="list">
             <li>✓ Annulation gratuite J-14</li>
-            <li>✓ Courses E.Leclerc Drive rangées gratuitement</li>
+            <li>✓ Courses Drive rangées offertes</li>
           </ul>
         </form>
       </search>
     </div>
 
-    {% set heroDim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-05.webp'] %}
-    {% set floatDim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-01.webp'] %}
-    <div class="hero-visual">
-      <figure class="hero-frame">
-        <img src="/assets/photos/le-cottage/gite-le-cottage-05.webp"
-             alt="Façade en pierre de Caen, toit d'ardoise et terrasse ensoleillée du Clos de Baron-sur-Odon"
-             fetchpriority="high"
-             width="{{ heroDim.width or 1199 }}" height="{{ heroDim.height or 800 }}">
-      </figure>
-
-      <div class="hero-floating-card">
-        <img src="/assets/photos/le-cottage/gite-le-cottage-01.webp"
-             alt="Terrasse dressée face aux paddocks des chevaux à Baron-sur-Odon"
+    <!-- 3 vignettes (mobile : carrousel horizontal confortable ; desktop : chevauchement bas du Hero) -->
+    <div class="hero-thumbs-overlap" role="group" aria-label="Choisir la photographie principale du domaine">
+      <button type="button"
+              class="hero-thumb-card"
+              data-hero-thumb
+              data-img-path="assets/photos/hero.webp"
+              data-img-alt="Le Clos de Baron-sur-Odon : domaine normand du XVIIIe siècle et ses gîtes de charme 4 étoiles"
+              aria-pressed="true">
+        <img src="/assets/photos/hero.webp"
+             alt=""
+             aria-hidden="true"
              loading="lazy" decoding="async"
-             width="{{ floatDim.width or 1200 }}" height="{{ floatDim.height or 800 }}">
-        <p>
-          <strong>Terrasses privatives face aux paddocks</strong><br>
-          Déjeunez face aux chevaux des Écuries de l'Odon, à 5 minutes à pied de la rivière et des bois.
-        </p>
-      </div>
+             width="{{ heroMainDim.width or 1014 }}" height="{{ heroMainDim.height or 768 }}">
+        <span class="hero-thumb-label">Le Clos &amp; le domaine</span>
+      </button>
 
-      <div class="hero-metrics">
-        <div class="metric-box">
-          <strong>3 Gîtes 4★</strong>
-          <span>Le Ranch · L'Écrin · Le Cottage</span>
-        </div>
-        <div class="metric-box">
-          <strong>2 à 15 pers.</strong>
-          <span>En duo, famille ou tribu</span>
-        </div>
-        <div class="metric-box">
-          <strong>10 / 10</strong>
-          <span>Accueil · 62 avis vérifiés</span>
-        </div>
-      </div>
+      <button type="button"
+              class="hero-thumb-card"
+              data-hero-thumb
+              data-img-path="assets/photos/le-cottage/gite-le-cottage-01.webp"
+              data-img-alt="Terrasse privative dressée face aux chevaux des Écuries de l'Odon à Baron-sur-Odon"
+              aria-pressed="false">
+        <img src="/assets/photos/le-cottage/gite-le-cottage-01.webp"
+             alt=""
+             aria-hidden="true"
+             loading="lazy" decoding="async"
+             width="{{ thumb2Dim.width or 1200 }}" height="{{ thumb2Dim.height or 800 }}">
+        <span class="hero-thumb-label">Terrasses face aux chevaux</span>
+      </button>
+
+      <button type="button"
+              class="hero-thumb-card"
+              data-hero-thumb
+              data-img-path="assets/photos/le-cottage/gite-le-cottage-02.webp"
+              data-img-alt="Grand salon mansardé du Cottage avec espace bar, babyfoot et confort 4 étoiles"
+              aria-pressed="false">
+        <img src="/assets/photos/le-cottage/gite-le-cottage-02.webp"
+             alt=""
+             aria-hidden="true"
+             loading="lazy" decoding="async"
+             width="{{ thumb3Dim.width or 1200 }}" height="{{ thumb3Dim.height or 800 }}">
+        <span class="hero-thumb-label">Salon, balnéo &amp; babyfoot</span>
+      </button>
     </div>
   </div>
 </section>

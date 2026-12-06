@@ -50,7 +50,17 @@
         </span>
       </a>
 
-      <nav class="site-nav" aria-label="Principale">
+      <button type="button"
+              class="nav-burger"
+              aria-expanded="false"
+              aria-controls="site-nav-menu"
+              aria-label="Ouvrir le menu de navigation"
+              data-burger-trigger>
+        <span class="nav-burger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="nav-burger-text">Menu</span>
+      </button>
+
+      <nav id="site-nav-menu" class="site-nav" aria-label="Principale" data-burger-menu>
         <ul>
           <li class="nav-item-dropdown">
             <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-gites" data-dropdown-trigger>

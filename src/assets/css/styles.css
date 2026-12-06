@@ -428,15 +428,58 @@ p {
   letter-spacing: 0.02em;
 }
 
+.nav-burger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  color: var(--bg-forest);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-burger:hover {
+  background-color: var(--accent-sage-soft);
+  border-color: var(--bg-forest);
+}
+
+.nav-burger-bars {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  inline-size: 1.15rem;
+}
+
+.nav-burger-bars span {
+  display: block;
+  block-size: 2px;
+  inline-size: 100%;
+  background-color: currentColor;
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-burger[aria-expanded="true"] .nav-burger-bars span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.nav-burger[aria-expanded="true"] .nav-burger-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-burger[aria-expanded="true"] .nav-burger-bars span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
 .site-nav {
   inline-size: 100%;
   min-inline-size: 0;
-}
-
-@media (min-width: 68rem) {
-  .site-nav {
-    inline-size: auto;
-  }
 }
 
 .site-nav ul {
@@ -450,15 +493,53 @@ p {
 }
 
 @media (max-width: 67.99rem) {
-  .site-nav ul {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-block-end: 0.2rem;
-    scrollbar-width: thin;
+  .site-nav {
+    display: none;
+    padding-block: 0.85rem 0.4rem;
+    border-block-start: 1px solid var(--border-subtle);
+    margin-block-start: 0.35rem;
   }
 
-  .site-nav li {
-    flex-shrink: 0;
+  .site-nav.is-open {
+    display: block;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .site-nav a:not(.btn),
+  .site-nav .nav-dropdown-trigger {
+    inline-size: 100%;
+    justify-content: space-between;
+    padding-inline: 0.75rem;
+  }
+
+  .site-nav .nav-dropdown-menu {
+    position: static;
+    box-shadow: none;
+    border: 0;
+    background-color: var(--bg-sand);
+    margin-block: 0.25rem 0.35rem;
+    min-inline-size: 0;
+  }
+
+  .site-nav .btn-nav {
+    inline-size: 100%;
+    margin-block-start: 0.35rem;
+  }
+}
+
+@media (min-width: 68rem) {
+  .nav-burger {
+    display: none;
+  }
+
+  .site-nav {
+    inline-size: auto;
+    display: block;
   }
 }
 
@@ -2616,4 +2697,381 @@ fieldset {
 .guide-photo-duo .guide-figure img {
   aspect-ratio: 3 / 2;
   max-block-size: none;
+}
+
+/* ==========================================================================
+   12. Hero Immersif Plein Cadre + Glassmorphism + 3 Vignettes en Chevauchement
+   ========================================================================== */
+.hero-immersive {
+  padding-block: clamp(1rem, 2.5vw, 1.75rem) clamp(2rem, 4vw, 3rem);
+}
+
+.hero-stage-shell {
+  max-inline-size: 84rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.hero-stage {
+  display: contents;
+}
+
+/* Mobile (< 58rem) : photo bien dégagée en haut avec titre en bas, puis vignettes, puis formulaire */
+.hero-media-frame {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  min-block-size: clamp(21rem, 56vw, 27rem);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--bg-forest-deep);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-stage-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: opacity 0.28s ease;
+}
+
+.hero-stage-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(15 44 51 / 0.14) 0%,
+    rgb(15 44 51 / 0.45) 45%,
+    rgb(15 44 51 / 0.86) 100%
+  );
+}
+
+.hero-stage-copy {
+  position: relative;
+  z-index: 2;
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+  padding: clamp(1.15rem, 4vw, 1.85rem);
+  color: var(--text-on-dark);
+}
+
+.hero-thumbs-overlap {
+  grid-row: 2;
+  grid-column: 1;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-block: 0.2rem 0.35rem;
+  scrollbar-width: thin;
+}
+
+.hero-thumb-card {
+  flex: 0 0 11.5rem;
+  scroll-snap-align: start;
+}
+
+.hero-glass-card {
+  grid-row: 3;
+  grid-column: 1;
+}
+
+/* Desktop (>= 58rem) : scène plein cadre unifiée + glassmorphism à droite + 3 vignettes en chevauchement */
+@media (min-width: 58rem) {
+  .hero-stage-shell {
+    display: block;
+  }
+
+  .hero-stage {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-block-size: clamp(28rem, 62vh, 38rem);
+    background-color: var(--bg-forest-deep);
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: 1.2fr minmax(20rem, 25rem);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: center;
+    padding: clamp(2rem, 4vw, 3.25rem);
+    padding-block-end: clamp(3.5rem, 5vw, 4.75rem);
+  }
+
+  .hero-media-frame {
+    position: absolute;
+    inset: 0;
+    min-block-size: 0;
+    border-radius: 0;
+    box-shadow: none;
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .hero-stage-scrim {
+    background: linear-gradient(
+      105deg,
+      rgb(15 44 51 / 0.80) 0%,
+      rgb(15 44 51 / 0.42) 48%,
+      rgb(15 44 51 / 0.05) 100%
+    );
+  }
+
+  .hero-stage-copy {
+    grid-row: auto;
+    grid-column: auto;
+    align-self: center;
+    padding: 0;
+  }
+
+  .hero-glass-card {
+    position: relative;
+    z-index: 2;
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .hero-thumbs-overlap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.9rem, 2vw, 1.35rem);
+    overflow: visible;
+    max-inline-size: 56rem;
+    margin-inline: auto;
+    margin-block-start: clamp(-2.25rem, -4vw, -3.5rem);
+    padding-inline: clamp(0.5rem, 2vw, 1.5rem);
+  }
+
+  .hero-thumb-card {
+    flex: none;
+  }
+}
+
+.hero-stage-copy h1 {
+  color: #ffffff;
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  line-height: 1.08;
+  margin-block: 0.75rem 0.65rem;
+  text-shadow: 0 2px 14px rgb(15 44 51 / 0.35);
+}
+
+.hero-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background-color: rgb(15 44 51 / 0.75);
+  border: 1px solid rgb(166 203 211 / 0.5);
+  color: var(--logo-celadon-light);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-stage-subline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 600;
+  color: var(--logo-celadon-light);
+  margin-block: 0 0.85rem;
+}
+
+.hero-stage-lead {
+  color: var(--text-on-dark);
+  font-size: clamp(0.96rem, 1.2vw, 1.06rem);
+  max-inline-size: 54ch;
+  margin-block: 0 1.25rem;
+}
+
+.hero-host-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background-color: rgb(15 44 51 / 0.78);
+  border: 1px solid rgb(250 247 242 / 0.15);
+  color: var(--text-on-dark);
+  font-size: 0.86rem;
+}
+
+.hero-host-pill img {
+  inline-size: 2.35rem;
+  block-size: 2.35rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid var(--logo-celadon-light);
+  flex-shrink: 0;
+}
+
+/* Carte de réservation Glassmorphism (verre transparent au repos, densifié à 0.96 au survol/focus) */
+.hero-glass-card {
+  background-color: rgb(255 255 255 / 0.48);
+  backdrop-filter: blur(2px) saturate(100%);
+  -webkit-backdrop-filter: blur(2px) saturate(100%);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.22), 0 2px 45px -15px rgb(15 44 51 / 0.42);
+  color: var(--bg-forest-deep);
+  transition: background-color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.hero-glass-card label,
+.hero-glass-card .hero-glass-head strong,
+.hero-glass-card .hero-glass-head span,
+.hero-glass-card .hero-glass-reassurance {
+  color: var(--bg-forest-deep);
+  text-shadow: 0 1px 8px rgb(255 255 255 / 0.65);
+}
+
+.hero-glass-card :is(input, select) {
+  background-color: rgb(255 255 255 / 0.58);
+  border-color: rgb(15 44 51 / 0.45);
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.hero-glass-card:hover,
+.hero-glass-card:focus-within {
+  background-color: rgb(250 247 242 / 0.96);
+  border-color: #ffffff;
+  box-shadow: inset 0 1px 0 #ffffff, 0 24px 55px -15px rgb(15 44 51 / 0.55);
+}
+
+.hero-glass-card:hover :is(input, select),
+.hero-glass-card:focus-within :is(input, select) {
+  background-color: #ffffff;
+  border-color: var(--border-input);
+}
+
+.hero-glass-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin-block-end: 0.9rem;
+  padding-block-end: 0.65rem;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.hero-glass-head strong {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--bg-forest);
+}
+
+.hero-glass-head span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-cognac);
+}
+
+.hero-glass-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.hero-glass-full {
+  grid-column: 1 / -1;
+}
+
+.hero-glass-reassurance {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 57.99rem) {
+  .hero-glass-card {
+    background-color: var(--bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--border-subtle);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .hero-glass-card :is(input, select) {
+    background-color: var(--bg-surface);
+    border-color: var(--border-input);
+  }
+}
+
+.hero-thumb-card {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 3px solid var(--bg-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-forest-deep);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  aspect-ratio: 16 / 10;
+  text-align: start;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-thumb-card img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-thumb-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgb(15 44 51 / 0.85) 100%);
+  pointer-events: none;
+}
+
+.hero-thumb-label {
+  position: absolute;
+  inset-inline: 0.65rem;
+  inset-block-end: 0.5rem;
+  z-index: 1;
+  color: #ffffff;
+  font-size: clamp(0.72rem, 1.2vw, 0.88rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero-thumb-card:hover {
+  transform: translateY(-3px);
+}
+
+.hero-thumb-card[aria-pressed="true"] {
+  border-color: var(--logo-celadon-light);
+  box-shadow: 0 0 0 3px var(--bg-forest), var(--shadow-card);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage-img,
+  .hero-glass-card,
+  .hero-thumb-card {
+    transition: none;
+  }
+  .hero-thumb-card:hover {
+    transform: none;
+  }
 }
