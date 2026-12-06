@@ -2717,13 +2717,12 @@ fieldset {
   display: contents;
 }
 
-/* Petit mobile (< 40rem / 640px) : photo 100 % dégagée en haut, vignettes, texte hors-photo, puis formulaire */
+/* Petit mobile (< 40rem / 640px) : 2/3 haut photo libre, H1 seul en bas sur dégradé doux, puis vignettes, puis puce hôtes, puis formulaire */
 .hero-media-frame {
   position: relative;
   grid-row: 1;
   grid-column: 1;
-  aspect-ratio: 4 / 3;
-  min-block-size: 14rem;
+  min-block-size: clamp(19rem, 62vw, 24rem);
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--bg-forest-deep);
@@ -2743,13 +2742,27 @@ fieldset {
 .hero-stage-scrim {
   position: absolute;
   inset: 0;
-  opacity: 0;
+  opacity: 1;
   background: linear-gradient(
     180deg,
-    rgb(15 44 51 / 0.14) 0%,
-    rgb(15 44 51 / 0.45) 45%,
+    rgb(15 44 51 / 0) 0%,
+    rgb(15 44 51 / 0.08) 42%,
     rgb(15 44 51 / 0.86) 100%
   );
+}
+
+.hero-left-col {
+  display: contents;
+}
+
+.hero-stage-copy {
+  position: relative;
+  z-index: 2;
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+  padding: 4.75rem 1.15rem 1.15rem;
+  color: var(--text-on-dark);
 }
 
 .hero-thumbs-overlap {
@@ -2770,36 +2783,25 @@ fieldset {
   scroll-snap-align: start;
 }
 
-.hero-stage-copy {
-  position: relative;
-  z-index: 2;
-  grid-row: 3;
-  grid-column: 1;
-  padding: 0.25rem 0;
-  color: var(--text-primary);
-}
-
 @media (max-width: 39.99rem) {
-  .hero-stage-copy h1 {
-    color: var(--text-primary);
-    text-shadow: none;
-    font-size: clamp(1.75rem, 6.5vw, 2.25rem);
-  }
-
+  .hero-badge-pill,
   .hero-stage-subline {
-    color: var(--bg-forest);
+    display: none;
   }
 
-  .hero-badge-pill {
-    background-color: var(--accent-sage-soft);
-    border-color: var(--border-celadon);
-    color: var(--bg-forest);
+  .hero-stage-copy h1 {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+    margin: 0;
   }
 
   .hero-host-pill {
+    grid-row: 3;
+    grid-column: 1;
     background-color: var(--bg-sand);
     border-color: var(--border-subtle);
     color: var(--text-primary);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.9rem;
   }
 }
 
@@ -2808,22 +2810,35 @@ fieldset {
   grid-column: 1;
 }
 
-/* Tablette (40rem à 57.99rem / 640px à 927px) : texte sur photo avec marge haute anti-collision + 3 vignettes pleine largeur */
+/* Tablette (40rem à 57.99rem / 640px à 927px) : texte + puce hôtes sur photo avec marge haute anti-collision + 3 vignettes pleine largeur */
 @media (min-width: 40rem) and (max-width: 57.99rem) {
   .hero-media-frame {
-    aspect-ratio: auto;
     min-block-size: clamp(23rem, 52vw, 28rem);
   }
 
   .hero-stage-scrim {
-    opacity: 1;
+    background: linear-gradient(
+      180deg,
+      rgb(15 44 51 / 0.14) 0%,
+      rgb(15 44 51 / 0.45) 45%,
+      rgb(15 44 51 / 0.86) 100%
+    );
+  }
+
+  .hero-left-col {
+    display: block;
+    position: relative;
+    z-index: 2;
+    grid-row: 1;
+    grid-column: 1;
+    align-self: end;
+    padding: 4.5rem 1.75rem 1.75rem;
   }
 
   .hero-stage-copy {
-    grid-row: 1;
-    align-self: end;
-    padding: 4.5rem 1.75rem 1.75rem;
-    color: var(--text-on-dark);
+    grid-row: auto;
+    grid-column: auto;
+    padding: 0;
   }
 
   .hero-thumbs-overlap {
@@ -2865,7 +2880,6 @@ fieldset {
   .hero-media-frame {
     position: absolute;
     inset: 0;
-    aspect-ratio: auto;
     min-block-size: 0;
     border-radius: 0;
     box-shadow: none;
@@ -2874,13 +2888,18 @@ fieldset {
   }
 
   .hero-stage-scrim {
-    opacity: 1;
     background: linear-gradient(
       105deg,
       rgb(15 44 51 / 0.80) 0%,
       rgb(15 44 51 / 0.42) 48%,
       rgb(15 44 51 / 0.05) 100%
     );
+  }
+
+  .hero-left-col {
+    display: block;
+    position: relative;
+    z-index: 2;
   }
 
   .hero-stage-copy {
@@ -3345,4 +3364,9 @@ html:has(dialog[open]) {
 
 .hero-lightbox {
   overscroll-behavior: contain;
+}
+
+/* Cadrage optimal de la photo salon de L'Écrin dans la carte 3:2 */
+.gite-summary-media img[src*="clos-baron-sur-odon-11"] {
+  object-position: center 62%;
 }

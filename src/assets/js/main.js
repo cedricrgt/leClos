@@ -202,7 +202,7 @@
         price: 175,
         ota: 203,
         maxGuests: 4,
-        photo: `${BASE}assets/photos/l-ecrin/clos-baron-sur-odon-12.webp`,
+        photo: `${BASE}assets/photos/l-ecrin/clos-baron-sur-odon-11.webp`,
       },
       "140": {
         name: "Le Cottage (9 pers. max)",
