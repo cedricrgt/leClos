@@ -4,23 +4,11 @@
 <section class="interior-hero-section">
   <div class="container gite-hero-shell">
     <div class="gite-hero-stage">
-      <div class="gite-hero-media{% if g.heroTriptych %} has-triptych{% endif %}" data-gite-lightbox-index="0">
-        {% if g.heroTriptych %}
-        <div class="gite-hero-triptych">
-          {% for tp in g.heroTriptych %}
-            {% set tdim = photosMeta[tp.src] %}
-            <img src="{{ tp.src }}"
-                 alt="{{ tp.alt }}"
-                 {% if loop.first %}fetchpriority="high"{% else %}loading="eager" decoding="async"{% endif %}
-                 width="{{ tdim.width or 675 }}" height="{{ tdim.height or 900 }}">
-          {% endfor %}
-        </div>
-        {% else %}
+      <div class="gite-hero-media" data-gite-lightbox-index="0">
         <img src="{{ g.heroPhoto }}"
              alt="{{ g.heroAlt }}"
              fetchpriority="high"
              width="{{ heroDim.width or 1200 }}" height="{{ heroDim.height or 800 }}">
-        {% endif %}
         <div class="hero-stage-scrim" aria-hidden="true"></div>
         <button type="button"
                 class="hero-fullscreen-btn"
