@@ -3075,3 +3075,135 @@ fieldset {
     transform: none;
   }
 }
+
+/* Bouton Plein écran & Visionneuse native <dialog> du Hero */
+.hero-media-frame {
+  cursor: zoom-in;
+}
+
+.hero-fullscreen-btn {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-end: 0.85rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.45);
+  background-color: rgb(15 44 51 / 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-fullscreen-btn:hover {
+  background-color: var(--bg-forest-deep);
+  border-color: #ffffff;
+}
+
+@media (max-width: 30rem) {
+  .hero-fullscreen-btn span {
+    display: none;
+  }
+
+  .hero-fullscreen-btn {
+    padding: 0.55rem;
+    min-inline-size: 2.75rem;
+    justify-content: center;
+  }
+}
+
+.hero-lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-inline-size: 100vw;
+  max-block-size: 100dvh;
+  inline-size: min(96vw, 76rem);
+  color: #ffffff;
+  overflow: visible;
+}
+
+.hero-lightbox::backdrop {
+  background-color: rgb(10 24 28 / 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero-lightbox-inner {
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.hero-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-lightbox-counter {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--logo-celadon-light);
+}
+
+.hero-lightbox-close,
+.hero-lightbox-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.45);
+  background-color: rgb(15 44 51 / 0.85);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero-lightbox-close:hover,
+.hero-lightbox-nav:hover {
+  background-color: #ffffff;
+  color: var(--bg-forest-deep);
+}
+
+.hero-lightbox-figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+}
+
+.hero-lightbox-figure img {
+  inline-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 74dvh;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+}
+
+.hero-lightbox-figure figcaption {
+  font-size: 0.92rem;
+  color: var(--text-on-dark);
+  text-align: center;
+}
+
+.hero-lightbox-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.85rem;
+}

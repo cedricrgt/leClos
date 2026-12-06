@@ -1,23 +1,93 @@
 (() => {
   "use strict";
 
-  /* 0. Sélecteur de photo d'ambiance du Hero immersif (accueil) */
+  /* 0. Sélecteur de photo d'ambiance du Hero immersif + Visionneuse plein écran <dialog> */
   const heroMainImg = document.querySelector("[data-hero-main-img]");
   const heroThumbs = Array.from(document.querySelectorAll("[data-hero-thumb]"));
   if (heroMainImg && heroThumbs.length) {
     const BASE = (document.body.dataset.base || "/").replace(/\/?$/, "/");
-    heroThumbs.forEach((btn) => {
+    let activeHeroIndex = 0;
+
+    const getSlideData = (index) => {
+      const btn = heroThumbs[index] || heroThumbs[0];
+      const imgPath = btn.dataset.imgPath || "";
+      const label = btn.querySelector(".hero-thumb-label")?.textContent?.trim() || "";
+      return {
+        src: `${BASE}${imgPath.replace(/^\/+/, "")}`,
+        alt: btn.dataset.imgAlt || heroMainImg.alt,
+        label,
+      };
+    };
+
+    const setActiveHero = (index) => {
+      activeHeroIndex = (index + heroThumbs.length) % heroThumbs.length;
+      const slide = getSlideData(activeHeroIndex);
+      heroMainImg.src = slide.src;
+      heroMainImg.alt = slide.alt;
+      heroThumbs.forEach((other, idx) => {
+        other.setAttribute("aria-pressed", String(idx === activeHeroIndex));
+      });
+      return slide;
+    };
+
+    heroThumbs.forEach((btn, idx) => {
       btn.addEventListener("click", () => {
-        const imgPath = btn.dataset.imgPath;
-        const imgAlt = btn.dataset.imgAlt || heroMainImg.alt;
-        if (!imgPath) return;
-        heroMainImg.src = `${BASE}${imgPath.replace(/^\/+/, "")}`;
-        heroMainImg.alt = imgAlt;
-        heroThumbs.forEach((other) => {
-          other.setAttribute("aria-pressed", String(other === btn));
-        });
+        setActiveHero(idx);
       });
     });
+
+    const lightbox = document.querySelector("[data-hero-lightbox]");
+    if (lightbox && typeof lightbox.showModal === "function") {
+      const lbImg = lightbox.querySelector("[data-lightbox-img]");
+      const lbCaption = lightbox.querySelector("[data-lightbox-caption]");
+      const lbCounter = lightbox.querySelector("[data-lightbox-counter]");
+      const openBtn = document.querySelector("[data-hero-open-lightbox]");
+      const mediaTrigger = document.querySelector("[data-hero-media-trigger]");
+      const closeBtn = lightbox.querySelector("[data-lightbox-close]");
+      const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
+      const nextBtn = lightbox.querySelector("[data-lightbox-next]");
+
+      const renderLightbox = (index) => {
+        const slide = setActiveHero(index);
+        if (lbImg) {
+          lbImg.src = slide.src;
+          lbImg.alt = slide.alt;
+        }
+        if (lbCaption) lbCaption.textContent = slide.label;
+        if (lbCounter) lbCounter.textContent = `${activeHeroIndex + 1} / ${heroThumbs.length}`;
+      };
+
+      const openLightbox = () => {
+        renderLightbox(activeHeroIndex);
+        if (!lightbox.open) lightbox.showModal();
+      };
+
+      openBtn?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        openLightbox();
+      });
+
+      mediaTrigger?.addEventListener("click", openLightbox);
+      closeBtn?.addEventListener("click", () => lightbox.close());
+      prevBtn?.addEventListener("click", () => renderLightbox(activeHeroIndex - 1));
+      nextBtn?.addEventListener("click", () => renderLightbox(activeHeroIndex + 1));
+
+      // Fermer au clic sur le backdrop extérieur
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+
+      // Navigation clavier flèches gauche/droite quand la lightbox est ouverte
+      lightbox.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          renderLightbox(activeHeroIndex - 1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          renderLightbox(activeHeroIndex + 1);
+        }
+      });
+    }
   }
 
   /* 1. Menu burger responsive mobile & Menu déroulant ("Nos 3 Gîtes") */

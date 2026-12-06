@@ -86,7 +86,7 @@ permalink: "/index.html"
   <div class="container hero-stage-shell">
     <div class="hero-stage">
       <!-- Cadre image + scrim (mobile : bannière dédiée en haut ; desktop : fond plein cadre) -->
-      <div class="hero-media-frame">
+      <div class="hero-media-frame" data-hero-media-trigger>
         <img class="hero-stage-img"
              data-hero-main-img
              src="/assets/photos/hero.webp"
@@ -94,6 +94,18 @@ permalink: "/index.html"
              fetchpriority="high"
              width="{{ heroMainDim.width or 1014 }}" height="{{ heroMainDim.height or 768 }}">
         <div class="hero-stage-scrim" aria-hidden="true"></div>
+        <button type="button"
+                class="hero-fullscreen-btn"
+                data-hero-open-lightbox
+                aria-label="Afficher la photo du domaine en plein écran">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span>Plein écran</span>
+        </button>
       </div>
 
       <div class="hero-stage-copy">
@@ -194,6 +206,26 @@ permalink: "/index.html"
     </div>
   </div>
 </section>
+
+<!-- Visionneuse plein écran native <dialog> (photo 100 % nue, accessible WCAG 2.2) -->
+<dialog class="hero-lightbox" data-hero-lightbox aria-label="Galerie photo plein écran du Clos de Baron-sur-Odon">
+  <div class="hero-lightbox-inner">
+    <div class="hero-lightbox-bar">
+      <span class="hero-lightbox-counter" data-lightbox-counter>1 / 3</span>
+      <button type="button" class="hero-lightbox-close" data-lightbox-close aria-label="Fermer la visionneuse plein écran">
+        ✕ Fermer
+      </button>
+    </div>
+    <figure class="hero-lightbox-figure">
+      <img src="/assets/photos/hero.webp" alt="" data-lightbox-img>
+      <figcaption data-lightbox-caption>Le Clos &amp; le domaine</figcaption>
+    </figure>
+    <div class="hero-lightbox-controls">
+      <button type="button" class="hero-lightbox-nav" data-lightbox-prev aria-label="Photo précédente">← Précédente</button>
+      <button type="button" class="hero-lightbox-nav" data-lightbox-next aria-label="Photo suivante">Suivante →</button>
+    </div>
+  </div>
+</dialog>
 
 <!-- 2. NOS 3 GÎTES (Liens dédiés) -->
 <section class="section">
