@@ -60,7 +60,7 @@
     "checkout": "07h00 – 10h00",
     "checkinIso": "16:00",
     "checkoutIso": "10:00",
-    "cancellation": "Annulation gratuite jusqu'à 14 jours avant l'arrivée",
+    "cancellation": "Conditions d'annulation précisées dans le contrat de location (CGV)",
     "priceRange": "145 € – 240 € / nuit",
     "paymentAccepted": "Carte Bancaire, Virement SEPA, Chèques-Vacances ANCV, PayPal",
     "petsAllowed": false,

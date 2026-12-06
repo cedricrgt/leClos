@@ -245,7 +245,7 @@
         sumDueNote.textContent =
           schedule === "full"
             ? "Règlement intégral sans autre prélèvement avant votre arrivée."
-            : `Solde de ${formatEuro(total - dueNow)} à régler 14 jours avant l'arrivée (annulation gratuite jusqu'à J-14).`;
+            : `Solde de ${formatEuro(total - dueNow)} à régler avant l'arrivée selon les modalités du contrat.`;
       }
 
       // Mise à jour des prix affichés dans l'aperçu calendrier
