@@ -21,11 +21,23 @@ faq:
 permalink: "/sejours/weekend-famille-caen-plages-debarquement/index.html"
 ---
 
-<section class="page-hero">
+{% set heroDim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-01.webp'] %}
+<section class="interior-hero-section">
   <div class="container">
-    <span class="eyebrow">Guide de séjour famille · 4 à 9 personnes</span>
-    <h1 id="contenu-principal" tabindex="-1">{{ h1 }}</h1>
-    <p class="page-hero-lead">
+    <div class="editorial-hero-banner">
+      <img src="/assets/photos/le-cottage/gite-le-cottage-01.webp"
+           alt="Table de pique-nique en famille face aux chevaux au Clos de Baron-sur-Odon"
+           fetchpriority="high"
+           width="{{ heroDim.width }}" height="{{ heroDim.height }}">
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+      <div class="editorial-hero-copy">
+        <span class="hero-badge-pill">Guide de séjour famille · 4 à 9 personnes · 3 jours</span>
+        <h1 id="contenu-principal" tabindex="-1">{{ h1 }}</h1>
+      </div>
+    </div>
+    <p class="editorial-hero-credit">Terrasse privative du Cottage face aux chevaux des Écuries de l'Odon, à Baron-sur-Odon.</p>
+
+    <p class="gite-hero-summary">
       Organiser trois jours en Normandie avec des enfants demande de limiter les longs trajets et la logistique du premier soir. Depuis Baron-sur-Odon, vous alternez visites du Débarquement, sorties ludiques et fins d'après-midi au calme face aux chevaux.
     </p>
 
@@ -47,15 +59,6 @@ permalink: "/sejours/weekend-famille-caen-plages-debarquement/index.html"
         <dd>Courses E.Leclerc Drive d'Ifs rangées au frais gratuitement avant 16h</dd>
       </div>
     </dl>
-
-    {% set heroDim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-01.webp'] %}
-    <figure class="guide-hero-media">
-      <img src="/assets/photos/le-cottage/gite-le-cottage-01.webp"
-           alt="Table de pique-nique en famille face aux chevaux au Clos de Baron-sur-Odon"
-           fetchpriority="high"
-           width="{{ heroDim.width }}" height="{{ heroDim.height }}">
-      <figcaption>Terrasse privative du Cottage face aux chevaux des Écuries de l'Odon, à Baron-sur-Odon.</figcaption>
-    </figure>
   </div>
 </section>
 

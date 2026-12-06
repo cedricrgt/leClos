@@ -3370,3 +3370,230 @@ html:has(dialog[open]) {
 .gite-summary-media img[src*="clos-baron-sur-odon-11"] {
   object-position: center 62%;
 }
+
+/* ==========================================================================
+   13. Heroes Intérieurs Unifiés (Fiches Gîtes ~44vh & Pages Éditoriales ~34vh)
+   ========================================================================== */
+.interior-hero-section {
+  padding-block: 0.75rem 2rem;
+}
+
+.gite-hero-shell {
+  max-inline-size: 84rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.gite-hero-stage {
+  display: contents;
+}
+
+.gite-hero-media {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  min-block-size: clamp(18rem, 56vw, 24rem);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--bg-forest-deep);
+  box-shadow: var(--shadow-card);
+  cursor: zoom-in;
+}
+
+.gite-hero-media img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.gite-hero-media img[src*="clos-baron-sur-odon-11"] {
+  object-position: center 62%;
+}
+
+.gite-hero-copy {
+  position: relative;
+  z-index: 2;
+  grid-row: 1;
+  grid-column: 1;
+  align-self: end;
+  padding: 4.5rem 1.25rem 1.25rem;
+  color: var(--text-on-dark);
+}
+
+.gite-hero-copy h1 {
+  color: #ffffff;
+  font-size: clamp(1.65rem, 3.4vw, 2.85rem);
+  line-height: 1.08;
+  margin-block: 0.65rem 0;
+  text-shadow: 0 2px 14px rgb(15 44 51 / 0.35);
+}
+
+.gite-hero-price-card {
+  grid-row: 2;
+  grid-column: 1;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.35rem;
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.gite-hero-price-card .price-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.gite-hero-price-card .price-amount {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--bg-forest);
+  line-height: 1;
+}
+
+.gite-hero-price-card .price-ota {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.gite-hero-summary {
+  margin-block: 1.25rem 0;
+  max-inline-size: 72ch;
+  font-size: 1.03rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 39.99rem) {
+  .gite-hero-copy .hero-badge-pill,
+  .editorial-hero-copy .hero-badge-pill {
+    display: none;
+  }
+
+  .gite-hero-copy h1 {
+    margin-block: 0;
+  }
+}
+
+@media (min-width: 58rem) {
+  .gite-hero-shell {
+    display: block;
+  }
+
+  .gite-hero-stage {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-block-size: clamp(22rem, 44vh, 28rem);
+    background-color: var(--bg-forest-deep);
+    box-shadow: var(--shadow-card);
+    display: grid;
+    grid-template-columns: 1.35fr minmax(18rem, 22rem);
+    gap: 2rem;
+    align-items: end;
+    padding: 4rem clamp(2rem, 4vw, 3rem) clamp(2rem, 3.5vw, 2.75rem);
+  }
+
+  .gite-hero-media {
+    position: absolute;
+    inset: 0;
+    min-block-size: 0;
+    border-radius: 0;
+    box-shadow: none;
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .gite-hero-copy {
+    grid-row: auto;
+    grid-column: auto;
+    padding: 0;
+  }
+
+  .gite-hero-price-card {
+    position: relative;
+    z-index: 2;
+    grid-row: auto;
+    grid-column: auto;
+    background-color: rgb(255 255 255 / 0.48);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgb(255 255 255 / 0.35);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.25), 0 16px 40px -15px rgb(15 44 51 / 0.45);
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+  }
+
+  .gite-hero-price-card:hover,
+  .gite-hero-price-card:focus-within {
+    background-color: rgb(250 247 242 / 0.96);
+    border-color: #ffffff;
+  }
+
+  .gite-hero-price-card .price-amount,
+  .gite-hero-price-card .price-ota {
+    color: var(--bg-forest-deep);
+    text-shadow: 0 1px 8px rgb(255 255 255 / 0.65);
+  }
+}
+
+/* Hero Éditorial Compact (~34vh : Guides /sejours/, Autour du Clos, Conciergerie) */
+.editorial-hero-banner {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-block-size: clamp(16rem, 34vh, 23rem);
+  background-color: var(--bg-forest-deep);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: flex-end;
+}
+
+.editorial-hero-banner img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.editorial-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(15 44 51 / 0.12) 0%,
+    rgb(15 44 51 / 0.42) 45%,
+    rgb(15 44 51 / 0.88) 100%
+  );
+}
+
+.editorial-hero-copy {
+  position: relative;
+  z-index: 2;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  max-inline-size: 58rem;
+  color: var(--text-on-dark);
+}
+
+.editorial-hero-copy h1 {
+  color: #ffffff;
+  font-size: clamp(1.7rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  margin-block: 0.55rem 0;
+  text-shadow: 0 2px 14px rgb(15 44 51 / 0.35);
+}
+
+.editorial-hero-credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}

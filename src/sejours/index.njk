@@ -8,11 +8,22 @@ breadcrumbs:
 permalink: "/sejours/index.html"
 ---
 
-<section class="page-hero">
+{% set sejDim = photosMeta['/assets/photos/normandie/suisse-normande-clecy.webp'] %}
+<section class="interior-hero-section">
   <div class="container">
-    <span class="eyebrow">Guides pratiques au départ de Baron-sur-Odon</span>
-    <h1 id="contenu-principal" tabindex="-1">Idées de séjours en Normandie depuis Le Clos de Baron-sur-Odon</h1>
-    <p class="page-hero-lead">
+    <div class="editorial-hero-banner">
+      <img src="/assets/photos/normandie/suisse-normande-clecy.webp"
+           alt="Vallée de l'Orne et Suisse Normande à 30 minutes du Clos de Baron-sur-Odon"
+           fetchpriority="high"
+           width="{{ sejDim.width or 1200 }}" height="{{ sejDim.height or 798 }}">
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+      <div class="editorial-hero-copy">
+        <span class="hero-badge-pill">Guides pratiques au départ de Baron-sur-Odon</span>
+        <h1 id="contenu-principal" tabindex="-1">Idées de séjours en Normandie depuis Le Clos de Baron-sur-Odon</h1>
+      </div>
+    </div>
+    <p class="editorial-hero-credit">Clécy en Suisse Normande (30 min du Clos) — Photo : Calips (CC BY-SA 3.0).</p>
+    <p class="gite-hero-summary">
       Plutôt que des listes génériques, nous avons regroupé quatre programmes réalistes basés sur les vrais temps de route depuis nos trois gîtes. Chaque guide vous aide à organiser vos journées et à choisir la maison qui correspond à votre groupe.
     </p>
   </div>
@@ -27,7 +38,7 @@ permalink: "/sejours/index.html"
           <div class="gite-summary-media">
             <img src="{{ s.image }}"
                  alt="{{ s.imageAlt }}"
-                 {% if loop.first %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
+                 loading="lazy" decoding="async"
                  width="{{ sdim.width or 1200 }}" height="{{ sdim.height or 800 }}">
           </div>
           <div class="gite-summary-body">

@@ -8,11 +8,22 @@ breadcrumbs:
 permalink: "/autour-du-clos/index.html"
 ---
 
-<section class="page-hero">
+{% set autourDim = photosMeta['/assets/photos/normandie/arromanches-mulberry.webp'] %}
+<section class="interior-hero-section">
   <div class="container">
-    <span class="eyebrow">Baron-sur-Odon · Au carrefour du Calvados</span>
-    <h1 id="contenu-principal" tabindex="-1">Autour du Clos : Vallée de l'Odon, Caen et Plages du Débarquement</h1>
-    <p class="page-hero-lead">
+    <div class="editorial-hero-banner">
+      <img src="/assets/photos/normandie/arromanches-mulberry.webp"
+           alt="Plage d'Arromanches et vestiges du port Mulberry, à 30 minutes de Baron-sur-Odon"
+           fetchpriority="high"
+           width="{{ autourDim.width or 1200 }}" height="{{ autourDim.height or 795 }}">
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+      <div class="editorial-hero-copy">
+        <span class="hero-badge-pill">Baron-sur-Odon · Au carrefour du Calvados</span>
+        <h1 id="contenu-principal" tabindex="-1">Autour du Clos : Vallée de l'Odon, Caen et Plages du Débarquement</h1>
+      </div>
+    </div>
+    <p class="editorial-hero-credit">Plage d'Arromanches-les-Bains (30 min du Clos) — Photo : Jebulon (CC0).</p>
+    <p class="gite-hero-summary">
       Installé à 10 minutes à l'ouest de Caen, Baron-sur-Odon offre le calme de la campagne face aux chevaux tout en plaçant le Mémorial de Caen, les Plages du Débarquement et la Suisse Normande à moins de 35 minutes de route.
     </p>
   </div>

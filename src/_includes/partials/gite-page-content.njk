@@ -1,18 +1,49 @@
 {% for g in gites %}
   {% if g.id == giteId %}
-<section class="page-hero">
-  <div class="container">
-    <span class="eyebrow">★ ★ ★ ★ {{ g.ref }} · {{ g.shortTag }}</span>
-    <h1 id="contenu-principal" tabindex="-1">{{ g.h1 }}</h1>
-    <p class="page-hero-lead">{{ g.summary }}</p>
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
-      <a href="/reservation/?unit={{ g.unitKey }}" class="btn btn-primary">Réserver {{ g.name }} dès {{ g.priceFrom }} € / nuit</a>
-      <a href="/contact/" class="btn btn-outline">Poser une question à Stéphanie &amp; Cyril</a>
+{% set heroDim = photosMeta[g.heroPhoto] %}
+<section class="interior-hero-section">
+  <div class="container gite-hero-shell">
+    <div class="gite-hero-stage">
+      <div class="gite-hero-media" data-gite-lightbox-index="0">
+        <img src="{{ g.heroPhoto }}"
+             alt="{{ g.heroAlt }}"
+             fetchpriority="high"
+             width="{{ heroDim.width or 1200 }}" height="{{ heroDim.height or 800 }}">
+        <div class="hero-stage-scrim" aria-hidden="true"></div>
+        <button type="button"
+                class="hero-fullscreen-btn"
+                data-gite-lightbox-index="0"
+                aria-label="Ouvrir la galerie des {{ g.photos.length }} photos de {{ g.name }} en plein écran">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span>Voir les {{ g.photos.length }} photos</span>
+        </button>
+      </div>
+
+      <div class="gite-hero-copy">
+        <span class="hero-badge-pill">★ ★ ★ ★ {{ g.ref }} · {{ g.shortTag }}</span>
+        <h1 id="contenu-principal" tabindex="-1">{{ g.h1 }}</h1>
+      </div>
+
+      <aside class="gite-hero-price-card" aria-label="Tarif direct de {{ g.name }}">
+        <div class="price-line">
+          <span class="price-amount">Dès {{ g.priceFrom }} € <small style="font-size:0.95rem;font-family:var(--font-sans);font-weight:600;">/ nuit</small></span>
+          <span class="price-ota">vs ~{{ g.otaPrice }} € sur OTA</span>
+        </div>
+        <a href="/reservation/?unit={{ g.unitKey }}" class="btn btn-forest" style="inline-size:100%;">Réserver {{ g.name }} en direct</a>
+        <a href="/contact/" class="btn btn-outline" style="inline-size:100%;">Poser une question à Stéphanie &amp; Cyril</a>
+      </aside>
     </div>
+
+    <p class="gite-hero-summary">{{ g.summary }}</p>
   </div>
 </section>
 
-<section class="section">
+<section class="section" style="padding-block-start:1.5rem;">
   <div class="container">
     <div class="gite-drawer-head" style="margin-block-end:1.5rem;">
       <div>
@@ -28,7 +59,7 @@
       </div>
     </div>
 
-    <!-- Mosaïque 5 premières photos (image 1 = LCP prioritaire, clic = visionneuse plein écran) -->
+    <!-- Mosaïque 5 premières photos (clic = visionneuse plein écran) -->
     <div class="gallery-mosaic">
       {% for photo in g.photos %}
         {% if loop.index <= 5 %}
@@ -36,7 +67,7 @@
           <figure class="gallery-item{% if photo.featured %} gallery-item-featured{% endif %} is-zoomable" data-gite-lightbox-index="{{ loop.index0 }}">
             <img src="{{ photo.src }}"
                  alt="{{ photo.alt }}"
-                 {% if loop.first %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
+                 loading="lazy" decoding="async"
                  width="{{ dim.width or 1200 }}" height="{{ dim.height or 800 }}">
             <figcaption>{{ photo.caption }}</figcaption>
           </figure>

@@ -8,11 +8,21 @@ breadcrumbs:
 permalink: "/conciergerie-services/index.html"
 ---
 
-<section class="page-hero">
+{% set concDim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-01.webp'] %}
+<section class="interior-hero-section">
   <div class="container">
-    <span class="eyebrow">Conciergerie privée par Stéphanie &amp; Cyril</span>
-    <h1 id="contenu-principal" tabindex="-1">Conciergerie et services sur-mesure au Clos de Baron-sur-Odon</h1>
-    <p class="page-hero-lead">
+    <div class="editorial-hero-banner">
+      <img src="/assets/photos/le-cottage/gite-le-cottage-01.webp"
+           alt="Terrasse dressée face aux chevaux au Clos de Baron-sur-Odon"
+           fetchpriority="high"
+           width="{{ concDim.width or 1200 }}" height="{{ concDim.height or 800 }}">
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+      <div class="editorial-hero-copy">
+        <span class="hero-badge-pill">Conciergerie privée par Stéphanie &amp; Cyril</span>
+        <h1 id="contenu-principal" tabindex="-1">Conciergerie et services sur-mesure au Clos de Baron-sur-Odon</h1>
+      </div>
+    </div>
+    <p class="gite-hero-summary">
       Arriver en Normandie sans courir au supermarché, savourer un petit-déjeuner servi sur place ou partir sillonner la Côte Fleurie en vélo électrique Serial 1 ou en Harley-Davidson : nous préparons ces attentions à la demande dès votre réservation.
     </p>
   </div>
@@ -24,7 +34,7 @@ permalink: "/conciergerie-services/index.html"
       <article class="service-card">
         <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/08/Cave-vin-bouteilles.jpg"
              alt="Service gratuit de récupération et rangement des courses E.Leclerc Drive"
-             fetchpriority="high"
+             loading="lazy" decoding="async"
              width="600" height="400">
         <div class="service-body">
           <span class="service-price-pill">100 % Offert par vos hôtes</span>

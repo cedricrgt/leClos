@@ -21,11 +21,23 @@ faq:
 permalink: "/sejours/weekend-amoureux-normandie-caen/index.html"
 ---
 
-<section class="page-hero">
+{% set heroDim = photosMeta['/assets/photos/le-ranch/gite-le-ranch-07.webp'] %}
+<section class="interior-hero-section">
   <div class="container">
-    <span class="eyebrow">Escapade à deux · 2h00 en train / 2h20 de Paris</span>
-    <h1 id="contenu-principal" tabindex="-1">{{ h1 }}</h1>
-    <p class="page-hero-lead">
+    <div class="editorial-hero-banner">
+      <img src="/assets/photos/le-ranch/gite-le-ranch-07.webp"
+           alt="Table du gîte Le Ranch avec vue directe sur un cheval du haras voisin"
+           fetchpriority="high"
+           width="{{ heroDim.width }}" height="{{ heroDim.height }}">
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+      <div class="editorial-hero-copy">
+        <span class="hero-badge-pill">Escapade à deux · 2h00 en train / 2h20 de Paris</span>
+        <h1 id="contenu-principal" tabindex="-1">{{ h1 }}</h1>
+      </div>
+    </div>
+    <p class="editorial-hero-credit">Petit-déjeuner face aux chevaux du haras voisin dans le gîte Le Ranch, à Baron-sur-Odon.</p>
+
+    <p class="gite-hero-summary">
       Prendre le café sur une terrasse privée face aux chevaux, marcher sans bruit le long de l'Odon, dîner autour d'une planche normande ou d'une table caennaise : voici un week-end sans montre à 10 minutes de Caen.
     </p>
 
@@ -47,15 +59,6 @@ permalink: "/sejours/weekend-amoureux-normandie-caen/index.html"
         <dd>Planche terroir normand, petit-déjeuner (15 €), Drive rangé offert</dd>
       </div>
     </dl>
-
-    {% set heroDim = photosMeta['/assets/photos/le-ranch/gite-le-ranch-07.webp'] %}
-    <figure class="guide-hero-media">
-      <img src="/assets/photos/le-ranch/gite-le-ranch-07.webp"
-           alt="Table du gîte Le Ranch avec vue directe sur un cheval du haras voisin"
-           fetchpriority="high"
-           width="{{ heroDim.width }}" height="{{ heroDim.height }}">
-      <figcaption>Petit-déjeuner face aux chevaux du haras voisin dans le gîte Le Ranch, à Baron-sur-Odon.</figcaption>
-    </figure>
   </div>
 </section>
 
