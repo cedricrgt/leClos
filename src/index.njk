@@ -85,72 +85,70 @@ permalink: "/index.html"
 <section class="hero-immersive">
   <div class="container hero-stage-shell">
     <div class="hero-stage">
-      <!-- Image principale réelle <img> pour un LCP optimal -->
-      <img class="hero-stage-img"
-           data-hero-main-img
-           src="/assets/photos/hero.webp"
-           alt="Le Clos de Baron-sur-Odon : domaine normand du XVIIIe siècle et ses gîtes de charme 4 étoiles"
-           fetchpriority="high"
-           width="{{ heroMainDim.width or 1014 }}" height="{{ heroMainDim.height or 768 }}">
-
-      <!-- Scrim directionnel Bleu Orage (garantit contraste WCAG AA/AAA sur le texte) -->
-      <div class="hero-stage-scrim" aria-hidden="true"></div>
-
-      <div class="hero-stage-content">
-        <div class="hero-stage-copy">
-          <span class="hero-badge-pill">★ ★ ★ ★ 4 étoiles · {{ site.ratings.bookingScore }} Booking (Accueil {{ site.ratings.bookingWelcome }}) · {{ site.ratings.googleScore }} Google</span>
-          <h1 id="contenu-principal" tabindex="-1">Gîtes de charme 4★ à Baron-sur-Odon, proche Caen et Plages du Débarquement</h1>
-          <p class="hero-stage-subline">Trois maisons de charme, entre pierres normandes, forêt et chevaux.</p>
-
-          <div class="hero-host-pill">
-            <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/07/cyril-steph-768x1024.jpg"
-                 alt="Stéphanie et Cyril, vos hôtes au Clos de Baron-sur-Odon"
-                 width="88" height="88">
-            <span><strong>Accueillis par Stéphanie &amp; Cyril</strong> · Meilleur tarif direct garanti sans commission</span>
-          </div>
-        </div>
-
-        <!-- Bandeau de réservation Glassmorphism (fond translucide, texte toujours à 100 % de contraste) -->
-        <search class="hero-glass-card" aria-label="Vérification rapide des disponibilités">
-          <form action="/reservation/" method="get">
-            <div class="hero-glass-head">
-              <strong>Réserver en direct</strong>
-              <span>Dès 145 € / nuit · -10 à -15 % vs OTA</span>
-            </div>
-
-            <div class="hero-glass-fields">
-              <div class="field">
-                <label for="quick-checkin">Arrivée</label>
-                <input type="date" id="quick-checkin" name="checkin" value="2027-05-14">
-              </div>
-              <div class="field">
-                <label for="quick-checkout">Départ</label>
-                <input type="date" id="quick-checkout" name="checkout" value="2027-05-17">
-              </div>
-              <div class="field hero-glass-full">
-                <label for="quick-guests">Gîte souhaité</label>
-                <select id="quick-guests" name="unit">
-                  <option value="140" selected>Le Cottage (140 m² · 9 pers. max)</option>
-                  <option value="55">Le Ranch (55 m² · plain-pied · 4 pers.)</option>
-                  <option value="65">L'Écrin (65 m² · 2 chambres · 4 pers.)</option>
-                </select>
-              </div>
-            </div>
-
-            <button type="submit" class="btn btn-forest" style="inline-size:100%;margin-block-start:0.9rem;">
-              Voir les disponibilités &amp; tarifs directs
-            </button>
-
-            <ul class="hero-glass-reassurance" role="list">
-              <li>✓ Annulation gratuite J-14</li>
-              <li>✓ Courses Drive rangées offertes</li>
-            </ul>
-          </form>
-        </search>
+      <!-- Cadre image + scrim (mobile : bannière dédiée en haut ; desktop : fond plein cadre) -->
+      <div class="hero-media-frame">
+        <img class="hero-stage-img"
+             data-hero-main-img
+             src="/assets/photos/hero.webp"
+             alt="Le Clos de Baron-sur-Odon : domaine normand du XVIIIe siècle et ses gîtes de charme 4 étoiles"
+             fetchpriority="high"
+             width="{{ heroMainDim.width or 1014 }}" height="{{ heroMainDim.height or 768 }}">
+        <div class="hero-stage-scrim" aria-hidden="true"></div>
       </div>
+
+      <div class="hero-stage-copy">
+        <span class="hero-badge-pill">★ ★ ★ ★ 4 étoiles · {{ site.ratings.bookingScore }} Booking (Accueil {{ site.ratings.bookingWelcome }}) · {{ site.ratings.googleScore }} Google</span>
+        <h1 id="contenu-principal" tabindex="-1">Gîtes de charme 4★ à Baron-sur-Odon, proche Caen et Plages du Débarquement</h1>
+        <p class="hero-stage-subline">Trois maisons de charme, entre pierres normandes, forêt et chevaux.</p>
+
+        <div class="hero-host-pill">
+          <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/07/cyril-steph-768x1024.jpg"
+               alt="Stéphanie et Cyril, vos hôtes au Clos de Baron-sur-Odon"
+               width="88" height="88">
+          <span><strong>Accueillis par Stéphanie &amp; Cyril</strong> · Meilleur tarif direct garanti sans commission</span>
+        </div>
+      </div>
+
+      <!-- Bandeau de réservation (mobile : sous la photo & vignettes ; desktop : glassmorphism à droite) -->
+      <search class="hero-glass-card" aria-label="Vérification rapide des disponibilités">
+        <form action="/reservation/" method="get">
+          <div class="hero-glass-head">
+            <strong>Réserver en direct</strong>
+            <span>Dès 145 € / nuit · -10 à -15 % vs OTA</span>
+          </div>
+
+          <div class="hero-glass-fields">
+            <div class="field">
+              <label for="quick-checkin">Arrivée</label>
+              <input type="date" id="quick-checkin" name="checkin" value="2027-05-14">
+            </div>
+            <div class="field">
+              <label for="quick-checkout">Départ</label>
+              <input type="date" id="quick-checkout" name="checkout" value="2027-05-17">
+            </div>
+            <div class="field hero-glass-full">
+              <label for="quick-guests">Gîte souhaité</label>
+              <select id="quick-guests" name="unit">
+                <option value="140" selected>Le Cottage (140 m² · 9 pers. max)</option>
+                <option value="55">Le Ranch (55 m² · plain-pied · 4 pers.)</option>
+                <option value="65">L'Écrin (65 m² · 2 chambres · 4 pers.)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-forest" style="inline-size:100%;margin-block-start:0.9rem;">
+            Voir les disponibilités &amp; tarifs directs
+          </button>
+
+          <ul class="hero-glass-reassurance" role="list">
+            <li>✓ Annulation gratuite J-14</li>
+            <li>✓ Courses Drive rangées offertes</li>
+          </ul>
+        </form>
+      </search>
     </div>
 
-    <!-- 3 vignettes en chevauchement (Option B : sélecteur d'ambiance du Hero) -->
+    <!-- 3 vignettes (mobile : carrousel horizontal confortable ; desktop : chevauchement bas du Hero) -->
     <div class="hero-thumbs-overlap" role="group" aria-label="Choisir la photographie principale du domaine">
       <button type="button"
               class="hero-thumb-card"
