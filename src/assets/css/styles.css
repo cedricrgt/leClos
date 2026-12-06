@@ -2783,28 +2783,6 @@ fieldset {
   scroll-snap-align: start;
 }
 
-@media (max-width: 39.99rem) {
-  .hero-badge-pill,
-  .hero-stage-subline {
-    display: none;
-  }
-
-  .hero-stage-copy h1 {
-    font-size: clamp(1.55rem, 6vw, 2rem);
-    margin: 0;
-  }
-
-  .hero-host-pill {
-    grid-row: 3;
-    grid-column: 1;
-    background-color: var(--bg-sand);
-    border-color: var(--border-subtle);
-    color: var(--text-primary);
-    border-radius: var(--radius-md);
-    padding: 0.65rem 0.9rem;
-  }
-}
-
 .hero-glass-card {
   grid-row: 4;
   grid-column: 1;
@@ -2992,6 +2970,28 @@ fieldset {
   object-position: center 20%;
   border: 2px solid var(--logo-celadon-light);
   flex-shrink: 0;
+}
+
+@media (max-width: 39.99rem) {
+  .hero-badge-pill,
+  .hero-stage-subline {
+    display: none;
+  }
+
+  .hero-stage-copy h1 {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+    margin: 0;
+  }
+
+  .hero-host-pill {
+    grid-row: 3;
+    grid-column: 1;
+    background-color: var(--bg-sand);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.9rem;
+  }
 }
 
 /* Carte de réservation Glassmorphism (verre transparent au repos, densifié à 0.96 au survol/focus) */
