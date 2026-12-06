@@ -33,27 +33,28 @@
   /* 2. Tunnel de réservation en 3 étapes (/reservation/) */
   const bookingForm = document.querySelector("[data-booking-form]");
   if (bookingForm) {
+    const BASE = (document.body.dataset.base || "/").replace(/\/?$/, "/");
     const UNITS = {
       "55": {
         name: "Le Ranch (4 pers. max)",
         price: 145,
         ota: 173,
         maxGuests: 4,
-        photo: "/assets/photos/le-ranch/gite-le-ranch-02.webp",
+        photo: `${BASE}assets/photos/le-ranch/gite-le-ranch-02.webp`,
       },
       "65": {
         name: "L'Écrin (4 pers. max)",
         price: 175,
         ota: 203,
         maxGuests: 4,
-        photo: "/assets/photos/l-ecrin/clos-baron-sur-odon-12.webp",
+        photo: `${BASE}assets/photos/l-ecrin/clos-baron-sur-odon-12.webp`,
       },
       "140": {
         name: "Le Cottage (9 pers. max)",
         price: 215,
         ota: 240,
         maxGuests: 9,
-        photo: "/assets/photos/le-cottage/gite-le-cottage-05.webp",
+        photo: `${BASE}assets/photos/le-cottage/gite-le-cottage-05.webp`,
       },
     };
 
