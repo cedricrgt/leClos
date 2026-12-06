@@ -1,23 +1,133 @@
 (() => {
   "use strict";
 
-  /* 0. Sélecteur de photo d'ambiance du Hero immersif (accueil) */
+  /* 0. Sélecteur de photo d'ambiance du Hero + Visionneuse plein écran <dialog> (Accueil & Fiches Gîtes) */
+  const BASE = (document.body.dataset.base || "/").replace(/\/?$/, "/");
   const heroMainImg = document.querySelector("[data-hero-main-img]");
   const heroThumbs = Array.from(document.querySelectorAll("[data-hero-thumb]"));
+  let activeHeroPath = heroThumbs[0]?.dataset.imgPath || "assets/photos/hero.webp";
+
   if (heroMainImg && heroThumbs.length) {
-    const BASE = (document.body.dataset.base || "/").replace(/\/?$/, "/");
     heroThumbs.forEach((btn) => {
       btn.addEventListener("click", () => {
         const imgPath = btn.dataset.imgPath;
-        const imgAlt = btn.dataset.imgAlt || heroMainImg.alt;
         if (!imgPath) return;
+        activeHeroPath = imgPath;
         heroMainImg.src = `${BASE}${imgPath.replace(/^\/+/, "")}`;
-        heroMainImg.alt = imgAlt;
+        heroMainImg.alt = btn.dataset.imgAlt || heroMainImg.alt;
         heroThumbs.forEach((other) => {
           other.setAttribute("aria-pressed", String(other === btn));
         });
       });
     });
+  }
+
+  const lightbox = document.querySelector("[data-hero-lightbox]");
+  const galleryDataEl = document.querySelector("#lightbox-gallery-data");
+  if (lightbox && galleryDataEl && typeof lightbox.showModal === "function") {
+    let allSlides = [];
+    try {
+      allSlides = JSON.parse(galleryDataEl.textContent || "[]");
+    } catch {
+      allSlides = [];
+    }
+
+    if (allSlides.length) {
+      let currentFilter = "all";
+      let filteredSlides = allSlides;
+      let currentIndex = 0;
+
+      const lbImg = lightbox.querySelector("[data-lightbox-img]");
+      const lbGite = lightbox.querySelector("[data-lightbox-gite]");
+      const lbCaption = lightbox.querySelector("[data-lightbox-caption]");
+      const lbCounter = lightbox.querySelector("[data-lightbox-counter]");
+      const lbCta = lightbox.querySelector("[data-lightbox-cta]");
+      const closeBtn = lightbox.querySelector("[data-lightbox-close]");
+      const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
+      const nextBtn = lightbox.querySelector("[data-lightbox-next]");
+      const filterBtns = Array.from(lightbox.querySelectorAll("[data-lightbox-filter]"));
+
+      const applyFilter = (group, initialPath = null) => {
+        currentFilter = group;
+        filteredSlides = group === "all" ? allSlides : allSlides.filter((s) => s.group === group);
+        if (!filteredSlides.length) filteredSlides = allSlides;
+        filterBtns.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lightboxFilter === group));
+        });
+        if (initialPath) {
+          const found = filteredSlides.findIndex((s) => s.src === initialPath);
+          currentIndex = found >= 0 ? found : 0;
+        } else {
+          currentIndex = 0;
+        }
+        renderSlide(currentIndex);
+      };
+
+      const renderSlide = (index) => {
+        currentIndex = (index + filteredSlides.length) % filteredSlides.length;
+        const slide = filteredSlides[currentIndex];
+        if (lbImg) {
+          lbImg.src = `${BASE}${slide.src.replace(/^\/+/, "")}`;
+          lbImg.alt = slide.alt || "";
+        }
+        if (lbGite) lbGite.textContent = slide.giteName || "";
+        if (lbCaption) lbCaption.textContent = slide.caption || "";
+        if (lbCounter) lbCounter.textContent = `${currentIndex + 1} / ${filteredSlides.length}`;
+        if (lbCta && slide.url) {
+          lbCta.href = `${BASE}${slide.url.replace(/^\/+/, "")}`;
+          lbCta.textContent = `${slide.ctaLabel || "Découvrir"} →`;
+        }
+      };
+
+      const openAtPath = (path) => {
+        applyFilter("all", path);
+        if (!lightbox.open) lightbox.showModal();
+      };
+
+      const openAtIndex = (idx) => {
+        currentFilter = "all";
+        filteredSlides = allSlides;
+        renderSlide(idx);
+        if (!lightbox.open) lightbox.showModal();
+      };
+
+      document.querySelector("[data-hero-open-lightbox]")?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        openAtPath(activeHeroPath);
+      });
+
+      document.querySelector("[data-hero-media-trigger]")?.addEventListener("click", () => {
+        openAtPath(activeHeroPath);
+      });
+
+      document.querySelectorAll("[data-gite-lightbox-index]").forEach((fig) => {
+        fig.addEventListener("click", () => {
+          openAtIndex(Number(fig.dataset.giteLightboxIndex) || 0);
+        });
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => applyFilter(btn.dataset.lightboxFilter || "all"));
+      });
+
+      closeBtn?.addEventListener("click", () => lightbox.close());
+      prevBtn?.addEventListener("click", () => renderSlide(currentIndex - 1));
+      nextBtn?.addEventListener("click", () => renderSlide(currentIndex + 1));
+
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) lightbox.close();
+      });
+
+      lightbox.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          renderSlide(currentIndex - 1);
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault();
+          renderSlide(currentIndex + 1);
+        }
+      });
+    }
   }
 
   /* 1. Menu burger responsive mobile & Menu déroulant ("Nos 3 Gîtes") */
@@ -92,7 +202,7 @@
         price: 175,
         ota: 203,
         maxGuests: 4,
-        photo: `${BASE}assets/photos/l-ecrin/clos-baron-sur-odon-12.webp`,
+        photo: `${BASE}assets/photos/l-ecrin/clos-baron-sur-odon-11.webp`,
       },
       "140": {
         name: "Le Cottage (9 pers. max)",
@@ -175,7 +285,7 @@
         sumDueNote.textContent =
           schedule === "full"
             ? "Règlement intégral sans autre prélèvement avant votre arrivée."
-            : `Solde de ${formatEuro(total - dueNow)} à régler 14 jours avant l'arrivée (annulation gratuite jusqu'à J-14).`;
+            : `Solde de ${formatEuro(total - dueNow)} à régler avant l'arrivée selon les modalités du contrat.`;
       }
 
       // Mise à jour des prix affichés dans l'aperçu calendrier

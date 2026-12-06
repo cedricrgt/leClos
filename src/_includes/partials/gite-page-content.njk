@@ -28,12 +28,12 @@
       </div>
     </div>
 
-    <!-- Mosaïque 5 premières photos (image 1 = LCP prioritaire) -->
+    <!-- Mosaïque 5 premières photos (image 1 = LCP prioritaire, clic = visionneuse plein écran) -->
     <div class="gallery-mosaic">
       {% for photo in g.photos %}
         {% if loop.index <= 5 %}
           {% set dim = photosMeta[photo.src] %}
-          <figure class="gallery-item{% if photo.featured %} gallery-item-featured{% endif %}">
+          <figure class="gallery-item{% if photo.featured %} gallery-item-featured{% endif %} is-zoomable" data-gite-lightbox-index="{{ loop.index0 }}">
             <img src="{{ photo.src }}"
                  alt="{{ photo.alt }}"
                  {% if loop.first %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
@@ -49,7 +49,7 @@
       {% for photo in g.photos %}
         {% if loop.index > 5 %}
           {% set dim = photosMeta[photo.src] %}
-          <figure class="film-item">
+          <figure class="film-item is-zoomable" data-gite-lightbox-index="{{ loop.index0 }}">
             <img src="{{ photo.src }}"
                  alt="{{ photo.alt }}"
                  loading="lazy" decoding="async"
@@ -59,6 +59,47 @@
         {% endif %}
       {% endfor %}
     </div>
+
+    <!-- Données & Visionneuse plein écran dédiée à {{ g.name }} -->
+    <script type="application/json" id="lightbox-gallery-data">
+    [
+      {% for photo in g.photos %}
+      {
+        "group": "{{ g.id }}",
+        "giteName": {{ g.name | dump | safe }},
+        "caption": {{ photo.caption | dump | safe }},
+        "src": "{{ photo.src | replace('/assets/', 'assets/') }}",
+        "alt": {{ photo.alt | dump | safe }},
+        "url": "reservation/?unit={{ g.unitKey }}",
+        "ctaLabel": "Réserver {{ g.name }} (dès {{ g.priceFrom }} €/nuit)"
+      }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ]
+    </script>
+
+    <dialog class="hero-lightbox" data-hero-lightbox aria-label="Galerie photo plein écran — {{ g.name }}">
+      <div class="hero-lightbox-inner">
+        <div class="hero-lightbox-bar">
+          <span class="hero-lightbox-counter" data-lightbox-counter>1 / {{ g.photos.length }}</span>
+          <button type="button" class="hero-lightbox-close" data-lightbox-close aria-label="Fermer la visionneuse plein écran">
+            ✕ Fermer
+          </button>
+        </div>
+        <figure class="hero-lightbox-figure">
+          <img src="{{ g.heroPhoto }}" alt="" data-lightbox-img>
+          <figcaption>
+            <strong data-lightbox-gite>{{ g.name }}</strong>
+            <span aria-hidden="true"> — </span>
+            <span data-lightbox-caption></span>
+          </figcaption>
+        </figure>
+        <div class="hero-lightbox-controls">
+          <button type="button" class="hero-lightbox-nav" data-lightbox-prev aria-label="Photo précédente">← Précédente</button>
+          <a href="/reservation/?unit={{ g.unitKey }}" class="hero-lightbox-cta" data-lightbox-cta>Réserver {{ g.name }} (dès {{ g.priceFrom }} €/nuit) →</a>
+          <button type="button" class="hero-lightbox-nav" data-lightbox-next aria-label="Photo suivante">Suivante →</button>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Répartition des espaces & couchages -->
     <div class="section-header" style="margin-block-start:3rem;">

@@ -86,7 +86,7 @@ permalink: "/index.html"
   <div class="container hero-stage-shell">
     <div class="hero-stage">
       <!-- Cadre image + scrim (mobile : bannière dédiée en haut ; desktop : fond plein cadre) -->
-      <div class="hero-media-frame">
+      <div class="hero-media-frame" data-hero-media-trigger>
         <img class="hero-stage-img"
              data-hero-main-img
              src="/assets/photos/hero.webp"
@@ -94,12 +94,26 @@ permalink: "/index.html"
              fetchpriority="high"
              width="{{ heroMainDim.width or 1014 }}" height="{{ heroMainDim.height or 768 }}">
         <div class="hero-stage-scrim" aria-hidden="true"></div>
+        <button type="button"
+                class="hero-fullscreen-btn"
+                data-hero-open-lightbox
+                aria-label="Afficher la photo du domaine en plein écran">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span>Plein écran</span>
+        </button>
       </div>
 
-      <div class="hero-stage-copy">
-        <span class="hero-badge-pill">★ ★ ★ ★ 4 étoiles · {{ site.ratings.bookingScore }} Booking (Accueil {{ site.ratings.bookingWelcome }}) · {{ site.ratings.googleScore }} Google</span>
-        <h1 id="contenu-principal" tabindex="-1">Gîtes de charme 4★ à Baron-sur-Odon, proche Caen et Plages du Débarquement</h1>
-        <p class="hero-stage-subline">Trois maisons de charme, entre pierres normandes, forêt et chevaux.</p>
+      <div class="hero-left-col">
+        <div class="hero-stage-copy">
+          <span class="hero-badge-pill">★ ★ ★ ★ 4 étoiles · {{ site.ratings.bookingScore }} Booking (Accueil {{ site.ratings.bookingWelcome }}) · {{ site.ratings.googleScore }} Google</span>
+          <h1 id="contenu-principal" tabindex="-1">Gîtes de charme 4★ à Baron-sur-Odon, proche Caen et Plages du Débarquement</h1>
+          <p class="hero-stage-subline">Trois maisons de charme, entre pierres normandes, forêt et chevaux.</p>
+        </div>
 
         <div class="hero-host-pill">
           <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/07/cyril-steph-768x1024.jpg"
@@ -136,14 +150,9 @@ permalink: "/index.html"
             </div>
           </div>
 
-          <button type="submit" class="btn btn-forest" style="inline-size:100%;margin-block-start:0.9rem;">
+          <button type="submit" class="btn btn-forest" style="inline-size:100%;margin-block-start:0.75rem;">
             Voir les disponibilités &amp; tarifs directs
           </button>
-
-          <ul class="hero-glass-reassurance" role="list">
-            <li>✓ Annulation gratuite J-14</li>
-            <li>✓ Courses Drive rangées offertes</li>
-          </ul>
         </form>
       </search>
     </div>
@@ -194,6 +203,62 @@ permalink: "/index.html"
     </div>
   </div>
 </section>
+
+<!-- Visionneuse plein écran native <dialog> (30 photos du domaine, filtres par gîte, chargement à la demande) -->
+<script type="application/json" id="lightbox-gallery-data">
+[
+  {
+    "group": "domaine",
+    "giteName": "Le Clos de Baron-sur-Odon",
+    "caption": "Le domaine du XVIIIe siècle et ses pierres normandes",
+    "src": "assets/photos/hero.webp",
+    "alt": "Le Clos de Baron-sur-Odon : domaine normand du XVIIIe siècle et ses gîtes de charme 4 étoiles",
+    "url": "reservation/",
+    "ctaLabel": "Voir les disponibilités du Clos"
+  }{% for g in gites %}{% for photo in g.photos %},
+  {
+    "group": "{{ g.id }}",
+    "giteName": {{ g.name | dump | safe }},
+    "caption": {{ photo.caption | dump | safe }},
+    "src": "{{ photo.src | replace('/assets/', 'assets/') }}",
+    "alt": {{ photo.alt | dump | safe }},
+    "url": "{{ g.url | replace('/gites/', 'gites/') }}",
+    "ctaLabel": "Découvrir {{ g.name }} (dès {{ g.priceFrom }} €/nuit)"
+  }{% endfor %}{% endfor %}
+]
+</script>
+
+<dialog class="hero-lightbox" data-hero-lightbox aria-label="Galerie photo plein écran du Clos de Baron-sur-Odon">
+  <div class="hero-lightbox-inner">
+    <div class="hero-lightbox-bar">
+      <div class="hero-lightbox-filters" role="group" aria-label="Filtrer les photos par gîte">
+        <button type="button" class="lightbox-filter-btn" data-lightbox-filter="all" aria-pressed="true">Tout (30)</button>
+        {% for g in gites %}
+        <button type="button" class="lightbox-filter-btn" data-lightbox-filter="{{ g.id }}" aria-pressed="false">{{ g.name }} ({{ g.photos.length }})</button>
+        {% endfor %}
+      </div>
+      <div class="hero-lightbox-meta">
+        <span class="hero-lightbox-counter" data-lightbox-counter>1 / 30</span>
+        <button type="button" class="hero-lightbox-close" data-lightbox-close aria-label="Fermer la visionneuse plein écran">
+          ✕ Fermer
+        </button>
+      </div>
+    </div>
+    <figure class="hero-lightbox-figure">
+      <img src="/assets/photos/hero.webp" alt="" data-lightbox-img>
+      <figcaption>
+        <strong data-lightbox-gite>Le Clos de Baron-sur-Odon</strong>
+        <span aria-hidden="true"> — </span>
+        <span data-lightbox-caption>Le domaine du XVIIIe siècle et ses pierres normandes</span>
+      </figcaption>
+    </figure>
+    <div class="hero-lightbox-controls">
+      <button type="button" class="hero-lightbox-nav" data-lightbox-prev aria-label="Photo précédente">← Précédente</button>
+      <a href="/reservation/" class="hero-lightbox-cta" data-lightbox-cta>Voir les disponibilités du Clos →</a>
+      <button type="button" class="hero-lightbox-nav" data-lightbox-next aria-label="Photo suivante">Suivante →</button>
+    </div>
+  </div>
+</dialog>
 
 <!-- 2. NOS 3 GÎTES (Liens dédiés) -->
 <section class="section">
@@ -328,7 +393,7 @@ permalink: "/index.html"
         <div>
           <strong>Pourquoi réserver directement ici auprès de Stéphanie &amp; Cyril ?</strong>
           <p>
-            <strong>Tarif garanti 10 à 15 % inférieur</strong> aux plateformes de réservation (zéro commission intermédiaire), même souplesse d'annulation gratuite jusqu'à J-14, échanges directs et <strong>courses Leclerc Drive rangées gratuitement</strong> avant votre arrivée.
+            <strong>Tarif garanti 10 à 15 % inférieur</strong> aux plateformes de réservation (zéro commission intermédiaire), échanges directs avec vos hôtes et <strong>courses Leclerc Drive rangées gratuitement</strong> avant votre arrivée.
           </p>
         </div>
         <a href="/reservation/" class="btn btn-primary" style="flex-shrink:0;">Profiter du tarif direct</a>

@@ -2717,12 +2717,12 @@ fieldset {
   display: contents;
 }
 
-/* Mobile (< 58rem) : photo bien dégagée en haut avec titre en bas, puis vignettes, puis formulaire */
+/* Petit mobile (< 40rem / 640px) : 2/3 haut photo libre, H1 seul en bas sur dégradé doux, puis vignettes, puis puce hôtes, puis formulaire */
 .hero-media-frame {
   position: relative;
   grid-row: 1;
   grid-column: 1;
-  min-block-size: clamp(21rem, 56vw, 27rem);
+  min-block-size: clamp(19rem, 62vw, 24rem);
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--bg-forest-deep);
@@ -2742,12 +2742,17 @@ fieldset {
 .hero-stage-scrim {
   position: absolute;
   inset: 0;
+  opacity: 1;
   background: linear-gradient(
     180deg,
-    rgb(15 44 51 / 0.14) 0%,
-    rgb(15 44 51 / 0.45) 45%,
+    rgb(15 44 51 / 0) 0%,
+    rgb(15 44 51 / 0.08) 42%,
     rgb(15 44 51 / 0.86) 100%
   );
+}
+
+.hero-left-col {
+  display: contents;
 }
 
 .hero-stage-copy {
@@ -2756,7 +2761,7 @@ fieldset {
   grid-row: 1;
   grid-column: 1;
   align-self: end;
-  padding: clamp(1.15rem, 4vw, 1.85rem);
+  padding: 4.75rem 1.15rem 1.15rem;
   color: var(--text-on-dark);
 }
 
@@ -2774,13 +2779,60 @@ fieldset {
 }
 
 .hero-thumb-card {
-  flex: 0 0 11.5rem;
+  flex: 0 0 11rem;
   scroll-snap-align: start;
 }
 
 .hero-glass-card {
-  grid-row: 3;
+  grid-row: 4;
   grid-column: 1;
+}
+
+/* Tablette (40rem à 57.99rem / 640px à 927px) : texte + puce hôtes sur photo avec marge haute anti-collision + 3 vignettes pleine largeur */
+@media (min-width: 40rem) and (max-width: 57.99rem) {
+  .hero-media-frame {
+    min-block-size: clamp(23rem, 52vw, 28rem);
+  }
+
+  .hero-stage-scrim {
+    background: linear-gradient(
+      180deg,
+      rgb(15 44 51 / 0.14) 0%,
+      rgb(15 44 51 / 0.45) 45%,
+      rgb(15 44 51 / 0.86) 100%
+    );
+  }
+
+  .hero-left-col {
+    display: block;
+    position: relative;
+    z-index: 2;
+    grid-row: 1;
+    grid-column: 1;
+    align-self: end;
+    padding: 4.5rem 1.75rem 1.75rem;
+  }
+
+  .hero-stage-copy {
+    grid-row: auto;
+    grid-column: auto;
+    padding: 0;
+  }
+
+  .hero-thumbs-overlap {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    overflow: visible;
+  }
+
+  .hero-thumb-card {
+    flex: none;
+  }
+
+  .hero-glass-card {
+    grid-row: 3;
+  }
 }
 
 /* Desktop (>= 58rem) : scène plein cadre unifiée + glassmorphism à droite + 3 vignettes en chevauchement */
@@ -2800,8 +2852,7 @@ fieldset {
     grid-template-columns: 1.2fr minmax(20rem, 25rem);
     gap: clamp(1.5rem, 3vw, 2.5rem);
     align-items: center;
-    padding: clamp(2rem, 4vw, 3.25rem);
-    padding-block-end: clamp(3.5rem, 5vw, 4.75rem);
+    padding: clamp(3.5rem, 5vw, 4.25rem) clamp(2rem, 4vw, 3.25rem) clamp(3.75rem, 5vw, 4.75rem);
   }
 
   .hero-media-frame {
@@ -2823,11 +2874,18 @@ fieldset {
     );
   }
 
+  .hero-left-col {
+    display: block;
+    position: relative;
+    z-index: 2;
+  }
+
   .hero-stage-copy {
     grid-row: auto;
     grid-column: auto;
     align-self: center;
     padding: 0;
+    color: var(--text-on-dark);
   }
 
   .hero-glass-card {
@@ -2914,6 +2972,28 @@ fieldset {
   flex-shrink: 0;
 }
 
+@media (max-width: 39.99rem) {
+  .hero-badge-pill,
+  .hero-stage-subline {
+    display: none;
+  }
+
+  .hero-stage-copy h1 {
+    font-size: clamp(1.55rem, 6vw, 2rem);
+    margin: 0;
+  }
+
+  .hero-host-pill {
+    grid-row: 3;
+    grid-column: 1;
+    background-color: var(--bg-sand);
+    border-color: var(--border-subtle);
+    color: var(--text-primary);
+    border-radius: var(--radius-md);
+    padding: 0.65rem 0.9rem;
+  }
+}
+
 /* Carte de réservation Glassmorphism (verre transparent au repos, densifié à 0.96 au survol/focus) */
 .hero-glass-card {
   background-color: rgb(255 255 255 / 0.48);
@@ -2921,7 +3001,7 @@ fieldset {
   -webkit-backdrop-filter: blur(2px) saturate(100%);
   border: 1px solid rgb(255 255 255 / 0.25);
   border-radius: var(--radius-lg);
-  padding: 1.25rem 1.35rem;
+  padding: 1rem 1.2rem;
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.22), 0 2px 45px -15px rgb(15 44 51 / 0.42);
   color: var(--bg-forest-deep);
   transition: background-color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
@@ -2960,8 +3040,8 @@ fieldset {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.35rem 0.75rem;
-  margin-block-end: 0.9rem;
-  padding-block-end: 0.65rem;
+  margin-block-end: 0.65rem;
+  padding-block-end: 0.5rem;
   border-block-end: 1px solid var(--border-subtle);
 }
 
@@ -2980,7 +3060,7 @@ fieldset {
 .hero-glass-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0.6rem;
 }
 
 .hero-glass-full {
@@ -3074,4 +3154,219 @@ fieldset {
   .hero-thumb-card:hover {
     transform: none;
   }
+}
+
+/* Bouton Plein écran & Visionneuse native <dialog> du Hero */
+.hero-media-frame {
+  cursor: zoom-in;
+}
+
+.hero-fullscreen-btn {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-end: 0.85rem;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.45);
+  background-color: rgb(15 44 51 / 0.25);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-fullscreen-btn:hover {
+  background-color: var(--bg-forest-deep);
+  border-color: #ffffff;
+}
+
+@media (max-width: 30rem) {
+  .hero-fullscreen-btn span {
+    display: none;
+  }
+
+  .hero-fullscreen-btn {
+    padding: 0.55rem;
+    min-inline-size: 2.75rem;
+    justify-content: center;
+  }
+}
+
+.hero-lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-inline-size: 100vw;
+  max-block-size: 100dvh;
+  inline-size: min(96vw, 76rem);
+  color: #ffffff;
+  overflow: visible;
+}
+
+.hero-lightbox::backdrop {
+  background-color: rgb(10 24 28 / 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.hero-lightbox-inner {
+  display: grid;
+  gap: 0.85rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.hero-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero-lightbox-counter {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--logo-celadon-light);
+}
+
+.hero-lightbox-close,
+.hero-lightbox-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.45);
+  background-color: rgb(15 44 51 / 0.85);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero-lightbox-close:hover,
+.hero-lightbox-nav:hover {
+  background-color: #ffffff;
+  color: var(--bg-forest-deep);
+}
+
+.hero-lightbox-figure {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+}
+
+.hero-lightbox-figure img {
+  inline-size: auto;
+  max-inline-size: 100%;
+  max-block-size: 74dvh;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55);
+}
+
+.hero-lightbox-figure figcaption {
+  font-size: 0.92rem;
+  color: var(--text-on-dark);
+  text-align: center;
+}
+
+.hero-lightbox-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+/* Filtres par gîte & CTA contextuel dans la visionneuse plein écran */
+.hero-lightbox-bar {
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+
+.hero-lightbox-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lightbox-filter-btn {
+  min-block-size: 2.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.32);
+  background-color: rgb(15 44 51 / 0.7);
+  color: var(--text-on-dark);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lightbox-filter-btn:hover {
+  border-color: #ffffff;
+}
+
+.lightbox-filter-btn[aria-pressed="true"] {
+  background-color: var(--logo-celadon-light);
+  border-color: var(--logo-celadon-light);
+  color: var(--bg-forest-deep);
+}
+
+.hero-lightbox-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-inline-start: auto;
+}
+
+.hero-lightbox-controls {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-lightbox-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--logo-celadon-light);
+  color: var(--bg-forest-deep);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-lightbox-cta:hover {
+  background-color: #ffffff;
+}
+
+.is-zoomable {
+  cursor: zoom-in;
+}
+
+/* Blocage du scroll arrière-plan lorsqu'une modale <dialog> est ouverte */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.hero-lightbox {
+  overscroll-behavior: contain;
+}
+
+/* Cadrage optimal de la photo salon de L'Écrin dans la carte 3:2 */
+.gite-summary-media img[src*="clos-baron-sur-odon-11"] {
+  object-position: center 62%;
 }

@@ -57,7 +57,7 @@ for (const file of htmlFiles) {
     if (html.includes(term)) errors.push(`${rel}: contains forbidden string "${term}"`);
   }
 
-  // Validate all JSON-LD blocks
+  // Validate all JSON-LD and application/json blocks
   const ldMatches = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
   for (const m of ldMatches) {
     try {
@@ -68,6 +68,15 @@ for (const file of htmlFiles) {
       }
     } catch (e) {
       errors.push(`${rel}: invalid JSON-LD (${e.message})`);
+    }
+  }
+
+  const jsonMatches = [...html.matchAll(/<script type="application\/json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  for (const m of jsonMatches) {
+    try {
+      JSON.parse(m[1]);
+    } catch (e) {
+      errors.push(`${rel}: invalid application/json block (${e.message})`);
     }
   }
 
