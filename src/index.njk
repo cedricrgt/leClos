@@ -202,21 +202,57 @@ permalink: "/index.html"
   </div>
 </section>
 
-<!-- Visionneuse plein écran native <dialog> (photo 100 % nue, accessible WCAG 2.2) -->
+<!-- Visionneuse plein écran native <dialog> (30 photos du domaine, filtres par gîte, chargement à la demande) -->
+<script type="application/json" id="lightbox-gallery-data">
+[
+  {
+    "group": "domaine",
+    "giteName": "Le Clos de Baron-sur-Odon",
+    "caption": "Le domaine du XVIIIe siècle et ses pierres normandes",
+    "src": "assets/photos/hero.webp",
+    "alt": "Le Clos de Baron-sur-Odon : domaine normand du XVIIIe siècle et ses gîtes de charme 4 étoiles",
+    "url": "reservation/",
+    "ctaLabel": "Voir les disponibilités du Clos"
+  }{% for g in gites %}{% for photo in g.photos %},
+  {
+    "group": "{{ g.id }}",
+    "giteName": {{ g.name | dump | safe }},
+    "caption": {{ photo.caption | dump | safe }},
+    "src": "{{ photo.src | replace('/assets/', 'assets/') }}",
+    "alt": {{ photo.alt | dump | safe }},
+    "url": "{{ g.url | replace('/gites/', 'gites/') }}",
+    "ctaLabel": "Découvrir {{ g.name }} (dès {{ g.priceFrom }} €/nuit)"
+  }{% endfor %}{% endfor %}
+]
+</script>
+
 <dialog class="hero-lightbox" data-hero-lightbox aria-label="Galerie photo plein écran du Clos de Baron-sur-Odon">
   <div class="hero-lightbox-inner">
     <div class="hero-lightbox-bar">
-      <span class="hero-lightbox-counter" data-lightbox-counter>1 / 3</span>
-      <button type="button" class="hero-lightbox-close" data-lightbox-close aria-label="Fermer la visionneuse plein écran">
-        ✕ Fermer
-      </button>
+      <div class="hero-lightbox-filters" role="group" aria-label="Filtrer les photos par gîte">
+        <button type="button" class="lightbox-filter-btn" data-lightbox-filter="all" aria-pressed="true">Tout (30)</button>
+        {% for g in gites %}
+        <button type="button" class="lightbox-filter-btn" data-lightbox-filter="{{ g.id }}" aria-pressed="false">{{ g.name }} ({{ g.photos.length }})</button>
+        {% endfor %}
+      </div>
+      <div class="hero-lightbox-meta">
+        <span class="hero-lightbox-counter" data-lightbox-counter>1 / 30</span>
+        <button type="button" class="hero-lightbox-close" data-lightbox-close aria-label="Fermer la visionneuse plein écran">
+          ✕ Fermer
+        </button>
+      </div>
     </div>
     <figure class="hero-lightbox-figure">
       <img src="/assets/photos/hero.webp" alt="" data-lightbox-img>
-      <figcaption data-lightbox-caption>Le Clos &amp; le domaine</figcaption>
+      <figcaption>
+        <strong data-lightbox-gite>Le Clos de Baron-sur-Odon</strong>
+        <span aria-hidden="true"> — </span>
+        <span data-lightbox-caption>Le domaine du XVIIIe siècle et ses pierres normandes</span>
+      </figcaption>
     </figure>
     <div class="hero-lightbox-controls">
       <button type="button" class="hero-lightbox-nav" data-lightbox-prev aria-label="Photo précédente">← Précédente</button>
+      <a href="/reservation/" class="hero-lightbox-cta" data-lightbox-cta>Voir les disponibilités du Clos →</a>
       <button type="button" class="hero-lightbox-nav" data-lightbox-next aria-label="Photo suivante">Suivante →</button>
     </div>
   </div>

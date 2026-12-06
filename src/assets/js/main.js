@@ -1,90 +1,130 @@
 (() => {
   "use strict";
 
-  /* 0. Sélecteur de photo d'ambiance du Hero immersif + Visionneuse plein écran <dialog> */
+  /* 0. Sélecteur de photo d'ambiance du Hero + Visionneuse plein écran <dialog> (Accueil & Fiches Gîtes) */
+  const BASE = (document.body.dataset.base || "/").replace(/\/?$/, "/");
   const heroMainImg = document.querySelector("[data-hero-main-img]");
   const heroThumbs = Array.from(document.querySelectorAll("[data-hero-thumb]"));
+  let activeHeroPath = heroThumbs[0]?.dataset.imgPath || "assets/photos/hero.webp";
+
   if (heroMainImg && heroThumbs.length) {
-    const BASE = (document.body.dataset.base || "/").replace(/\/?$/, "/");
-    let activeHeroIndex = 0;
-
-    const getSlideData = (index) => {
-      const btn = heroThumbs[index] || heroThumbs[0];
-      const imgPath = btn.dataset.imgPath || "";
-      const label = btn.querySelector(".hero-thumb-label")?.textContent?.trim() || "";
-      return {
-        src: `${BASE}${imgPath.replace(/^\/+/, "")}`,
-        alt: btn.dataset.imgAlt || heroMainImg.alt,
-        label,
-      };
-    };
-
-    const setActiveHero = (index) => {
-      activeHeroIndex = (index + heroThumbs.length) % heroThumbs.length;
-      const slide = getSlideData(activeHeroIndex);
-      heroMainImg.src = slide.src;
-      heroMainImg.alt = slide.alt;
-      heroThumbs.forEach((other, idx) => {
-        other.setAttribute("aria-pressed", String(idx === activeHeroIndex));
-      });
-      return slide;
-    };
-
-    heroThumbs.forEach((btn, idx) => {
+    heroThumbs.forEach((btn) => {
       btn.addEventListener("click", () => {
-        setActiveHero(idx);
+        const imgPath = btn.dataset.imgPath;
+        if (!imgPath) return;
+        activeHeroPath = imgPath;
+        heroMainImg.src = `${BASE}${imgPath.replace(/^\/+/, "")}`;
+        heroMainImg.alt = btn.dataset.imgAlt || heroMainImg.alt;
+        heroThumbs.forEach((other) => {
+          other.setAttribute("aria-pressed", String(other === btn));
+        });
       });
     });
+  }
 
-    const lightbox = document.querySelector("[data-hero-lightbox]");
-    if (lightbox && typeof lightbox.showModal === "function") {
+  const lightbox = document.querySelector("[data-hero-lightbox]");
+  const galleryDataEl = document.querySelector("#lightbox-gallery-data");
+  if (lightbox && galleryDataEl && typeof lightbox.showModal === "function") {
+    let allSlides = [];
+    try {
+      allSlides = JSON.parse(galleryDataEl.textContent || "[]");
+    } catch {
+      allSlides = [];
+    }
+
+    if (allSlides.length) {
+      let currentFilter = "all";
+      let filteredSlides = allSlides;
+      let currentIndex = 0;
+
       const lbImg = lightbox.querySelector("[data-lightbox-img]");
+      const lbGite = lightbox.querySelector("[data-lightbox-gite]");
       const lbCaption = lightbox.querySelector("[data-lightbox-caption]");
       const lbCounter = lightbox.querySelector("[data-lightbox-counter]");
-      const openBtn = document.querySelector("[data-hero-open-lightbox]");
-      const mediaTrigger = document.querySelector("[data-hero-media-trigger]");
+      const lbCta = lightbox.querySelector("[data-lightbox-cta]");
       const closeBtn = lightbox.querySelector("[data-lightbox-close]");
       const prevBtn = lightbox.querySelector("[data-lightbox-prev]");
       const nextBtn = lightbox.querySelector("[data-lightbox-next]");
+      const filterBtns = Array.from(lightbox.querySelectorAll("[data-lightbox-filter]"));
 
-      const renderLightbox = (index) => {
-        const slide = setActiveHero(index);
-        if (lbImg) {
-          lbImg.src = slide.src;
-          lbImg.alt = slide.alt;
+      const applyFilter = (group, initialPath = null) => {
+        currentFilter = group;
+        filteredSlides = group === "all" ? allSlides : allSlides.filter((s) => s.group === group);
+        if (!filteredSlides.length) filteredSlides = allSlides;
+        filterBtns.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lightboxFilter === group));
+        });
+        if (initialPath) {
+          const found = filteredSlides.findIndex((s) => s.src === initialPath);
+          currentIndex = found >= 0 ? found : 0;
+        } else {
+          currentIndex = 0;
         }
-        if (lbCaption) lbCaption.textContent = slide.label;
-        if (lbCounter) lbCounter.textContent = `${activeHeroIndex + 1} / ${heroThumbs.length}`;
+        renderSlide(currentIndex);
       };
 
-      const openLightbox = () => {
-        renderLightbox(activeHeroIndex);
+      const renderSlide = (index) => {
+        currentIndex = (index + filteredSlides.length) % filteredSlides.length;
+        const slide = filteredSlides[currentIndex];
+        if (lbImg) {
+          lbImg.src = `${BASE}${slide.src.replace(/^\/+/, "")}`;
+          lbImg.alt = slide.alt || "";
+        }
+        if (lbGite) lbGite.textContent = slide.giteName || "";
+        if (lbCaption) lbCaption.textContent = slide.caption || "";
+        if (lbCounter) lbCounter.textContent = `${currentIndex + 1} / ${filteredSlides.length}`;
+        if (lbCta && slide.url) {
+          lbCta.href = `${BASE}${slide.url.replace(/^\/+/, "")}`;
+          lbCta.textContent = `${slide.ctaLabel || "Découvrir"} →`;
+        }
+      };
+
+      const openAtPath = (path) => {
+        applyFilter("all", path);
         if (!lightbox.open) lightbox.showModal();
       };
 
-      openBtn?.addEventListener("click", (event) => {
+      const openAtIndex = (idx) => {
+        currentFilter = "all";
+        filteredSlides = allSlides;
+        renderSlide(idx);
+        if (!lightbox.open) lightbox.showModal();
+      };
+
+      document.querySelector("[data-hero-open-lightbox]")?.addEventListener("click", (event) => {
         event.stopPropagation();
-        openLightbox();
+        openAtPath(activeHeroPath);
       });
 
-      mediaTrigger?.addEventListener("click", openLightbox);
-      closeBtn?.addEventListener("click", () => lightbox.close());
-      prevBtn?.addEventListener("click", () => renderLightbox(activeHeroIndex - 1));
-      nextBtn?.addEventListener("click", () => renderLightbox(activeHeroIndex + 1));
+      document.querySelector("[data-hero-media-trigger]")?.addEventListener("click", () => {
+        openAtPath(activeHeroPath);
+      });
 
-      // Fermer au clic sur le backdrop extérieur
+      document.querySelectorAll("[data-gite-lightbox-index]").forEach((fig) => {
+        fig.addEventListener("click", () => {
+          openAtIndex(Number(fig.dataset.giteLightboxIndex) || 0);
+        });
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => applyFilter(btn.dataset.lightboxFilter || "all"));
+      });
+
+      closeBtn?.addEventListener("click", () => lightbox.close());
+      prevBtn?.addEventListener("click", () => renderSlide(currentIndex - 1));
+      nextBtn?.addEventListener("click", () => renderSlide(currentIndex + 1));
+
       lightbox.addEventListener("click", (event) => {
         if (event.target === lightbox) lightbox.close();
       });
 
-      // Navigation clavier flèches gauche/droite quand la lightbox est ouverte
       lightbox.addEventListener("keydown", (event) => {
         if (event.key === "ArrowLeft") {
           event.preventDefault();
-          renderLightbox(activeHeroIndex - 1);
+          renderSlide(currentIndex - 1);
         } else if (event.key === "ArrowRight") {
           event.preventDefault();
-          renderLightbox(activeHeroIndex + 1);
+          renderSlide(currentIndex + 1);
         }
       });
     }

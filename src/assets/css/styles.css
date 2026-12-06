@@ -3092,8 +3092,8 @@ fieldset {
   padding: 0.45rem 0.85rem;
   border-radius: var(--radius-pill);
   border: 1px solid rgb(255 255 255 / 0.45);
-  background-color: rgb(15 44 51 / 0.78);
-  backdrop-filter: blur(8px);
+  background-color: rgb(15 44 51 / 0.25);
+  backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(8px);
   color: #ffffff;
   font: inherit;
@@ -3205,4 +3205,73 @@ fieldset {
   display: flex;
   justify-content: center;
   gap: 0.85rem;
+}
+
+/* Filtres par gîte & CTA contextuel dans la visionneuse plein écran */
+.hero-lightbox-bar {
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+
+.hero-lightbox-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.lightbox-filter-btn {
+  min-block-size: 2.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.32);
+  background-color: rgb(15 44 51 / 0.7);
+  color: var(--text-on-dark);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lightbox-filter-btn:hover {
+  border-color: #ffffff;
+}
+
+.lightbox-filter-btn[aria-pressed="true"] {
+  background-color: var(--logo-celadon-light);
+  border-color: var(--logo-celadon-light);
+  color: var(--bg-forest-deep);
+}
+
+.hero-lightbox-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-inline-start: auto;
+}
+
+.hero-lightbox-controls {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-lightbox-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  padding: 0.45rem 1.15rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--logo-celadon-light);
+  color: var(--bg-forest-deep);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-lightbox-cta:hover {
+  background-color: #ffffff;
+}
+
+.is-zoomable {
+  cursor: zoom-in;
 }
