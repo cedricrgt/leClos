@@ -112,14 +112,14 @@ permalink: "/index.html"
         <div class="hero-stage-copy">
           <span class="hero-badge-pill">★ ★ ★ ★ · {{ site.ratings.bookingScore }} Booking (Accueil {{ site.ratings.bookingWelcome }}) · {{ site.ratings.googleScore }} Google</span>
           <h1 id="contenu-principal" tabindex="-1">Gîtes de charme 4★ à Baron-sur-Odon, proche Caen et Plages du Débarquement</h1>
-          <p class="hero-stage-subline">Trois maisons de charme, entre pierres normandes, forêt et chevaux.</p>
+          <p class="hero-stage-subline">Trois maisons indépendantes, entre pierres de Caen, forêt et chevaux.</p>
         </div>
 
         <div class="hero-host-pill">
           <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/07/cyril-steph-768x1024.jpg"
                alt="Stéphanie et Cyril, vos hôtes au Clos de Baron-sur-Odon"
                width="88" height="88">
-          <span><strong>Accueillis par Stéphanie &amp; Cyril</strong> · Meilleur tarif direct garanti sans commission</span>
+          <span><strong>Accueillis en personne par Stéphanie &amp; Cyril</strong> · Note Accueil {{ site.ratings.bookingWelcome }}</span>
         </div>
       </div>
 
@@ -127,8 +127,8 @@ permalink: "/index.html"
       <search class="hero-glass-card" aria-label="Vérification rapide des disponibilités">
         <form action="/reservation/" method="get">
           <div class="hero-glass-head">
-            <strong>Réserver en direct</strong>
-            <span>Dès 145 € / nuit · -10 à -15 % vs OTA</span>
+            <strong>Réserver votre séjour</strong>
+            <span>À partir de 145 € / nuit</span>
           </div>
 
           <div class="hero-glass-fields">
@@ -151,7 +151,7 @@ permalink: "/index.html"
           </div>
 
           <button type="submit" class="btn btn-forest" style="inline-size:100%;margin-block-start:0.75rem;">
-            Voir les disponibilités &amp; tarifs directs
+            Voir les disponibilités
           </button>
         </form>
       </search>
@@ -265,17 +265,18 @@ permalink: "/index.html"
   <div class="container">
     <div class="section-header">
       <span class="eyebrow">Meublés de tourisme 4 étoiles · Baron-sur-Odon</span>
-      <h2>Trois maisons indépendantes pour chaque format de séjour.</h2>
+      <h2>Trois maisons indépendantes, en duo ou en famille.</h2>
       <p>Chaque gîte dispose de sa propre entrée, de sa terrasse privative avec barbecue et d'un accès au jardin arboré face aux chevaux.</p>
     </div>
 
     <div class="gite-summary-grid">
       {% for g in gites %}
-        {% set gdim = photosMeta[g.heroPhoto] %}
+        {% set cardImg = g.cardPhoto or g.heroPhoto %}
+        {% set gdim = photosMeta[cardImg] %}
         <article class="gite-summary-card">
           <div class="gite-summary-media">
-            <img src="{{ g.heroPhoto }}"
-                 alt="{{ g.heroAlt }}"
+            <img src="{{ cardImg }}"
+                 alt="{{ g.cardAlt or g.heroAlt }}"
                  loading="lazy" decoding="async"
                  width="{{ gdim.width or 1200 }}" height="{{ gdim.height or 800 }}">
           </div>
@@ -285,7 +286,7 @@ permalink: "/index.html"
             <p>{{ g.tagline }}</p>
             <div class="gite-summary-footer">
               <div>
-                <span class="unit-price-from">Tarif direct dès</span>
+                <span class="unit-price-from">À partir de</span>
                 <strong class="unit-price-val" style="font-size:1.35rem;">{{ g.priceFrom }} € <small>/ nuit</small></strong>
               </div>
               <a href="{{ g.url }}" class="btn btn-primary">Découvrir {{ g.name }}</a>
@@ -305,26 +306,22 @@ permalink: "/index.html"
            alt="Portrait de Cyril et Stéphanie souriants au Clos de Baron-sur-Odon"
            loading="lazy" decoding="async"
            width="768" height="1024">
-      <figcaption>Stéphanie &amp; Cyril — installés à Baron-sur-Odon avec leurs trois garçons, les chevaux voisins et la chouette effraie du domaine.</figcaption>
+      <figcaption>Stéphanie &amp; Cyril, installés à Baron-sur-Odon avec leurs trois garçons, face aux chevaux voisins.</figcaption>
     </figure>
 
     <div>
-      <span class="eyebrow">Une maison habitée par le sens de l'accueil</span>
-      <h2>De l'exigence des grands hôtels parisiens à la douceur d'un clos normand.</h2>
+      <span class="eyebrow">Vos hôtes · Stéphanie &amp; Cyril</span>
+      <h2>Le soin d'un 4 étoiles, la simplicité d'une maison de famille.</h2>
       <p>
-        Citadins et grands voyageurs pendant des années, nous avons eu un coup de foudre immédiat pour ce coin préservé de la vallée de l'Odon afin d'y voir grandir nos trois fils au vert, ralentir le rythme et ouvrir notre porte à des voyageurs venus de tous horizons.
+        Après des années en ville et de nombreux voyages, nous avons posé nos valises dans la vallée de l'Odon pour y élever nos trois garçons au calme et ouvrir les portes de ce domaine du XVIIIe siècle.
       </p>
       <p>
-        <strong>Stéphanie</strong> a appris l'art du détail en tant que Responsable Relation Clientèle au <em>Sofitel Paris Arc de Triomphe</em>, avant de rejoindre l'aventure familiale Harley-Davidson. <strong>Cyril</strong>, ancien ingénieur chez Thales, partage avec elle depuis 2018 la direction de la concession <em>Harley-Davidson de Caen</em>. De ce double parcours est née notre promesse : allier la rigueur feutrée d'un 4 étoiles à la chaleur décontractée d'une maison d'amis.
+        <strong>Stéphanie</strong> a travaillé comme Responsable Relation Clientèle au <em>Sofitel Paris Arc de Triomphe</em>. <strong>Cyril</strong>, ancien ingénieur chez Thales, dirige avec elle la concession <em>Harley-Davidson de Caen</em> depuis 2018. Que vous veniez en famille visiter les plages du Débarquement, entre amis pour un week-end au vert ou à moto sur les routes normandes, nous vous accueillons personnellement à votre arrivée.
       </p>
-
-      <blockquote class="hosts-quote">
-        « Que vous veniez en famille sur les traces du Débarquement, entre amis pour un week-end au vert ou à moto sur les routes normandes, nous aimons que vous vous sentiez attendus dès le portail franchi. »
-      </blockquote>
 
       <ul class="pillars-list" role="list">
         <li class="pillar-card">
-          <strong>Lits faits &amp; linge hôtelier</strong>
+          <strong>Lits faits &amp; linge fourni</strong>
           <p>Draps doux, serviettes moelleuses et maison chauffée avant votre arrivée en hiver.</p>
         </li>
         <li class="pillar-card">
@@ -332,8 +329,8 @@ permalink: "/index.html"
           <p>Commandez au E.Leclerc Drive d'Ifs : nous récupérons et rangeons vos courses gratuitement.</p>
         </li>
         <li class="pillar-card">
-          <strong>Conciergerie &amp; Mobilité</strong>
-          <p>Petit-déjeuner, planches normandes, vélos Serial 1 et motos Harley-Davidson livrées au Clos.</p>
+          <strong>Petit-déjeuner, planches &amp; deux-roues</strong>
+          <p>Petit-déjeuner sur place, planches normandes, vélos Serial 1 et motos Harley-Davidson livrées au Clos.</p>
         </li>
       </ul>
       <p style="margin-block-start:1.25rem;">
@@ -343,13 +340,13 @@ permalink: "/index.html"
   </div>
 </section>
 
-<!-- 4. AVIS CLIENTS VÉRIFIÉS + IDÉES DE SÉJOURS -->
+<!-- 4. AVIS CLIENTS VÉRIFIÉS -->
 <section class="section">
   <div class="container">
     <div id="avis" class="reviews-showcase" aria-labelledby="reviews-heading" style="margin-block-start:0;">
       <div class="reviews-header-bar">
         <div>
-          <span class="eyebrow" style="margin-block-end:0.35rem;">Paroles d'hôtes · {{ site.ratings.bookingCount }} séjours vérifiés</span>
+          <span class="eyebrow" style="margin-block-end:0.35rem;">Avis vérifiés · {{ site.ratings.bookingCount }} séjours</span>
           <h2 id="reviews-heading" style="margin:0;">Ce que nos voyageurs retiennent de leur passage au Clos.</h2>
         </div>
 
@@ -391,12 +388,12 @@ permalink: "/index.html"
 
       <div class="direct-guarantee-bar">
         <div>
-          <strong>Pourquoi réserver directement ici auprès de Stéphanie &amp; Cyril ?</strong>
+          <strong>Prêt à préparer votre séjour à Baron-sur-Odon ?</strong>
           <p>
-            <strong>Tarif garanti 10 à 15 % inférieur</strong> aux plateformes de réservation (zéro commission intermédiaire), échanges directs avec vos hôtes et <strong>courses Leclerc Drive rangées gratuitement</strong> avant votre arrivée.
+            Accueil en personne par Stéphanie &amp; Cyril, conseils de visites hors foule et <strong>courses E.Leclerc Drive rangées gratuitement</strong> avant votre arrivée.
           </p>
         </div>
-        <a href="/reservation/" class="btn btn-primary" style="flex-shrink:0;">Profiter du tarif direct</a>
+        <a href="/reservation/" class="btn btn-primary" style="flex-shrink:0;">Vérifier les disponibilités</a>
       </div>
     </div>
   </div>
@@ -421,7 +418,7 @@ permalink: "/index.html"
             <h3>{{ s.shortTitle }}</h3>
             <p>{{ s.excerpt }}</p>
             <p style="margin-block-start:1rem;">
-              <a href="{{ s.url }}" class="btn btn-primary">Lire l'itinéraire complet</a>
+              <a href="{{ s.url }}" class="btn btn-primary">Voir le programme</a>
             </p>
           </div>
         </article>

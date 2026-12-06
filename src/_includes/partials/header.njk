@@ -1,9 +1,9 @@
-  <!-- Bandeau supérieur d'hospitalité & transparence -->
+  <!-- Bandeau supérieur d'hospitalité -->
   <div class="top-bar">
     <div class="container top-bar-inner">
       <span>★ ★ ★ ★ Meublé de tourisme classé · {{ site.address.city }} (10 min de Caen · 25 min des Plages du Débarquement)</span>
       <span>
-        En direct avec {{ site.hosts }} : <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% if site.contact.phoneHref %} · <a href="tel:{{ site.contact.phoneHref }}"><strong>{{ site.contact.phoneDisplay }}</strong></a>{% endif %}
+        <a href="/contact/">Une question ? Écrivez à {{ site.hosts }}</a>{% if site.contact.phoneHref %} · <a href="tel:{{ site.contact.phoneHref }}"><strong>{{ site.contact.phoneDisplay }}</strong></a>{% endif %}
       </span>
     </div>
   </div>
@@ -85,7 +85,7 @@
           <li><a href="/autour-du-clos/"{% if page.url == "/autour-du-clos/" %} aria-current="page"{% endif %}>Autour du Clos</a></li>
           <li><a href="/sejours/"{% if page.url and page.url.startsWith("/sejours/") %} aria-current="page"{% endif %}>Idées de séjours</a></li>
           <li><a href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
-          <li><a href="/reservation/" class="btn btn-primary btn-nav"{% if page.url == "/reservation/" %} aria-current="page"{% endif %}>Réserver en direct</a></li>
+          <li><a href="/reservation/" class="btn btn-primary btn-nav"{% if page.url == "/reservation/" %} aria-current="page"{% endif %}>Réserver</a></li>
         </ul>
       </nav>
     </div>
