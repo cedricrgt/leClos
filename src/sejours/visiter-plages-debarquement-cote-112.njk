@@ -21,11 +21,23 @@ faq:
 permalink: "/sejours/visiter-plages-debarquement-cote-112/index.html"
 ---
 
-<section class="page-hero">
+{% set heroDim = photosMeta['/assets/photos/normandie/arromanches-mulberry.webp'] %}
+<section class="interior-hero-section">
   <div class="container">
-    <span class="eyebrow">Guide tourisme de mémoire · Bataille de Normandie 1944</span>
-    <h1 id="contenu-principal" tabindex="-1">{{ h1 }}</h1>
-    <p class="page-hero-lead">
+    <div class="editorial-hero-banner">
+      <img src="/assets/photos/normandie/arromanches-mulberry.webp"
+           alt="Vestiges du port artificiel Mulberry sur la plage d'Arromanches-les-Bains en Normandie"
+           fetchpriority="high"
+           width="{{ heroDim.width }}" height="{{ heroDim.height }}">
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+      <div class="editorial-hero-copy">
+        <span class="hero-badge-pill">Tourisme de mémoire · 2 à 4 jours</span>
+        <h1 id="contenu-principal" tabindex="-1">{{ h1 }}</h1>
+      </div>
+    </div>
+    <p class="editorial-hero-credit">Plage d'Arromanches et caissons du port Mulberry, à 30 minutes du Clos — Photo : Jebulon (CC0).</p>
+
+    <p class="gite-hero-summary">
       Visiter les Plages du Débarquement en courant d'un musée à l'autre fatigue vite. En séjournant à Baron-sur-Odon, au pied même de la Côte 112, vous rayonnez en 15 à 35 minutes sur tout le front anglo-canadien et américain tout en retrouvant le silence de la campagne chaque soir.
     </p>
 
@@ -47,15 +59,6 @@ permalink: "/sejours/visiter-plages-debarquement-cote-112/index.html"
         <dd>Mise en relation avec un guide conférencier D-Day sur demande</dd>
       </div>
     </dl>
-
-    {% set heroDim = photosMeta['/assets/photos/normandie/arromanches-mulberry.webp'] %}
-    <figure class="guide-hero-media">
-      <img src="/assets/photos/normandie/arromanches-mulberry.webp"
-           alt="Vestiges du port artificiel Mulberry sur la plage d'Arromanches-les-Bains en Normandie"
-           fetchpriority="high"
-           width="{{ heroDim.width }}" height="{{ heroDim.height }}">
-      <figcaption>Plage d'Arromanches et caissons du port Mulberry, à 30 minutes du Clos — Photo : Jebulon (CC0).</figcaption>
-    </figure>
   </div>
 </section>
 

@@ -28,8 +28,9 @@ Ce fichier définit les règles techniques, éditoriales et métier obligatoires
 
 ## 6. Workflow Git & Pull Requests (Obligatoire)
 - **Interdiction absolue de pusher directement sur `main`** (ni de fusionner soi-même sans validation humaine explicite).
+- **Approbation obligatoire avant tout `git push`** : ne jamais pousser une branche ni créer/mettre à jour une Pull Request sans accord explicite de l'utilisateur après revue locale.
 - Pour chaque évolution, correction ou refactorisation :
-  1. Créer une branche dédiée depuis `main` (ex. `feat/...`, `fix/...`, `chore/...`).
-  2. Commiter et pousser uniquement sur cette branche (`git push -u origin <branche>`).
-  3. Ouvrir une Pull Request ciblant `main` (via `gh pr create`) avec un résumé factuel des changements et des vérifications exécutées, puis attendre la revue et validation de l'utilisateur.
+  1. Créer une branche dédiée depuis `main` (ex. `feat/...`, `fix/...`, `chore/...`) et travailler localement (`npm run build && npm run audit`).
+  2. Présenter les changements à l'utilisateur et **attendre son approbation explicite** avant d'exécuter `git commit` / `git push -u origin <branche>` et `gh pr create`.
+  3. Attendre ensuite la revue et le merge de la Pull Request par l'utilisateur.
 

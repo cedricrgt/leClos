@@ -92,7 +92,7 @@ Le prototype initial ayant été conçu autour du seul *Cottage* avant l'ajout d
 - [ ] **Numéro(s) de téléphone / WhatsApp** à afficher publiquement (`index.html:1430`).
 - [ ] **Validation de la grille tarifaire exacte** par gîte et par saison (basse/moyenne/haute saison, minimum de nuits, frais de ménage éventuels, taxe de séjour exacte par adulte/nuit, tarif privatisation des 3 gîtes).
 - [ ] **Vérification d'équipements du Cottage** : confirmer ou retirer la mention *"poêle à granulés / cheminée"* et la capacité maximale exacte assurée (6, 8 ou 9 couchages).
-- [ ] **10e photo pour L'Écrin** (ou ajustement de la grille photo à 9 visuels).
+- [ ] **Photos paysage HD pour L'Écrin** (min. 1600 px de large) pour remplacer le Hero triptyque provisoire (les 9 photos actuelles sont en portrait `675×900`).
 - [ ] **Adhésion au médiateur de la consommation** (MTV ou autre médiateur agréé CECMC).
 
 ### 4.2. Arbitrages Techniques à Trancher avec Cédric
@@ -125,6 +125,7 @@ Le prototype initial ayant été conçu autour du seul *Cottage* avant l'ajout d
 ---
 
 ## 6. Journal des Modifications (Changelog Projet)
+- **2026-12-06 (PR `feat/heroes-interieurs`)** : Déploiement du système de **Heroes intérieurs unifiés** : Hero Gîte (~44vh avec carte tarif direct glassmorphism + bouton *« Voir les X photos »* connecté à la lightbox) sur les 3 fiches (`/gites/le-cottage/`, `/gites/le-ranch/`, `/gites/l-ecrin/`), et Hero Éditorial compact (~34vh) sur `/conciergerie-services/`, `/autour-du-clos/`, `/sejours/` et les 4 guides de séjour.
 - **2026-12-06 (PR `feat/hero-immersif`)** : Refonte du Hero de la page d'accueil en **Hero photographique plein cadre** (`hero.webp` converti en vrai WebP 1014×768), scrim directionnel WCAG 2.2 AA, bandeau de réservation en **glassmorphism** (fond translucide densifié au survol/focus, contraste texte 100 % préservé) et **3 vignettes d'ambiance en chevauchement** (Option B) permettant de basculer la grande photo du Hero.
 - **2026-12-06** : Refactorisation complète du prototype mono-page en **site multi-pages statique de production (Eleventy 11ty v3 -> `dist/`)** :
   - **16 pages générées** : Accueil (`/`), 3 fiches gîtes (`/gites/le-cottage/`, `/gites/le-ranch/`, `/gites/l-ecrin/`), `/conciergerie-services/`, `/autour-du-clos/`, `/reservation/` (stepper 3 étapes + devis dynamique JS), `/contact/` (+ `src/api/contact.php` sécurisé o2switch), 3 pages légales (`/mentions-legales/`, `/cgv/`, `/politique-confidentialite/`), et la rubrique `/sejours/` + 4 guides piliers SEO/GEO.
