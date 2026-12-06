@@ -1,0 +1,49 @@
+{% extends "layouts/base.njk" %}
+
+{% block headExtra %}
+  <!-- Données structurées Schema.org Article + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "{{ page.url | absoluteUrl(site.url) }}#article",
+        "headline": {{ h1 | dump | safe }},
+        "description": {{ description | dump | safe }},
+        "image": "{{ (ogImage or site.defaultOgImage) | absoluteUrl(site.url) }}",
+        "inLanguage": "fr-FR",
+        "datePublished": "{{ datePublished or '2026-12-06' }}",
+        "dateModified": "{{ dateModified or '2026-12-06' }}",
+        "author": {
+          "@type": "Organization",
+          "name": "{{ site.name }} ({{ site.hosts }})",
+          "url": "{{ '/' | absoluteUrl(site.url) }}"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "{{ site.name }}",
+          "url": "{{ '/' | absoluteUrl(site.url) }}"
+        },
+        "mainEntityOfPage": "{{ page.url | absoluteUrl(site.url) }}"
+      }{% if faq and faq.length %},
+      {
+        "@type": "FAQPage",
+        "@id": "{{ page.url | absoluteUrl(site.url) }}#faq",
+        "mainEntity": [
+          {% for item in faq %}
+          {
+            "@type": "Question",
+            "name": {{ item.q | dump | safe }},
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ item.a | dump | safe }}
+            }
+          }{% if not loop.last %},{% endif %}
+          {% endfor %}
+        ]
+      }{% endif %}
+    ]
+  }
+  </script>
+{% endblock %}

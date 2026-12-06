@@ -1,0 +1,53 @@
+---
+layout: layouts/base.njk
+title: "Politique de confidentialité & RGPD | Le Clos"
+description: "Traitement des données personnelles (RGPD), conservation, droits CNIL et mesure d'audience sans cookies sur le site Le Clos de Baron-sur-Odon."
+breadcrumbs:
+  - label: "Politique de confidentialité"
+permalink: "/politique-confidentialite/index.html"
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Protection des données personnelles · RGPD</span>
+    <h1 id="contenu-principal" tabindex="-1">Politique de confidentialité</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container legal-prose">
+    <h2>1. Responsable du traitement</h2>
+    <p>
+      Les données personnelles collectées sur <strong>{{ site.url }}</strong> sont traitées par <strong>{{ site.legalOperator }}</strong> ({{ site.name }}, {{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }} — <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>).
+    </p>
+
+    <h2>2. Données collectées et finalités</h2>
+    <p>Nous collectons uniquement les données strictement nécessaires à la gestion de vos demandes :</p>
+    <ul>
+      <li><strong>Formulaire de contact :</strong> nom, adresse e-mail, téléphone (optionnel) et message, afin de répondre à votre question sur nos gîtes ou services.</li>
+      <li><strong>Formulaire de réservation directe :</strong> nom complet, coordonnées de contact, dates de séjour, composition du foyer et options d'accueil choisies, afin d'établir votre contrat de location et préparer votre arrivée.</li>
+    </ul>
+    <p>Base légale : exécution de mesures précontractuelles ou du contrat de location (art. 6.1.b du RGPD), et obligation légale pour la facturation et la taxe de séjour (art. 6.1.c).</p>
+
+    <h2>3. Durée de conservation &amp; Destinataires</h2>
+    <ul>
+      <li><strong>Demandes de renseignement sans suite :</strong> supprimées au maximum 12 mois après le dernier échange.</li>
+      <li><strong>Dossiers de séjour et facturation :</strong> conservés pendant la durée légale fiscale et comptable applicable en France (jusqu'à 10 ans pour les pièces comptables).</li>
+      <li><strong>Destinataires :</strong> vos données sont exclusivement destinées à Stéphanie &amp; Cyril (hébergement en France chez {{ site.hostProvider.name }}). Elles ne sont jamais vendues, louées ni cédées à des courtiers publicitaires.</li>
+    </ul>
+
+    <h2>4. Cookies, Polices &amp; Mesure d'audience</h2>
+    <p>
+      Ce site est conçu dans le respect strict de votre vie privée :
+    </p>
+    <ul>
+      <li><strong>Polices auto-hébergées :</strong> les typographies du site sont servies directement depuis notre serveur en France (aucune requête vers Google Fonts).</li>
+      <li><strong>Mesure d'audience exemptée de consentement :</strong> lorsqu'elle est activée, la statistique de fréquentation repose sur <strong>Matomo auto-hébergé sur o2switch en mode sans cookies</strong> (anonymisation IP, conformité recommandation CNIL), ne nécessitant aucun traceur publicitaire.</li>
+    </ul>
+
+    <h2>5. Vos droits (RGPD &amp; CNIL)</h2>
+    <p>
+      Conformément au Règlement (UE) 2016/679 (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition au traitement de vos données. Pour exercer vos droits, écrivez à <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>. Vous disposez également du droit d'introduire une réclamation auprès de la <strong>CNIL</strong> (<a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr</a>).
+    </p>
+  </div>
+</section>

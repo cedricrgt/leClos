@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+title: "Idées de séjours en Normandie proche Caen | Le Clos"
+description: "4 itinéraires concrets au départ de Baron-sur-Odon : week-end famille, road-trip moto D-Day, tourisme de mémoire Côte 112 et escapade en amoureux près de Caen."
+ogImage: "/assets/photos/le-cottage/gite-le-cottage-01.webp"
+breadcrumbs:
+  - label: "Idées de séjours"
+permalink: "/sejours/index.html"
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Guides pratiques au départ de Baron-sur-Odon</span>
+    <h1 id="contenu-principal" tabindex="-1">Idées de séjours en Normandie depuis Le Clos de Baron-sur-Odon</h1>
+    <p class="page-hero-lead">
+      Plutôt que des listes génériques, nous avons regroupé quatre programmes réalistes basés sur les vrais temps de route depuis nos trois gîtes. Chaque guide vous aide à organiser vos journées et à choisir la maison qui correspond à votre groupe.
+    </p>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <div class="guides-grid">
+      {% for s in sejours %}
+        {% set sdim = photosMeta[s.image] %}
+        <article class="gite-summary-card">
+          <div class="gite-summary-media">
+            <img src="{{ s.image }}"
+                 alt="{{ s.imageAlt }}"
+                 {% if loop.first %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
+                 width="{{ sdim.width or 1200 }}" height="{{ sdim.height or 800 }}">
+          </div>
+          <div class="gite-summary-body">
+            <span class="space-tag" style="align-self:flex-start;">{{ s.duration }} · {{ s.audience }}</span>
+            <h2>{{ s.title }}</h2>
+            <p>{{ s.excerpt }}</p>
+            <p style="font-size:0.86rem;color:var(--bg-forest);"><strong>Accès :</strong> {{ s.access }}</p>
+            <div class="gite-summary-footer">
+              <a href="{{ s.url }}" class="btn btn-primary">Lire le programme</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

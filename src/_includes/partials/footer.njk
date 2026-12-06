@@ -1,0 +1,51 @@
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-block-end:0.75rem;">
+            <svg aria-hidden="true" viewBox="0 0 100 100" style="inline-size:2.6rem;block-size:2.6rem;flex-shrink:0;">
+              <use href="#owl-emblem"/>
+            </svg>
+            <h3 style="margin:0;">Le Clos de <em>Baron-sur-Odon</em></h3>
+          </div>
+          <p style="color:var(--text-on-dark-muted);font-size:0.88rem;">
+            Domaine normand du XVIIIe siècle réunissant 3 maisons de vacances indépendantes classées 4 étoiles (Le Ranch 55 m², L'Écrin 65 m² et Le Cottage 140 m², de 2 à 15 voyageurs) face aux chevaux, à 10 min de Caen et 25 min des Plages du Débarquement.
+          </p>
+        </div>
+
+        <div>
+          <h3>Nos gîtes &amp; séjours</h3>
+          <ul>
+            <li><a href="/gites/le-cottage/">Le Cottage (140 m² · 9 pers. max)</a></li>
+            <li><a href="/gites/le-ranch/">Le Ranch (55 m² · plain-pied · 4 pers.)</a></li>
+            <li><a href="/gites/l-ecrin/">L'Écrin (65 m² · 2 chambres · 4 pers.)</a></li>
+            <li><a href="/conciergerie-services/">Conciergerie, Drive offert &amp; Motos</a></li>
+            <li><a href="/autour-du-clos/">Autour du Clos &amp; Plages D-Day</a></li>
+            <li><a href="/sejours/">Idées de séjours en Normandie</a></li>
+            <li><a href="/reservation/">Tarifs &amp; Réservation directe</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Informations légales &amp; contact</h3>
+          <ul>
+            <li><a href="/contact/">Contact direct &amp; Accès</a></li>
+            <li><a href="/mentions-legales/">Mentions légales (LCEN)</a></li>
+            <li><a href="/cgv/">CGV Location Saisonnière &amp; Médiation MTV</a></li>
+            <li><a href="/politique-confidentialite/">Politique de confidentialité &amp; RGPD</a></li>
+            <li><a href="/llms.txt">Synthèse IA (llms.txt)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>
+          © {{ site.name }} — Exploitation : {{ site.legalOperator }} ({{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }} · Code APE {{ site.apeCode }} ·
+          {% if site.siret %}SIRET {{ site.siret }}{% else %}SIRET : à renseigner avant mise en ligne{% endif %} · Hébergement : {{ site.hostProvider.name }}).
+        </span>
+        <span>
+          <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% if site.contact.phoneHref %} · <a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phoneDisplay }}</a>{% endif %}
+        </span>
+      </div>
+    </div>
+  </footer>

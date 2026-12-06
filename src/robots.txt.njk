@@ -1,0 +1,29 @@
+---
+permalink: "/robots.txt"
+eleventyExcludeFromCollections: true
+---
+# robots.txt — {{ site.name }}
+# Autorise les moteurs de recherche classiques et les moteurs de réponse IA
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Crawlers IA citants explicitement autorisés
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: {{ site.url }}/sitemap.xml
+# Synthèse structurée pour agents IA : {{ site.url }}/llms.txt

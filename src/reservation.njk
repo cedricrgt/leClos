@@ -1,0 +1,338 @@
+---
+layout: layouts/base.njk
+title: "Réservation directe gîtes 4★ proche Caen | Le Clos"
+description: "Réservez en direct Le Ranch (145 €), L'Écrin (175 €) ou Le Cottage (215 €) à Baron-sur-Odon : zéro commission plateforme, annulation gratuite J-14 et Drive offert."
+ogImage: "/assets/photos/le-cottage/gite-le-cottage-05.webp"
+breadcrumbs:
+  - label: "Réservation directe"
+permalink: "/reservation/index.html"
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Réservation directe · Tarif garanti 10 à 15 % inférieur aux plateformes</span>
+    <h1 id="contenu-principal" tabindex="-1">Réserver votre gîte en direct au Clos de Baron-sur-Odon</h1>
+    <p class="page-hero-lead">
+      Sélectionnez votre maison, vos dates et vos options d'accueil en 3 étapes simples. Annulation sans frais jusqu'à 14 jours avant l'arrivée, Chèques-Vacances ANCV acceptés et courses E.Leclerc Drive rangées gratuitement.
+    </p>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <!-- Indicateur de progression en 3 étapes (Stepper accessible) -->
+    <ol class="stepper-nav" aria-label="Étapes de réservation">
+      <li>
+        <button type="button" class="stepper-btn" data-step-btn="1" aria-current="step">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <span>Gîte, dates &amp; voyageurs</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="stepper-btn" data-step-btn="2">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <span>Options &amp; conciergerie</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="stepper-btn" data-step-btn="3">
+          <span class="step-badge" aria-hidden="true">3</span>
+          <span>Coordonnées &amp; règlement</span>
+        </button>
+      </li>
+    </ol>
+
+    <form class="booking-layout" action="/reservation/" method="post" data-booking-form novalidate>
+      <div class="booking-panel">
+
+        <!-- ÉTAPE 1 : Gîte, Dates & Voyageurs -->
+        <div class="stepper-panel" data-step-panel="1">
+          <div class="step-header">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h2>Choisissez votre gîte, vos dates et vos voyageurs</h2>
+          </div>
+
+          <fieldset style="margin-block-end: 1.25rem;">
+            <legend class="legend-title">Quel gîte souhaitez-vous réserver ?</legend>
+            <div class="choice-stack">
+              {% for g in gites %}
+              <label class="choice-card" for="unit-{{ g.unitKey }}">
+                <input type="radio" id="unit-{{ g.unitKey }}" name="selected_unit" value="{{ g.unitKey }}"{% if g.unitKey == "140" %} checked{% endif %}>
+                <span class="choice-label-content">
+                  <span class="choice-title">{{ g.name }} ({{ g.maxGuests }} pers. max · {{ g.surface }} m²)</span>
+                  <span class="choice-price">{{ g.priceFrom }} € / nuit en direct</span>
+                  <span class="choice-desc">Au lieu d'environ {{ g.otaPrice }} €/nuit sur plateformes. {{ g.shortTag }}.</span>
+                </span>
+              </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          <div class="calendar-mockup" role="group" aria-label="Aperçu tarifaire selon le gîte sélectionné">
+            <div class="calendar-top">
+              <span class="calendar-month" data-cal-title>Aperçu tarifaire — Le Cottage (9 pers. max)</span>
+              <div class="calendar-legend">
+                <span><span class="legend-dot dot-free" aria-hidden="true"></span>Disponible (<span data-cal-price>215 €</span>)</span>
+                <span><span class="legend-dot dot-selected" aria-hidden="true"></span>Sélection</span>
+                <span><span class="legend-dot dot-booked" aria-hidden="true"></span>Indisponible</span>
+              </div>
+            </div>
+            <div class="calendar-grid" aria-hidden="true">
+              <span class="cal-dow">Lun</span><span class="cal-dow">Mar</span><span class="cal-dow">Mer</span><span class="cal-dow">Jeu</span><span class="cal-dow">Ven</span><span class="cal-dow">Sam</span><span class="cal-dow">Dim</span>
+              <span class="cal-day">10<small data-cal-price>215 €</small></span>
+              <span class="cal-day">11<small data-cal-price>215 €</small></span>
+              <span class="cal-day is-booked">12<small>Indisp.</small></span>
+              <span class="cal-day is-booked">13<small>Indisp.</small></span>
+              <span class="cal-day is-selected">14<small>Arrivée</small></span>
+              <span class="cal-day is-selected">15<small data-cal-price>215 €</small></span>
+              <span class="cal-day is-selected">16<small data-cal-price>215 €</small></span>
+              <span class="cal-day">17<small>Départ</small></span>
+              <span class="cal-day">18<small data-cal-price>215 €</small></span>
+              <span class="cal-day">19<small data-cal-price>215 €</small></span>
+              <span class="cal-day">20<small data-cal-price>215 €</small></span>
+              <span class="cal-day">21<small data-cal-price>215 €</small></span>
+              <span class="cal-day">22<small data-cal-price>215 €</small></span>
+              <span class="cal-day">23<small data-cal-price>215 €</small></span>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="book-checkin">Date d'arrivée <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="date" id="book-checkin" name="checkin_date" value="2027-05-14" required>
+            </div>
+            <div class="field">
+              <label for="book-checkout">Date de départ <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="date" id="book-checkout" name="checkout_date" value="2027-05-17" required>
+            </div>
+            <div class="field">
+              <label for="book-adults">Adultes <span class="required-mark" aria-hidden="true">*</span></label>
+              <select id="book-adults" name="adults" required>
+                <option value="1">1 adulte</option>
+                <option value="2" selected>2 adultes</option>
+                <option value="3">3 adultes</option>
+                <option value="4">4 adultes</option>
+                <option value="5">5 adultes</option>
+                <option value="6">6 adultes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="book-children">Enfants (-14 ans)</label>
+              <select id="book-children" name="children">
+                <option value="0" selected>Aucun enfant</option>
+                <option value="1">1 enfant</option>
+                <option value="2">2 enfants (lit bébé / chaise haute offerts)</option>
+                <option value="3">3 enfants</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stepper-actions">
+            <span></span>
+            <button type="button" class="btn btn-primary" data-next-step="2">Continuer vers les options →</button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 2 : Options & Conciergerie -->
+        <div class="stepper-panel" data-step-panel="2" hidden>
+          <div class="step-header">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h2>Personnalisez votre accueil (optionnel)</h2>
+          </div>
+
+          <fieldset>
+            <legend class="legend-title">Quelles attentions souhaitez-vous à votre arrivée ?</legend>
+            <div class="choice-stack">
+              <label class="choice-card" for="opt-drive">
+                <input type="checkbox" id="opt-drive" name="option_drive" value="yes" checked>
+                <span class="choice-label-content">
+                  <span class="choice-title">Récupération &amp; rangement de vos courses E.Leclerc Drive (Ifs)</span>
+                  <span class="choice-price">Offert (0 €)</span>
+                  <span class="choice-desc">Nous vous envoyons le créneau Drive à choisir 48h avant votre arrivée.</span>
+                </span>
+              </label>
+
+              <label class="choice-card" for="opt-platter">
+                <input type="checkbox" id="opt-platter" name="option_platter" value="45">
+                <span class="choice-label-content">
+                  <span class="choice-title">Planche apéritive du terroir normand (4 à 6 personnes)</span>
+                  <span class="choice-price">+ 45,00 €</span>
+                  <span class="choice-desc">Fromages AOP de Normandie, charcuterie artisanale, beurre d'Isigny et pain frais.</span>
+                </span>
+              </label>
+
+              <label class="choice-card" for="opt-breakfast">
+                <input type="checkbox" id="opt-breakfast" name="option_breakfast" value="15">
+                <span class="choice-label-content">
+                  <span class="choice-title">Petit-déjeuner continental (sur place ou en maison)</span>
+                  <span class="choice-price">15,00 € / pers. / matin</span>
+                  <span class="choice-desc">Réglable sur place selon le nombre de matins souhaités.</span>
+                </span>
+              </label>
+
+              <label class="choice-card" for="opt-bikes">
+                <input type="checkbox" id="opt-bikes" name="option_bikes" value="quote">
+                <span class="choice-label-content">
+                  <span class="choice-title">Location Vélos Électriques Serial 1 ou Moto Harley-Davidson</span>
+                  <span class="choice-price">Sur devis</span>
+                  <span class="choice-desc">Cyril vous recontacte avec les disponibilités de la concession de Caen.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="stepper-actions">
+            <button type="button" class="btn btn-outline" data-prev-step="1">← Retour aux dates</button>
+            <button type="button" class="btn btn-primary" data-next-step="3">Continuer vers vos coordonnées →</button>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 3 : Coordonnées, Échéancier & Règlement -->
+        <div class="stepper-panel" data-step-panel="3" hidden>
+          <div class="step-header">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h2>Vos coordonnées &amp; mode de règlement</h2>
+          </div>
+
+          <div class="form-stack" style="margin-block-end:1.5rem;">
+            <div class="field">
+              <label for="guest-name">Nom complet <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="guest-name" name="fullname" autocomplete="name" placeholder="Ex. : Claire Moreau" required>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="guest-email">Adresse e-mail <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="guest-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="claire.moreau@exemple.fr" required>
+              </div>
+              <div class="field">
+                <label for="guest-phone">Téléphone mobile <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="tel" id="guest-phone" name="phone" autocomplete="tel" placeholder="06 12 34 56 78" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="guest-note">Un mot pour Stéphanie &amp; Cyril (heure d'arrivée, lit bébé, remorque moto…)</label>
+              <textarea id="guest-note" name="guest_note" rows="3" placeholder="Ex. : Arrivée prévue vers 17h30 depuis Paris avec deux enfants."></textarea>
+            </div>
+          </div>
+
+          <fieldset style="margin-block-end:1.25rem;">
+            <legend class="legend-title">Rythme de règlement souhaité</legend>
+            <div class="choice-stack">
+              <label class="choice-card" for="schedule-deposit">
+                <input type="radio" id="schedule-deposit" name="payment_schedule" value="deposit" checked>
+                <span class="choice-label-content">
+                  <span class="choice-title">Acompte de 30 % à la confirmation (recommandé)</span>
+                  <span class="choice-price">30 %</span>
+                  <span class="choice-desc">Solde de 70 % à J-14. Annulation gratuite jusqu'à 14 jours avant l'arrivée.</span>
+                </span>
+              </label>
+              <label class="choice-card" for="schedule-full">
+                <input type="radio" id="schedule-full" name="payment_schedule" value="full">
+                <span class="choice-label-content">
+                  <span class="choice-title">Règlement intégral du séjour</span>
+                  <span class="choice-price">100 %</span>
+                  <span class="choice-desc">Un seul règlement, facture acquittée transmise dès validation.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset style="margin-block-end:1.25rem;">
+            <legend class="legend-title">Moyen de paiement préféré</legend>
+            <div class="payment-methods-tabs">
+              <label class="pay-tab" for="method-card">
+                <input type="radio" id="method-card" name="payment_method" value="card" checked>
+                <span>Carte / Stripe</span>
+              </label>
+              <label class="pay-tab" for="method-sepa">
+                <input type="radio" id="method-sepa" name="payment_method" value="sepa">
+                <span>Virement SEPA</span>
+              </label>
+              <label class="pay-tab" for="method-ancv">
+                <input type="radio" id="method-ancv" name="payment_method" value="ancv">
+                <span>Chèques-Vacances</span>
+              </label>
+              <label class="pay-tab" for="method-paypal">
+                <input type="radio" id="method-paypal" name="payment_method" value="paypal">
+                <span>PayPal</span>
+              </label>
+            </div>
+            <div class="payment-demo-notice">
+              <strong>Paiement sécurisé (module bancaire / Stripe en cours de raccordement) :</strong> par sécurité (conformité PCI-DSS), aucune coordonnée bancaire n'est saisie sur cette page. La validation enregistre votre demande de séjour en tarif direct et le lien de paiement sécurisé (Stripe, banque, RIB ou ANCV Connect) vous est adressé après confirmation.
+            </div>
+          </fieldset>
+
+          <div class="choice-card" style="padding:0.85rem;margin-block-end:1rem;">
+            <input type="checkbox" id="accept-cgv" name="accept_cgv" required>
+            <label for="accept-cgv" style="font-size:0.85rem;line-height:1.45;cursor:pointer;">
+              J'ai lu et j'accepte les <a href="/cgv/">conditions générales de location saisonnière</a> (annulation gratuite jusqu'à J-14, logements non-fumeurs, animaux non admis). <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+          </div>
+
+          <p class="rgpd-note">
+            <strong>Information RGPD :</strong> Les informations recueillies dans ce formulaire sont utilisées exclusivement par {{ site.legalOperator }} ({{ site.name }}) pour traiter votre demande de réservation et préparer votre accueil. Elles ne sont jamais revendues à des tiers. Pour exercer vos droits (accès, rectification, suppression), consultez notre <a href="/politique-confidentialite/">politique de confidentialité</a>.
+          </p>
+
+          <div class="stepper-actions">
+            <button type="button" class="btn btn-outline" data-prev-step="2">← Retour aux options</button>
+            <button type="submit" class="btn btn-primary">Valider ma réservation directe</button>
+          </div>
+
+          <div class="form-feedback" data-booking-feedback hidden tabindex="-1" role="status" aria-live="polite"></div>
+        </div>
+
+      </div>
+
+      <!-- COLONNE DROITE : Récapitulatif dynamique -->
+      <aside class="summary-aside" aria-label="Récapitulatif tarifaire de votre séjour">
+        <div class="summary-cottage-head">
+          <img data-summary-img src="/assets/photos/le-cottage/gite-le-cottage-05.webp" alt="Aperçu du gîte Le Cottage" width="144" height="96">
+          <div>
+            <strong data-summary-title style="font-size:1.05rem;">Le Cottage (9 pers. max)</strong>
+            <span data-summary-dates style="display:block;font-size:0.84rem;color:var(--text-secondary);">3 nuits · Tarif direct garanti (-10 à -15 % vs plateformes)</span>
+          </div>
+        </div>
+
+        <table class="summary-table">
+          <caption class="visually-hidden">Détail du tarif estimatif du séjour</caption>
+          <tbody>
+            <tr>
+              <th scope="row" data-summary-nights-label>3 nuits × 215,00 €</th>
+              <td data-summary-nights-val>645,00 €</td>
+            </tr>
+            <tr>
+              <th scope="row">Linge hôtelier 4★ &amp; ménage</th>
+              <td style="color:var(--status-ok);">Inclus</td>
+            </tr>
+            <tr>
+              <th scope="row">Courses E.Leclerc Drive rangées</th>
+              <td style="color:var(--status-ok);">Offert</td>
+            </tr>
+            <tr data-summary-platter-row hidden>
+              <th scope="row">Planche terroir normand</th>
+              <td>45,00 €</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="due-now-box" style="display:block;">
+          <div class="due-now-line">
+            <span data-summary-due-label>Acompte estimé (30 %)</span>
+            <strong data-summary-due-val>193,50 €</strong>
+          </div>
+          <p data-summary-due-note style="margin:0.35rem 0 0;font-size:0.82rem;color:var(--text-secondary);">
+            Solde de 451,50 € à régler 14 jours avant l'arrivée (annulation gratuite jusqu'à J-14).
+          </p>
+        </div>
+
+        <ul class="trust-list" role="list">
+          <li>✓ <strong>Meilleur tarif garanti :</strong> zéro commission OTA.</li>
+          <li>✓ <strong>Annulation flexible :</strong> remboursement intégral jusqu'à J-14.</li>
+          <li>✓ <strong>Échange direct :</strong> <a href="/contact/">contacter Stéphanie &amp; Cyril</a>.</li>
+        </ul>
+      </aside>
+    </form>
+  </div>
+</section>

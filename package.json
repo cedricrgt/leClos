@@ -1,0 +1,20 @@
+{
+  "name": "le-clos-de-baron-sur-odon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site statique multi-pages de production — Le Clos de Baron-sur-Odon (11ty v3, o2switch)",
+  "scripts": {
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "copy:fonts": "node scripts/copy-fonts.mjs",
+    "dev": "eleventy --serve --port=8080",
+    "build": "eleventy",
+    "audit": "node scripts/audit-dist.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "@fontsource/cormorant-garamond": "^5.2.5",
+    "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "sharp": "^0.33.5"
+  }
+}

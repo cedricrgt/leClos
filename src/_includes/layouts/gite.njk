@@ -1,0 +1,67 @@
+{% extends "layouts/base.njk" %}
+
+{% block headExtra %}
+  {% for g in gites %}
+    {% if g.id == giteId %}
+  <!-- Données structurées Schema.org VacationRental dédié -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VacationRental",
+    "@id": "{{ g.url | absoluteUrl(site.url) }}#vacation-rental",
+    "name": "{{ g.name }} — {{ site.name }}",
+    "description": {{ g.summary | dump | safe }},
+    "url": "{{ g.url | absoluteUrl(site.url) }}",
+    "image": [
+      {% for photo in g.photos %}
+      "{{ photo.src | absoluteUrl(site.url) }}"{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ],
+    "priceRange": "{{ g.priceFrom }} € – {{ g.otaPrice }} € / nuit",
+    "checkinTime": "{{ site.rules.checkinIso }}",
+    "checkoutTime": "{{ site.rules.checkoutIso }}",
+    "petsAllowed": false,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ site.address.street }}",
+      "postalCode": "{{ site.address.postalCode }}",
+      "addressLocality": "{{ site.address.city }}",
+      "addressRegion": "{{ site.address.region }}",
+      "addressCountry": "{{ site.address.country }}"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": {{ site.address.lat }},
+      "longitude": {{ site.address.lng }}
+    },
+    "containsPlace": {
+      "@type": "Accommodation",
+      "name": "{{ g.name }}",
+      "floorSize": {
+        "@type": "QuantitativeValue",
+        "value": {{ g.surface }},
+        "unitCode": "MTK"
+      },
+      "numberOfBedrooms": {{ g.bedrooms }},
+      "numberOfBathroomsTotal": {{ g.bathrooms }},
+      "occupancy": {
+        "@type": "QuantitativeValue",
+        "maxValue": {{ g.maxGuests }}
+      }
+    },
+    "amenityFeature": [
+      {% for am in g.amenities %}
+      { "@type": "LocationFeatureSpecification", "name": {{ am | dump | safe }}, "value": true }{% if not loop.last %},{% endif %}
+      {% endfor %}
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "9.7",
+      "bestRating": "10",
+      "ratingCount": {{ site.ratings.bookingCount }}
+    }
+  }
+  </script>
+    {% endif %}
+  {% endfor %}
+{% endblock %}

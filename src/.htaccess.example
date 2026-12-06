@@ -1,0 +1,44 @@
+# Configuration Apache / o2switch recommandée pour la mise en production
+# Le Clos de Baron-sur-Odon — Sécurité HTTP, Redirections SEO 301 & Cache Assets
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1. Forcer HTTPS et domaine canonique www
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} !^www\.leclosdebaronsurodon\.com$ [NC]
+  RewriteRule ^ https://www.leclosdebaronsurodon.com%{REQUEST_URI} [R=301,L]
+
+  # 2. Redirections 301 des anciennes URLs WordPress vers les nouvelles pages dédiées
+  RewriteRule ^cottage/?$ /gites/le-cottage/ [R=301,L]
+  RewriteRule ^visites/?$ /autour-du-clos/ [R=301,L]
+  RewriteRule ^quoi-faire-a-proximite-du-gite/?$ /autour-du-clos/ [R=301,L]
+  RewriteRule ^(mon-compte|my-account)/?$ / [R=301,L]
+
+  # 3. Désindexation propre des fausses routes multilingues ConveyThis non traduites
+  # (À supprimer uniquement lorsqu'une vraie version anglaise traduite humainement existera)
+  RewriteRule ^(en|es|de)(/.*)?$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # HSTS (1 an, sous-domaines inclus)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+  # Protection contre le reniflage MIME et le clickjacking
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+  # Content-Security-Policy stricte (polices .woff2 auto-hébergées : zéro Google Fonts)
+  # Si Matomo est activé sur stats.leclosdebaronsurodon.com, ajouter https://stats.leclosdebaronsurodon.com dans script-src et connect-src.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.leclosdebaronsurodon.com; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self';"
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

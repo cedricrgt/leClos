@@ -1,0 +1,16 @@
+# Dependencies & Build
+node_modules/
+dist/
+_site/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment & Secrets (PHP / o2switch)
+.env
+.env.local
+src/api/config.local.php
+*.log

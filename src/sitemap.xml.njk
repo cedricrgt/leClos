@@ -1,0 +1,17 @@
+---
+permalink: "/sitemap.xml"
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for item in collections.all %}
+  {%- if item.url and not item.data.eleventyExcludeFromCollections %}
+  <url>
+    <loc>{{ item.url | absoluteUrl(site.url) }}</loc>
+    <lastmod>{{ item.date | isoDate }}</lastmod>
+    <changefreq>{% if item.url == "/" %}weekly{% elif item.url.startsWith("/gites/") %}monthly{% elif item.url.startsWith("/sejours/") %}monthly{% else %}yearly{% endif %}</changefreq>
+    <priority>{% if item.url == "/" %}1.0{% elif item.url.startsWith("/gites/") %}0.9{% elif item.url == "/reservation/" %}0.9{% elif item.url.startsWith("/sejours/") %}0.8{% elif item.url == "/conciergerie-services/" or item.url == "/autour-du-clos/" or item.url == "/contact/" %}0.7{% else %}0.3{% endif %}</priority>
+  </url>
+  {%- endif %}
+{%- endfor %}
+</urlset>

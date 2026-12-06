@@ -1,0 +1,138 @@
+---
+layout: layouts/base.njk
+title: "Conciergerie, Drive offert & Accueil Motards | Le Clos"
+description: "Services sur-mesure à Baron-sur-Odon : courses E.Leclerc Drive rangées gratuitement, petit-déjeuner (15 €), planches normandes, vélos Serial 1 et Harley-Davidson."
+ogImage: "/assets/photos/le-ranch/gite-le-ranch-09.webp"
+breadcrumbs:
+  - label: "Conciergerie & Services"
+permalink: "/conciergerie-services/index.html"
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Conciergerie privée par Stéphanie &amp; Cyril</span>
+    <h1 id="contenu-principal" tabindex="-1">Conciergerie et services sur-mesure au Clos de Baron-sur-Odon</h1>
+    <p class="page-hero-lead">
+      Arriver en Normandie sans courir au supermarché, savourer un petit-déjeuner servi sur place ou partir sillonner la Côte Fleurie en vélo électrique Serial 1 ou en Harley-Davidson : nous préparons ces attentions à la demande dès votre réservation.
+    </p>
+  </div>
+</section>
+
+<section class="section section-forest">
+  <div class="container">
+    <div class="services-grid">
+      <article class="service-card">
+        <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/08/Cave-vin-bouteilles.jpg"
+             alt="Service gratuit de récupération et rangement des courses E.Leclerc Drive"
+             fetchpriority="high"
+             width="600" height="400">
+        <div class="service-body">
+          <span class="service-price-pill">100 % Offert par vos hôtes</span>
+          <h2>Courses E.Leclerc Drive rangées avant l'arrivée</h2>
+          <p>Passez votre commande en ligne au <strong>E.Leclerc Drive d'Ifs</strong> (12 min du Clos) sur le créneau convenu ensemble, puis transmettez-nous votre bon de retrait. Nous récupérons vos sacs gratuitement et rangeons le frais dans votre cuisine avant 16h.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/08/plateau-fromages-normandie.jpg"
+             alt="Plateau de fromages AOP normands et spécialités locales"
+             loading="lazy" decoding="async"
+             width="600" height="400">
+        <div class="service-body">
+          <span class="service-price-pill">15 € / pers. · Planches dès 45 €</span>
+          <h2>Petit-déjeuner continental &amp; Planches normandes</h2>
+          <p>Petit-déjeuner continental sur place, en maison ou à emporter (15 €/pers./matin). Pour le soir de votre arrivée : planches apéritives de fromages AOP normands, charcuterie artisanale, beurre d'Isigny et mini cave à vins à disposition.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/09/serial-1-rush-cty.webp"
+             alt="Vélo à assistance électrique Serial 1 par Harley-Davidson"
+             loading="lazy" decoding="async"
+             width="600" height="400">
+        <div class="service-body">
+          <span class="service-price-pill">Livrés directement au Clos</span>
+          <h2>Vélos électriques Serial 1 &amp; Harley-Davidson</h2>
+          <p>Dirigeants de la concession <strong>Harley-Davidson de Caen</strong>, Cyril et Stéphanie peuvent livrer devant votre gîte des vélos électriques Serial 1 pour la Voie Verte ou une moto Harley-Davidson pour vos boucles normandes.</p>
+        </div>
+      </article>
+
+      {% set ranchDim = photosMeta['/assets/photos/le-ranch/gite-le-ranch-09.webp'] %}
+      <article class="service-card">
+        <img src="/assets/photos/le-ranch/gite-le-ranch-09.webp"
+             alt="Accueil international pour les visites guidées D-Day en Normandie"
+             loading="lazy" decoding="async"
+             width="{{ ranchDim.width or 1200 }}" height="{{ ranchDim.height or 800 }}">
+        <div class="service-body">
+          <span class="service-price-pill">Sur demande</span>
+          <h2>Guide conférencier D-Day &amp; Baby-sitting</h2>
+          <p>Mise en relation avec un guide conférencier spécialisé sur les Plages du Débarquement et la Côte 112, ou garde d'enfants de confiance pour vous offrir un dîner à deux à Caen.</p>
+        </div>
+      </article>
+    </div>
+
+    <aside class="rider-banner" aria-labelledby="rider-heading">
+      <div>
+        <span class="eyebrow" style="margin-block-end:0.35rem;">Escale Road-Trip &amp; Motards · Ferry Ouistreham à 25 min</span>
+        <h2 id="rider-heading" style="margin-block-end:0.45rem;font-size:1.65rem;">Un hébergement pensé pour les motards en Normandie</h2>
+        <p style="margin:0;color:var(--text-on-dark-muted);font-size:0.95rem;">
+          Parking privé clos adapté aux motos et remorques, local fermé commun pour mettre vos machines à l'abri, buanderie pour sécher vos équipements après une averse normande, et roadbooks dessinés par Cyril &amp; Stéphanie entre Omaha Beach, Côte Fleurie et Suisse Normande.
+        </p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a href="/sejours/road-trip-moto-normandie-dday/" class="btn btn-primary">Voir notre itinéraire moto</a>
+        <a href="/contact/" class="btn btn-outline">Organiser un road-trip</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Équipements inclus sur le domaine</span>
+      <h2>Inclus dans chaque séjour, quel que soit votre gîte</h2>
+    </div>
+    <div class="spaces-grid">
+      <div class="space-card">
+        <span class="space-tag">Standard hôtelier 4★</span>
+        <h3>Lits faits &amp; linge complet</h3>
+        <ul>
+          <li>Lits faits avant votre arrivée</li>
+          <li>Linge de toilette et torchons fournis</li>
+          <li>Maison chauffée à température avant votre venue</li>
+        </ul>
+      </div>
+      <div class="space-card">
+        <span class="space-tag">Familles &amp; Bébés</span>
+        <h3>Équipements enfants offerts</h3>
+        <ul>
+          <li>Lit bébé et chaise haute sur demande</li>
+          <li>Barrières de sécurité (L'Écrin) et jeux de société</li>
+          <li>Grand trampoline, portique et ping-pong au jardin</li>
+        </ul>
+      </div>
+      <div class="space-card">
+        <span class="space-tag">Mobilité &amp; Sécurité</span>
+        <h3>Stationnement &amp; Local fermé</h3>
+        <ul>
+          <li>Parking privé clos gratuit sur place (accessible PMR)</li>
+          <li>Local fermé sécurisé pour vélos et motos</li>
+          <li>Wi-Fi gratuit dans les 3 maisons</li>
+        </ul>
+      </div>
+      <div class="space-card">
+        <span class="space-tag">Groupes jusqu'à 15 pers.</span>
+        <h3>Privatisation de 2 ou 3 gîtes</h3>
+        <ul>
+          <li>Réunissez Le Ranch, L'Écrin et Le Cottage (260 m² cumulés)</li>
+          <li>Intimité préservée pour chaque foyer</li>
+          <li>Devis personnalisé sur simple demande</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-block-start:2rem;">
+      <a href="/reservation/" class="btn btn-primary">Choisir mon gîte et mes options</a>
+    </p>
+  </div>
+</section>

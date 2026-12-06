@@ -1,0 +1,82 @@
+  <!-- Bandeau supérieur d'hospitalité & transparence -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span>★ ★ ★ ★ Meublé de tourisme classé · {{ site.address.city }} (10 min de Caen · 25 min des Plages du Débarquement)</span>
+      <span>
+        En direct avec {{ site.hosts }} : <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% if site.contact.phoneHref %} · <a href="tel:{{ site.contact.phoneHref }}"><strong>{{ site.contact.phoneDisplay }}</strong></a>{% endif %}
+      </span>
+    </div>
+  </div>
+
+  <!-- En-tête collant accessible -->
+  <header class="site-header">
+    <!-- Définition vectorielle fidèle 1:1 au logo Chouette Effraie Céladon -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <mask id="owl-cutouts">
+          <rect x="0" y="0" width="100" height="100" fill="#fff"/>
+          <circle cx="29.5" cy="40" r="19.5" fill="#000"/>
+          <circle cx="29.5" cy="40" r="8.8" fill="#fff"/>
+          <circle cx="70.5" cy="40" r="19.5" fill="#000"/>
+          <circle cx="70.5" cy="40" r="8.8" fill="#fff"/>
+          <path d="M50 49.2 C53.8 49.2 54.4 55.8 50 64.2 C45.6 55.8 46.2 49.2 50 49.2 Z" fill="#000"/>
+          <path d="M33.8 63.5 Q31.5 75.5 29 86.8" stroke="#000" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <path d="M66.2 63.5 Q68.5 75.5 71 86.8" stroke="#000" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          <ellipse cx="45.5" cy="75.5" rx="1.45" ry="2.15" fill="#000"/>
+          <ellipse cx="54.5" cy="75.5" rx="1.45" ry="2.15" fill="#000"/>
+          <ellipse cx="50" cy="79.6" rx="1.45" ry="2.15" fill="#000"/>
+          <ellipse cx="46.8" cy="84.5" rx="1.45" ry="2.15" fill="#000"/>
+          <ellipse cx="53.2" cy="84.5" rx="1.45" ry="2.15" fill="#000"/>
+        </mask>
+        <g id="owl-emblem">
+          <path mask="url(#owl-cutouts)"
+                d="M50 7.5 C74.5 7.5 92 18.2 92 40 C92 57.2 83 74.2 71.4 86.6 L68.6 83.6 Q60.2 91 50 96 Q39.8 91 31.4 83.6 L28.6 86.6 C17 74.2 8 57.2 8 40 C8 18.2 25.5 7.5 50 7.5 Z"
+                fill="var(--logo-celadon)"
+                stroke="var(--logo-celadon-stroke)"
+                stroke-width="1.4"
+                stroke-linejoin="round"/>
+        </g>
+      </defs>
+    </svg>
+
+    <div class="container header-inner">
+      <a class="brand-link" href="/" aria-label="Accueil — Le Clos de Baron-sur-Odon">
+        <svg class="brand-owl" aria-hidden="true" viewBox="0 0 100 100">
+          <use href="#owl-emblem"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Le Clos de <em>Baron-sur-Odon</em></span>
+          <span class="brand-sub">{{ site.tagline }}</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Principale">
+        <ul>
+          <li class="nav-item-dropdown">
+            <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-gites" data-dropdown-trigger>
+              Nos 3 Gîtes <span aria-hidden="true">▾</span>
+            </button>
+            <div id="menu-gites" class="nav-dropdown-menu" data-dropdown-menu>
+              <a href="/gites/le-cottage/"{% if page.url == "/gites/le-cottage/" %} aria-current="page"{% endif %}>
+                <strong>Le Cottage</strong>
+                <small>140 m² · Jusqu'à 9 pers. · Balnéo &amp; Babyfoot</small>
+              </a>
+              <a href="/gites/le-ranch/"{% if page.url == "/gites/le-ranch/" %} aria-current="page"{% endif %}>
+                <strong>Le Ranch</strong>
+                <small>55 m² · Plain-pied · 2 à 4 pers. · Vue chevaux</small>
+              </a>
+              <a href="/gites/l-ecrin/"{% if page.url == "/gites/l-ecrin/" %} aria-current="page"{% endif %}>
+                <strong>L'Écrin</strong>
+                <small>65 m² · 2 chambres · 4 pers. · Douche italienne</small>
+              </a>
+            </div>
+          </li>
+          <li><a href="/conciergerie-services/"{% if page.url == "/conciergerie-services/" %} aria-current="page"{% endif %}>Conciergerie</a></li>
+          <li><a href="/autour-du-clos/"{% if page.url == "/autour-du-clos/" %} aria-current="page"{% endif %}>Autour du Clos</a></li>
+          <li><a href="/sejours/"{% if page.url and page.url.startsWith("/sejours/") %} aria-current="page"{% endif %}>Idées de séjours</a></li>
+          <li><a href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
+          <li><a href="/reservation/" class="btn btn-primary btn-nav"{% if page.url == "/reservation/" %} aria-current="page"{% endif %}>Réserver en direct</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>

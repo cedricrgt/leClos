@@ -1,0 +1,238 @@
+[
+  {
+    "id": "le-cottage",
+    "unitKey": "140",
+    "name": "Le Cottage",
+    "url": "/gites/le-cottage/",
+    "ref": "Gîtes de France réf. 3628",
+    "surface": 140,
+    "maxGuests": 9,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "priceFrom": 215,
+    "otaPrice": 240,
+    "shortTag": "140 m² · Jusqu'à 9 pers. · Balnéo & Babyfoot",
+    "tagline": "Grande maison familiale de 140 m² avec baignoire balnéo, salon bar/babyfoot et jardin privatif de 48 m² face aux chevaux.",
+    "summary": "Pensé pour les familles nombreuses, les séjours multi-générations ou les retrouvailles entre amis, Le Cottage réunit 140 m² chaleureux entre pierres normandes et charpente mansardée. Au rez-de-chaussée : grande pièce de vie repas, cuisine ouverte équipée et accès direct au jardin privatif de 48 m² face aux paddocks. À l'étage : grand salon détente avec bar et babyfoot, deux chambres (dont une suite parentale avec salle d'eau) et une salle de bain avec baignoire balnéo.",
+    "heroPhoto": "/assets/photos/le-cottage/gite-le-cottage-05.webp",
+    "heroAlt": "Façade en pierre de Caen et terrasse privative de 48 m² du gîte Le Cottage à Baron-sur-Odon",
+    "seoTitle": "Gîte Le Cottage 9 pers. proche Caen — Balnéo & Babyfoot",
+    "seoDescription": "Louez Le Cottage (140 m², 9 pers. max) à Baron-sur-Odon, 10 min de Caen : baignoire balnéo, salon babyfoot, jardin privatif 48 m² face aux chevaux. Dès 215 €/nuit en direct.",
+    "h1": "Le Cottage : gîte familial 9 personnes avec balnéo proche Caen",
+    "spaces": [
+      {
+        "tag": "Étage mansardé",
+        "title": "Grand Salon, Bar & Babyfoot",
+        "items": [
+          "Grand salon lumineux sous charpente avec espace bar et babyfoot",
+          "Jeux pour enfants, télévision écran plat et Wi-Fi gratuit",
+          "Canapé convertible d'appoint portant la capacité totale jusqu'à 9 personnes"
+        ]
+      },
+      {
+        "tag": "2 Chambres · Balnéo",
+        "title": "Suite Parentale, Chambre Familiale & Balnéo",
+        "items": [
+          "Chambre 2 personnes (lit 160×200 cm) avec salle d'eau et WC attenants",
+          "Chambre familiale 4 personnes (lit 160×200 cm + lit superposé 80×190 cm)",
+          "Salle de bain dédiée avec baignoire balnéo et WC"
+        ]
+      },
+      {
+        "tag": "Rez-de-chaussée",
+        "title": "Pièce de Vie & Cuisine Ouverte",
+        "items": [
+          "Grande pièce de vie repas conviviale et WC indépendant",
+          "Cuisine ouverte équipée (four, lave-vaisselle, plaques, cafetière)",
+          "Buanderie (lave-linge, sèche-linge) et équipements bébé sur demande"
+        ]
+      },
+      {
+        "tag": "48 m² privatifs",
+        "title": "Terrasse, Jardin & Local Motos",
+        "items": [
+          "Terrasse et jardin privatifs de 48 m² avec table de pique-nique, chiliennes, parasol et barbecue",
+          "Accès au jardin commun (trampoline, portique, ping-pong) face aux chevaux",
+          "Local commun fermé pour vélos et motos, parking privé clos"
+        ]
+      }
+    ],
+    "amenities": [
+      "Baignoire balnéo",
+      "Babyfoot et espace bar",
+      "Terrasse et jardin privatifs 48 m²",
+      "Vue sur les chevaux",
+      "Parking privé clos et local motos/vélos",
+      "Courses E.Leclerc Drive rangées gratuitement"
+    ],
+    "photos": [
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-02.webp", "alt": "Le Cottage : grand salon mansardé avec espace bar, babyfoot et canapé bleu", "caption": "Grand salon mansardé, espace bar & babyfoot", "featured": true },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-05.webp", "alt": "Le Cottage : façade en pierre normande et terrasse privative de 48 m² avec chiliennes", "caption": "Façade en pierre & terrasse privative (48 m²)" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-04.webp", "alt": "Le Cottage : cuisine ouverte équipée sur la grande pièce de vie repas", "caption": "Cuisine ouverte & mur en pierre apparente" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-08.webp", "alt": "Le Cottage : chambre 2 personnes lit 160x200 avec dressing et salle d'eau attenante", "caption": "Chambre 160×200 cm, dressing & salle d'eau" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-01.webp", "alt": "Le Cottage : table de pique-nique sous parasol face aux chevaux du haras", "caption": "Déjeuner en plein air face aux chevaux" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-03.webp", "alt": "Le Cottage : grande table conviviale en chêne pour les repas en famille", "caption": "Pièce de vie repas au rez-de-chaussée" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-06.webp", "alt": "Le Cottage : jardin privatif clos de 48 m², chiliennes et barbecue en dur", "caption": "Jardin privatif (48 m²) & barbecue" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-07.webp", "alt": "Le Cottage : cuisine équipée, buanderie et accès direct terrasse", "caption": "Cuisine, buanderie & accès terrasse" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-09.webp", "alt": "Le Cottage : chambre 4 personnes avec lit 160x200 et lit superposé 80x190", "caption": "Chambre 4 pers. (160×200 + superposé 80×190)" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-10.webp", "alt": "Le Cottage : détails décoratifs chaleureux et matières naturelles", "caption": "Décoration soignée & confort 4 étoiles" }
+    ]
+  },
+  {
+    "id": "le-ranch",
+    "unitKey": "55",
+    "name": "Le Ranch",
+    "url": "/gites/le-ranch/",
+    "ref": "Gîtes de France réf. 3627",
+    "surface": 55,
+    "maxGuests": 4,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "priceFrom": 145,
+    "otaPrice": 173,
+    "shortTag": "55 m² · Plain-pied · 2 à 4 pers. · Vue chevaux",
+    "tagline": "Gîte de plain-pied de 55 m² à la décoration ranch chaleureuse, terrasse privative de 23 m² et vue directe sur les chevaux.",
+    "summary": "Aménagé entièrement de plain-pied dans une dépendance rénovée avec soin, Le Ranch est pensé pour un séjour en duo ou en petite famille (jusqu'à 4 personnes grâce au canapé convertible du salon). Que vous preniez votre café sur la terrasse privative de 23 m² ou que vous soyez attablés à l'intérieur, les chevaux du haras voisin accompagnent vos journées au calme de la vallée de l'Odon.",
+    "heroPhoto": "/assets/photos/le-ranch/gite-le-ranch-02.webp",
+    "heroAlt": "Pièce de vie lumineuse de plain-pied du gîte Le Ranch face aux prés des chevaux à Baron-sur-Odon",
+    "seoTitle": "Gîte Le Ranch plain-pied 4 pers. Normandie — Proche Caen",
+    "seoDescription": "Séjournez au Ranch (55 m², plain-pied, 2 à 4 pers.) à Baron-sur-Odon : lit 160×200, terrasse 23 m² avec barbecue face aux chevaux, 10 min de Caen. Dès 145 €/nuit en direct.",
+    "h1": "Le Ranch : gîte de plain-pied 2 à 4 personnes face aux chevaux",
+    "spaces": [
+      {
+        "tag": "Plain-pied · Tout inclus",
+        "title": "Pièce de Vie & Convivialité",
+        "items": [
+          "Coin repas vue chevaux et cuisine ouverte tout équipée (induction, lave-vaisselle, lave-linge)",
+          "Coin salon chaleureux avec canapé convertible (+2 couchages d'appoint) et TV",
+          "Appareil pierrade / raclette pour les soirées normandes"
+        ]
+      },
+      {
+        "tag": "Nuit & Salle d'eau",
+        "title": "Chambre 160×200 & Dressing",
+        "items": [
+          "1 chambre indépendante 2 personnes (lit 160×200 cm, literie 4★)",
+          "Dressing dédié et label Bienvenue bébé",
+          "Salle d'eau avec WC attenants à la chambre"
+        ]
+      },
+      {
+        "tag": "Terrasse 23 m²",
+        "title": "Extérieur & Loisirs Communs",
+        "items": [
+          "Terrasse privative de 23 m² : table, chaises, salon de jardin, parasol",
+          "Barbecue en dur face aux prés des chevaux des Écuries de l'Odon",
+          "Accès au jardin commun (trampoline, portique, ping-pong)"
+        ]
+      },
+      {
+        "tag": "Pratique & Motos",
+        "title": "Local Fermé & Situation",
+        "items": [
+          "Local commun fermé pour vélos ou motos et parking privé clos",
+          "Accès indépendant de plain-pied, mitoyen à un garage",
+          "Caen et Mémorial à 15–20 min, Plages du Débarquement à 25–30 min"
+        ]
+      }
+    ],
+    "amenities": [
+      "Logement de plain-pied 55 m²",
+      "Lit double 160×200 cm et dressing",
+      "Terrasse privative 23 m² avec barbecue en dur",
+      "Vue directe sur les chevaux",
+      "Local fermé motos et vélos",
+      "Courses E.Leclerc Drive rangées gratuitement"
+    ],
+    "photos": [
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-02.webp", "alt": "Le Ranch : pièce de vie lumineuse de plain-pied avec coin repas, salon et vue sur les chevaux", "caption": "Pièce de vie lumineuse de plain-pied face aux prés", "featured": true },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-03.webp", "alt": "Le Ranch : chambre indépendante lit 160x200 avec tête de lit bois brûlé", "caption": "Chambre 160×200 cm & tête de lit bois brûlé" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-11.webp", "alt": "Le Ranch : cuisine ouverte équipée avec plaques induction, lave-vaisselle et lave-linge", "caption": "Cuisine ouverte, lave-vaisselle & buanderie" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-07.webp", "alt": "Le Ranch : table repas avec vue directe sur un cheval du haras voisin", "caption": "Attablés face aux chevaux du haras voisin" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-05.webp", "alt": "Le Ranch : coin salon chaleureux avec grand téléviseur mural", "caption": "Salon détente, TV grand écran & ambiance ranch" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-08.webp", "alt": "Le Ranch : canapé convertible permettant 2 couchages supplémentaires", "caption": "Canapé convertible (+2 couchages d'appoint)" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-15.webp", "alt": "Le Ranch : chambre double lumineuse avec accès dressing et salle d'eau", "caption": "Chambre 2 pers., dressing & salle d'eau attenante" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-09.webp", "alt": "Le Ranch : miroir en rotin et accueil des voyageurs", "caption": "À 15–20 min de Caen & 25–30 min des plages" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-06.webp", "alt": "Le Ranch : décoration chaleureuse inspirée du style ranch", "caption": "Décoration soignée inspirée du style ranch" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-14.webp", "alt": "Chapeau de paille brodé Le Clos de Baron-sur-Odon dans le gîte Le Ranch", "caption": "Signature Le Clos de Baron-sur-Odon" }
+    ]
+  },
+  {
+    "id": "l-ecrin",
+    "unitKey": "65",
+    "name": "L'Écrin",
+    "url": "/gites/l-ecrin/",
+    "ref": "Maison indépendante 2 chambres",
+    "surface": 65,
+    "maxGuests": 4,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "priceFrom": 175,
+    "otaPrice": 203,
+    "shortTag": "65 m² · 2 chambres · 4 pers. · Douche italienne",
+    "tagline": "Maison indépendante de 65 m² avec deux vraies chambres à l'étage, salon insonorisé, grande douche à l'italienne et terrasse privée.",
+    "summary": "Conçue pour les familles avec enfants ou deux couples qui souhaitent chacun leur espace nuit, L'Écrin réunit 65 m² insonorisés entre pierres normandes, teintes sauge douces et équipements complets. Au rez-de-chaussée, une grande cuisine ouverte conviviale s'ouvre sur la terrasse privative avec barbecue, tandis que l'étage abrite deux chambres calmes (literie notée 9,6/10) et la salle d'eau minérale offre une large douche à l'italienne et une double vasque.",
+    "heroPhoto": "/assets/photos/l-ecrin/clos-baron-sur-odon-12.webp",
+    "heroAlt": "Cuisine ouverte équipée et table en chêne du gîte L'Écrin donnant sur le jardin à Baron-sur-Odon",
+    "seoTitle": "Gîte L'Écrin 2 chambres (4 pers.) proche Caen — 65 m²",
+    "seoDescription": "Réservez L'Écrin (65 m², 2 chambres séparées, 4 pers. max) à Baron-sur-Odon : douche à l'italienne, cuisine équipée, terrasse privée & barbecue. Dès 175 €/nuit en direct.",
+    "h1": "L'Écrin : maison de vacances 2 chambres (4 personnes) proche Caen",
+    "spaces": [
+      {
+        "tag": "65 m² · Rez-de-chaussée",
+        "title": "Salon Insonorisé & Cuisine Ouverte",
+        "items": [
+          "Entrée privée, pièce de vie insonorisée, coin salon et TV écran plat",
+          "Cuisine complète : four, plaques, micro-ondes, lave-vaisselle, grille-pain, bouilloire, machine à café",
+          "Table à manger conviviale donnant sur la terrasse"
+        ]
+      },
+      {
+        "tag": "Étage · 2 Chambres",
+        "title": "Nuits Calmes (Literie Notée 9,6/10)",
+        "items": [
+          "Chambre 1 : 1 grand lit double sous poutre, prises près du lit et rangements",
+          "Chambre 2 : 2 lits simples (+ lit pliant disponible sur demande)",
+          "Barrières de sécurité bébés, chaise haute et jeux de société"
+        ]
+      },
+      {
+        "tag": "Salle d'eau & Buanderie",
+        "title": "Douche à l'Italienne & Lave-linge",
+        "items": [
+          "Grande douche à l'italienne minérale, double vasque bois clair et WC",
+          "Lave-linge, sèche-linge, fer et table à repasser, étendoir",
+          "Linge de maison et serviettes de toilette fournis"
+        ]
+      },
+      {
+        "tag": "Extérieur & Clos",
+        "title": "Terrasse Privée & Services",
+        "items": [
+          "Terrasse privative carrelée avec mobilier extérieur, chiliennes, parasol et barbecue",
+          "Accès au jardin arboré, trampoline, portique, ping-pong et local motos/vélos",
+          "Caen et Festyland à 10–15 min, Plages du Débarquement à 25–30 min"
+        ]
+      }
+    ],
+    "amenities": [
+      "2 chambres séparées à l'étage (literie notée 9,6/10)",
+      "Grande douche à l'italienne et double vasque",
+      "Salon insonorisé et cuisine tout équipée",
+      "Lave-linge, sèche-linge et équipements bébé",
+      "Terrasse privative avec barbecue",
+      "Courses E.Leclerc Drive rangées gratuitement"
+    ],
+    "photos": [
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-12.webp", "alt": "L'Écrin : cuisine ouverte tout équipée, table ronde en chêne et porte vitrée sur le jardin", "caption": "Cuisine ouverte tout équipée & espace repas", "featured": true },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-10.webp", "alt": "L'Écrin : salon lumineux avec fauteuils confortables, tapis feuillage et TV écran plat", "caption": "Salon détente insonorisé & TV écran plat" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-09.webp", "alt": "L'Écrin : chambre parentale mansardée sous poutre avec grand lit double", "caption": "Chambre 1 : grand lit double sous poutre" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-08.webp", "alt": "L'Écrin : seconde chambre mansardée avec deux lits simples et fenêtre de toit", "caption": "Chambre 2 : 2 lits simples & parquet massif" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-14.webp", "alt": "L'Écrin : terrasse privative carrelée avec table rouge, chiliennes, parasol et barbecue", "caption": "Terrasse privative avec chiliennes & barbecue" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-02.webp", "alt": "L'Écrin : grande douche à l'italienne en carrelage minéral et robinetterie noire", "caption": "Grande douche à l'italienne minérale" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-07.webp", "alt": "L'Écrin : salle de bain double vasque bois clair, WC suspendu et espace buanderie", "caption": "Double vasque bois clair & buanderie" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-11.webp", "alt": "L'Écrin : vue du salon mur sauge vers le four et micro-ondes encastrés", "caption": "Salon sauge & coin cuisine encastrée" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-13.webp", "alt": "L'Écrin : escalier en chêne vers les chambres et table ronde 4 couverts", "caption": "Escalier en chêne vers l'étage nuit" }
+    ]
+  }
+]

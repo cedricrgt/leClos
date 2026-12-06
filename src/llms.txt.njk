@@ -1,0 +1,38 @@
+---
+permalink: "/llms.txt"
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }} — Domaine & 3 Gîtes de Charme 4★ en Normandie
+
+> Ancien manoir du XVIIIe siècle et ses 3 maisons de vacances indépendantes réhabilitées (55 m², 65 m² et 140 m², soit de 2 à 15 voyageurs), situé à Baron-sur-Odon (Calvados, Normandie), à 10 minutes de Caen et 25 minutes des plages du Débarquement. Accueil personnalisé par {{ site.hosts }} ({{ site.ratings.bookingScore }} sur Booking.com sur {{ site.ratings.bookingCount }} avis vérifiés dont {{ site.ratings.bookingWelcome }} Accueil et {{ site.ratings.bookingCleanliness }} Propreté, {{ site.ratings.googleScore }} sur Google).
+
+## Fiche d'identité rapide
+- **Nom officiel** : {{ site.name }}
+- **Classement & Notes** : 4 étoiles | {{ site.ratings.bookingScore }} Booking.com ({{ site.ratings.bookingCount }} avis) | {{ site.ratings.googleScore }} Google
+- **Adresse** : {{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }}, {{ site.address.region }}, France
+- **Coordonnées GPS** : {{ site.address.lat }}, {{ site.address.lng }}
+- **Tarifs directs** : {{ site.rules.priceRange }} (10 à 15 % moins cher que sur les plateformes OTA, annulation gratuite J-14)
+- **Horaires** : Arrivée {{ site.rules.checkin }} | Départ {{ site.rules.checkout }}
+- **Règles** : Non-fumeur, sans fêtes/EVG/EVJF, animaux non admis
+- **Contact direct** : {{ site.contact.email }} | {{ site.url }}/contact/
+
+## Pages principales du site
+- [Accueil — Le Clos de Baron-sur-Odon]({{ site.url }}/) : Présentation du domaine, des 3 maisons 4★, des hôtes Stéphanie & Cyril et des avis clients vérifiés.
+{% for g in gites -%}
+- [{{ g.name }} ({{ g.surface }} m², {{ g.maxGuests }} pers. max, dès {{ g.priceFrom }} €/nuit)]({{ g.url | absoluteUrl(site.url) }}) : {{ g.tagline }}
+{% endfor -%}
+- [Conciergerie & Services]({{ site.url }}/conciergerie-services/) : Courses E.Leclerc Drive d'Ifs récupérées et rangées gratuitement, petit-déjeuner (15 €/pers.), planches normandes (45 €), location de vélos électriques Serial 1 et motos Harley-Davidson livrées au Clos, guide conférencier D-Day.
+- [Autour du Clos]({{ site.url }}/autour-du-clos/) : Vallée de l'Odon et Côte 112 à pied, Festyland (8–15 min), Caen et Mémorial (15 min), Plages du Débarquement et Suisse Normande (25–35 min).
+- [Réservation directe]({{ site.url }}/reservation/) : Estimation tarifaire en direct sans commission plateforme, acompte 30 %, annulation gratuite J-14, CB / Virement / ANCV / PayPal.
+- [Contact & Accès]({{ site.url }}/contact/) : Coordonnées directes, accès voiture (2h20 Paris), train (Gare de Caen 15 min), ferry Ouistreham (25 min).
+
+## Guides de séjour (Itinéraires concrets depuis Baron-sur-Odon)
+- [Tous les guides de séjour]({{ site.url }}/sejours/)
+{% for s in sejours -%}
+- [{{ s.title }}]({{ s.url | absoluteUrl(site.url) }}) : {{ s.excerpt }}
+{% endfor %}
+
+## Informations légales
+- [Mentions légales (LCEN)]({{ site.url }}/mentions-legales/)
+- [Conditions Générales de Vente & Médiation MTV]({{ site.url }}/cgv/)
+- [Politique de confidentialité & RGPD]({{ site.url }}/politique-confidentialite/)

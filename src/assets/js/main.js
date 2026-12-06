@@ -1,0 +1,237 @@
+(() => {
+  "use strict";
+
+  /* 1. Menu déroulant accessible ("Nos 3 Gîtes") */
+  const dropdownTrigger = document.querySelector("[data-dropdown-trigger]");
+  const dropdownMenu = document.querySelector("[data-dropdown-menu]");
+
+  if (dropdownTrigger && dropdownMenu) {
+    const closeMenu = () => {
+      dropdownTrigger.setAttribute("aria-expanded", "false");
+      dropdownMenu.classList.remove("is-open");
+    };
+
+    dropdownTrigger.addEventListener("click", () => {
+      const expanded = dropdownTrigger.getAttribute("aria-expanded") === "true";
+      dropdownTrigger.setAttribute("aria-expanded", String(!expanded));
+      dropdownMenu.classList.toggle("is-open", !expanded);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!dropdownTrigger.parentElement.contains(event.target)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    });
+  }
+
+  /* 2. Tunnel de réservation en 3 étapes (/reservation/) */
+  const bookingForm = document.querySelector("[data-booking-form]");
+  if (bookingForm) {
+    const UNITS = {
+      "55": {
+        name: "Le Ranch (4 pers. max)",
+        price: 145,
+        ota: 173,
+        maxGuests: 4,
+        photo: "/assets/photos/le-ranch/gite-le-ranch-02.webp",
+      },
+      "65": {
+        name: "L'Écrin (4 pers. max)",
+        price: 175,
+        ota: 203,
+        maxGuests: 4,
+        photo: "/assets/photos/l-ecrin/clos-baron-sur-odon-12.webp",
+      },
+      "140": {
+        name: "Le Cottage (9 pers. max)",
+        price: 215,
+        ota: 240,
+        maxGuests: 9,
+        photo: "/assets/photos/le-cottage/gite-le-cottage-05.webp",
+      },
+    };
+
+    const panels = Array.from(bookingForm.querySelectorAll("[data-step-panel]"));
+    const stepBtns = Array.from(document.querySelectorAll("[data-step-btn]"));
+    const checkinInput = bookingForm.querySelector("#book-checkin");
+    const checkoutInput = bookingForm.querySelector("#book-checkout");
+    const platterInput = bookingForm.querySelector("#opt-platter");
+    const feedbackBox = bookingForm.querySelector("[data-booking-feedback]");
+
+    let currentStep = 1;
+
+    // Pré-remplissage depuis les paramètres d'URL (?unit=55|65|140&checkin=...&checkout=...)
+    const params = new URLSearchParams(window.location.search);
+    const paramUnit = params.get("unit");
+    const unitMap = { ranch: "55", ecrin: "65", cottage: "140", "55": "55", "65": "65", "140": "140" };
+    if (paramUnit && unitMap[paramUnit]) {
+      const radio = bookingForm.querySelector(`input[name="selected_unit"][value="${unitMap[paramUnit]}"]`);
+      if (radio) radio.checked = true;
+    }
+    if (params.get("checkin") && checkinInput) checkinInput.value = params.get("checkin");
+    if (params.get("checkout") && checkoutInput) checkoutInput.value = params.get("checkout");
+
+    const formatEuro = (val) =>
+      val.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+
+    const getNights = () => {
+      if (!checkinInput || !checkoutInput || !checkinInput.value || !checkoutInput.value) return 3;
+      const start = new Date(checkinInput.value);
+      const end = new Date(checkoutInput.value);
+      const diff = Math.round((end - start) / 86400000);
+      return diff >= 1 ? diff : 1;
+    };
+
+    const updateSummary = () => {
+      const checkedUnit = bookingForm.querySelector('input[name="selected_unit"]:checked');
+      const unitKey = checkedUnit ? checkedUnit.value : "140";
+      const unit = UNITS[unitKey] || UNITS["140"];
+      const nights = getNights();
+      const hasPlatter = platterInput ? platterInput.checked : false;
+      const schedule = bookingForm.querySelector('input[name="payment_schedule"]:checked')?.value || "deposit";
+
+      const stayTotal = unit.price * nights;
+      const total = stayTotal + (hasPlatter ? 45 : 0);
+      const dueNow = schedule === "full" ? total : Math.round(total * 30) / 100;
+
+      const sumImg = document.querySelector("[data-summary-img]");
+      const sumTitle = document.querySelector("[data-summary-title]");
+      const sumDates = document.querySelector("[data-summary-dates]");
+      const sumNightLabel = document.querySelector("[data-summary-nights-label]");
+      const sumNightVal = document.querySelector("[data-summary-nights-val]");
+      const sumPlatterRow = document.querySelector("[data-summary-platter-row]");
+      const sumDueLabel = document.querySelector("[data-summary-due-label]");
+      const sumDueVal = document.querySelector("[data-summary-due-val]");
+      const sumDueNote = document.querySelector("[data-summary-due-note]");
+
+      if (sumImg) {
+        sumImg.src = unit.photo;
+        sumImg.alt = `Aperçu du gîte ${unit.name}`;
+      }
+      if (sumTitle) sumTitle.textContent = unit.name;
+      if (sumDates) {
+        sumDates.textContent = `${nights} nuit${nights > 1 ? "s" : ""} · Tarif direct garanti (-10 à -15 % vs plateformes)`;
+      }
+      if (sumNightLabel) sumNightLabel.textContent = `${nights} nuit${nights > 1 ? "s" : ""} × ${unit.price},00 €`;
+      if (sumNightVal) sumNightVal.textContent = formatEuro(stayTotal);
+      if (sumPlatterRow) sumPlatterRow.hidden = !hasPlatter;
+      if (sumDueLabel) {
+        sumDueLabel.textContent = schedule === "full" ? "Total à régler (100 %)" : "Acompte estimé (30 %)";
+      }
+      if (sumDueVal) sumDueVal.textContent = formatEuro(dueNow);
+      if (sumDueNote) {
+        sumDueNote.textContent =
+          schedule === "full"
+            ? "Règlement intégral sans autre prélèvement avant votre arrivée."
+            : `Solde de ${formatEuro(total - dueNow)} à régler 14 jours avant l'arrivée (annulation gratuite jusqu'à J-14).`;
+      }
+
+      // Mise à jour des prix affichés dans l'aperçu calendrier
+      document.querySelectorAll("[data-cal-price]").forEach((el) => {
+        el.textContent = `${unit.price} €`;
+      });
+      const calTitle = document.querySelector("[data-cal-title]");
+      if (calTitle) calTitle.textContent = `Aperçu tarifaire — ${unit.name}`;
+    };
+
+    const showStep = (step) => {
+      currentStep = step;
+      panels.forEach((panel) => {
+        const s = Number(panel.dataset.stepPanel);
+        panel.hidden = s !== currentStep;
+      });
+      stepBtns.forEach((btn) => {
+        const s = Number(btn.dataset.stepBtn);
+        if (s === currentStep) {
+          btn.setAttribute("aria-current", "step");
+          btn.classList.remove("is-done");
+        } else {
+          btn.removeAttribute("aria-current");
+          btn.classList.toggle("is-done", s < currentStep);
+        }
+      });
+    };
+
+    const validateCurrentStep = () => {
+      const panel = panels.find((p) => Number(p.dataset.stepPanel) === currentStep);
+      if (!panel) return true;
+      const fields = panel.querySelectorAll("input[required], select[required], textarea[required]");
+      for (const field of fields) {
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          return false;
+        }
+      }
+      return true;
+    };
+
+    stepBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = Number(btn.dataset.stepBtn);
+        if (target <= currentStep || validateCurrentStep()) {
+          showStep(target);
+        }
+      });
+    });
+
+    bookingForm.querySelectorAll("[data-next-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (validateCurrentStep()) {
+          showStep(Number(btn.dataset.nextStep));
+          bookingForm.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    bookingForm.querySelectorAll("[data-prev-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        showStep(Number(btn.dataset.prevStep));
+        bookingForm.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    bookingForm.addEventListener("change", updateSummary);
+
+    bookingForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!validateCurrentStep()) return;
+      if (feedbackBox) {
+        const unitKey = bookingForm.querySelector('input[name="selected_unit"]:checked')?.value || "140";
+        const unit = UNITS[unitKey];
+        const guestName = bookingForm.querySelector("#guest-name")?.value || "";
+        feedbackBox.hidden = false;
+        feedbackBox.classList.remove("is-error");
+        feedbackBox.textContent = `Merci ${guestName}. Votre demande de pré-réservation pour ${unit.name} (${getNights()} nuits) a bien été préparée en mode pré-production (le module de paiement Stripe / bancaire sera branché lors de la mise en ligne définitive).`;
+        feedbackBox.focus();
+      }
+    });
+
+    showStep(1);
+    updateSummary();
+  }
+
+  /* 3. Feedback léger formulaire de contact (/contact/) */
+  const contactForm = document.querySelector("[data-contact-form]");
+  if (contactForm) {
+    const feedback = contactForm.querySelector("[data-contact-feedback]");
+    contactForm.addEventListener("submit", (event) => {
+      if (contactForm.dataset.demoMode === "true") {
+        event.preventDefault();
+        if (!contactForm.checkValidity()) {
+          contactForm.reportValidity();
+          return;
+        }
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.textContent = "Merci pour votre message. En environnement local de pré-production, l'envoi SMTP est désactivé ; sur o2switch, votre message sera transmis directement à Stéphanie & Cyril.";
+        }
+      }
+    });
+  }
+})();

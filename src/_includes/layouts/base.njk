@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Synthèse structurée GEO (llms.txt)">
+
+  <!-- Open Graph / Partage social (URLs absolues HTTPS) -->
+  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+  <meta property="og:title" content="{{ ogTitle or title }}">
+  <meta property="og:description" content="{{ ogDescription or description }}">
+  <meta property="og:image" content="{{ (ogImage or site.defaultOgImage) | absoluteUrl(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="/assets/css/styles.css">
+
+  {% if breadcrumbs and breadcrumbs.length %}
+  <!-- Données structurées BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": "{{ '/' | absoluteUrl(site.url) }}"
+      }{% for crumb in breadcrumbs %},
+      {
+        "@type": "ListItem",
+        "position": {{ loop.index + 1 }},
+        "name": {{ crumb.label | dump | safe }},
+        "item": "{{ (crumb.url or page.url) | absoluteUrl(site.url) }}"
+      }{% endfor %}
+    ]
+  }
+  </script>
+  {% endif %}
+
+  {% block headExtra %}{% endblock %}
+
+  {% if site.analytics.matomo.enabled %}
+  <!-- Matomo auto-hébergé sans cookies (exempté CNIL) -->
+  <script>
+    var _paq = window._paq = window._paq || [];
+    _paq.push(['disableCookies']);
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+      var u = "{{ site.analytics.matomo.url }}";
+      _paq.push(['setTrackerUrl', u + 'matomo.php']);
+      _paq.push(['setSiteId', '{{ site.analytics.matomo.siteId }}']);
+      var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+      g.async = true; g.src = u + 'matomo.js'; s.parentNode.insertBefore(g, s);
+    })();
+  </script>
+  {% endif %}
+</head>
+<body>
+  <a href="#contenu-principal" class="skip-link visually-hidden">Aller au contenu principal</a>
+
+  {% include "partials/header.njk" %}
+
+  <main>
+    {% include "partials/breadcrumbs.njk" %}
+    {{ content | safe }}
+  </main>
+
+  {% include "partials/footer.njk" %}
+
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+{% for g in gites %}
+  {% if g.id == giteId %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">★ ★ ★ ★ {{ g.ref }} · {{ g.shortTag }}</span>
+    <h1 id="contenu-principal" tabindex="-1">{{ g.h1 }}</h1>
+    <p class="page-hero-lead">{{ g.summary }}</p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;">
+      <a href="/reservation/?unit={{ g.unitKey }}" class="btn btn-primary">Réserver {{ g.name }} dès {{ g.priceFrom }} € / nuit</a>
+      <a href="/contact/" class="btn btn-outline">Poser une question à Stéphanie &amp; Cyril</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="gite-drawer-head" style="margin-block-end:1.5rem;">
+      <div>
+        <span class="space-tag">Galerie complète · {{ g.photos.length }} photographies officielles</span>
+        <h2>Découvrir {{ g.name }} pièce par pièce</h2>
+      </div>
+      <div class="gite-drawer-cta">
+        <div>
+          <span class="unit-price-from">Meilleur tarif direct dès</span>
+          <strong class="unit-price-val">{{ g.priceFrom }} € <small>/ nuit</small></strong>
+        </div>
+        <a href="/reservation/?unit={{ g.unitKey }}" class="btn btn-primary">Vérifier les dates</a>
+      </div>
+    </div>
+
+    <!-- Mosaïque 5 premières photos (image 1 = LCP prioritaire) -->
+    <div class="gallery-mosaic">
+      {% for photo in g.photos %}
+        {% if loop.index <= 5 %}
+          {% set dim = photosMeta[photo.src] %}
+          <figure class="gallery-item{% if photo.featured %} gallery-item-featured{% endif %}">
+            <img src="{{ photo.src }}"
+                 alt="{{ photo.alt }}"
+                 {% if loop.first %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}
+                 width="{{ dim.width or 1200 }}" height="{{ dim.height or 800 }}">
+            <figcaption>{{ photo.caption }}</figcaption>
+          </figure>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Pellicule des photos suivantes -->
+    <div class="gallery-filmstrip" aria-label="Autres photographies du gîte {{ g.name }}">
+      {% for photo in g.photos %}
+        {% if loop.index > 5 %}
+          {% set dim = photosMeta[photo.src] %}
+          <figure class="film-item">
+            <img src="{{ photo.src }}"
+                 alt="{{ photo.alt }}"
+                 loading="lazy" decoding="async"
+                 width="{{ dim.width or 1200 }}" height="{{ dim.height or 800 }}">
+            <figcaption>{{ photo.caption }}</figcaption>
+          </figure>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <!-- Répartition des espaces & couchages -->
+    <div class="section-header" style="margin-block-start:3rem;">
+      <span class="eyebrow">Répartition des pièces &amp; équipements vérifiés</span>
+      <h2>Tout le confort d'un meublé de tourisme 4 étoiles</h2>
+    </div>
+    <div class="spaces-grid">
+      {% for sp in g.spaces %}
+      <div class="space-card">
+        <span class="space-tag">{{ sp.tag }}</span>
+        <h3>{{ sp.title }}</h3>
+        <ul>
+          {% for item in sp.items %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Règles du domaine -->
+    <div class="house-rules-strip" aria-label="Informations pratiques du séjour">
+      <span class="rule-item"><strong>Arrivée :</strong> {{ site.rules.checkin }}</span>
+      <span class="rule-item"><strong>Départ :</strong> {{ site.rules.checkout }}</span>
+      <span class="rule-item"><strong>Tarif direct :</strong> Dès {{ g.priceFrom }} €/nuit (vs ~{{ g.otaPrice }} € sur plateformes)</span>
+      <span class="rule-item"><strong>Drive offert :</strong> Courses E.Leclerc d'Ifs rangées avant votre arrivée</span>
+      <span class="rule-item"><span class="rule-badge-restriction">Non-fumeur</span> Logement non-fumeur &amp; sans fêtes</span>
+      <span class="rule-item"><span class="rule-badge-restriction">Sans animaux</span> Animaux non admis</span>
+    </div>
+  </div>
+</section>
+
+<!-- Maillage interne : les 2 autres gîtes + privatisation -->
+<section class="section section-sand">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Les autres maisons du Clos</span>
+      <h2>Vous voyagez en plus petit comité ou en grande tribu ?</h2>
+      <p>Nos 3 maisons indépendantes peuvent se louer séparément ou ensemble (jusqu'à 15 personnes, 260 m² cumulés).</p>
+    </div>
+
+    <div class="gite-summary-grid" style="grid-template-columns:repeat(auto-fit, minmax(min(100%, 18rem), 1fr));">
+      {% for other in gites %}
+        {% if other.id != g.id %}
+          {% set odim = photosMeta[other.heroPhoto] %}
+          <article class="gite-summary-card">
+            <div class="gite-summary-media">
+              <img src="{{ other.heroPhoto }}" alt="{{ other.heroAlt }}" loading="lazy" decoding="async" width="{{ odim.width or 1200 }}" height="{{ odim.height or 800 }}">
+            </div>
+            <div class="gite-summary-body">
+              <span class="space-tag" style="align-self:flex-start;">{{ other.shortTag }}</span>
+              <h3>{{ other.name }}</h3>
+              <p>{{ other.tagline }}</p>
+              <div class="gite-summary-footer">
+                <strong>Dès {{ other.priceFrom }} € / nuit</strong>
+                <a href="{{ other.url }}" class="btn btn-outline">Voir {{ other.name }}</a>
+              </div>
+            </div>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+  {% endif %}
+{% endfor %}

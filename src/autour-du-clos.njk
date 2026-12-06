@@ -1,0 +1,87 @@
+---
+layout: layouts/base.njk
+title: "Autour du Clos : Caen, Côte 112 & Plages du Débarquement"
+description: "Que visiter depuis Baron-sur-Odon ? Vallée de l'Odon et Côte 112 à pied, Festyland à 8 min, Caen et Mémorial à 15 min, Plages du Débarquement et Suisse Normande à 25–35 min."
+ogImage: "/assets/photos/le-cottage/gite-le-cottage-01.webp"
+breadcrumbs:
+  - label: "Autour du Clos"
+permalink: "/autour-du-clos/index.html"
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Baron-sur-Odon · Au carrefour du Calvados</span>
+    <h1 id="contenu-principal" tabindex="-1">Autour du Clos : Vallée de l'Odon, Caen et Plages du Débarquement</h1>
+    <p class="page-hero-lead">
+      Installé à 10 minutes à l'ouest de Caen, Baron-sur-Odon offre le calme de la campagne face aux chevaux tout en plaçant le Mémorial de Caen, les Plages du Débarquement et la Suisse Normande à moins de 35 minutes de route.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="surroundings-grid">
+      <article class="distance-card">
+        <span class="distance-time">À pied · 1 à 5 min</span>
+        <h2>La nature au bout du jardin</h2>
+        <ul>
+          <li><strong>Écuries de l'Odon</strong> : les chevaux bordent directement les terrasses du domaine</li>
+          <li>Berges paisibles de l'Odon et Bois de Baron-sur-Odon</li>
+          <li>Forêt des Amis de Jean Bosco (sentiers familiaux ombragés)</li>
+          <li><strong>Côte 112 (Hill 112)</strong> : haut lieu stratégique de la Bataille de Normandie (été 1944)</li>
+        </ul>
+      </article>
+
+      <article class="distance-card">
+        <span class="distance-time">En voiture · 8 à 20 min</span>
+        <h2>Caen ducale, Mémorial &amp; Loisirs</h2>
+        <ul>
+          <li><strong>Parc Festyland</strong> à 8–15 min (idéal avec des enfants)</li>
+          <li><strong>Mémorial de Caen</strong> — Cité de l'Histoire pour la Paix (15–20 min)</li>
+          <li>Château de Guillaume le Conquérant, Abbaye aux Hommes et Abbaye aux Dames</li>
+          <li>Quartier médiéval du Vaugueux, Colline aux Oiseaux et marché de la Place Saint-Sauveur</li>
+        </ul>
+      </article>
+
+      <article class="distance-card">
+        <span class="distance-time">Échappées · 25 à 35 min</span>
+        <h2>Plages du Débarquement &amp; Suisse Normande</h2>
+        <ul>
+          <li>Ouistreham Riva-Bella (terminal ferry UK), Pegasus Bridge et <strong>Sword Beach</strong> (25 min)</li>
+          <li><strong>Juno Beach</strong>, <strong>Arromanches</strong> (port artificiel) et <strong>Omaha Beach</strong> / Colleville</li>
+          <li>Côte Fleurie et promenades Belle Époque à Cabourg</li>
+          <li>Reliefs, canoë, randonnées et routes sinueuses en <strong>Suisse Normande</strong> (30 min)</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Guides pratiques jour par jour</span>
+      <h2>Nos itinéraires clés en main au départ du Clos</h2>
+      <p>Chaque guide associe un programme concret avec les temps de trajet réels depuis Baron-sur-Odon et le gîte le mieux adapté à votre groupe.</p>
+    </div>
+
+    <div class="guides-grid">
+      {% for s in sejours %}
+        {% set sdim = photosMeta[s.image] %}
+        <article class="gite-summary-card">
+          <div class="gite-summary-media">
+            <img src="{{ s.image }}" alt="{{ s.imageAlt }}" loading="lazy" decoding="async" width="{{ sdim.width or 1200 }}" height="{{ sdim.height or 800 }}">
+          </div>
+          <div class="gite-summary-body">
+            <span class="space-tag" style="align-self:flex-start;">{{ s.duration }} · {{ s.audience }}</span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.excerpt }}</p>
+            <div class="gite-summary-footer">
+              <a href="{{ s.url }}" class="btn btn-primary">Consulter ce guide</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

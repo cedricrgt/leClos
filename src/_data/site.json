@@ -1,0 +1,121 @@
+{
+  "name": "Le Clos de Baron-sur-Odon",
+  "shortName": "Le Clos",
+  "tagline": "Gîtes de charme 4★ · Vallée de l'Odon, Normandie",
+  "url": "https://www.leclosdebaronsurodon.com",
+  "locale": "fr_FR",
+  "lang": "fr",
+  "hosts": "Stéphanie & Cyril",
+  "legalOperator": "Stéphanie Pottier-Ragot",
+  "apeCode": "6820A",
+  "siret": "",
+  "siretPlaceholder": "SIRET en cours d'enregistrement — à compléter dans src/_data/site.json",
+  "hostProvider": {
+    "name": "o2switch",
+    "legalForm": "SAS au capital de 100 000 €",
+    "address": "Chemin des Pardiaux, 63000 Clermont-Ferrand, France",
+    "siret": "510 909 807 00032",
+    "rcs": "RCS Clermont-Ferrand",
+    "phone": "04 44 44 60 40",
+    "url": "https://www.o2switch.fr"
+  },
+  "mediator": {
+    "name": "MTV — Médiation Tourisme et Voyage",
+    "address": "BP 80 303, 75823 Paris Cedex 17",
+    "url": "https://www.mtv.travel",
+    "statusNote": "Adhésion / référence de contrat à confirmer par l'exploitant avant mise en production."
+  },
+  "contact": {
+    "email": "contact@leclosdebaronsurodon.com",
+    "phoneDisplay": "",
+    "phoneHref": "",
+    "mobileDisplay": "",
+    "mobileHref": "",
+    "whatsappHref": "",
+    "instagram": "https://www.instagram.com/leclosdebaronsurodon",
+    "instagramHandle": "@leclosdebaronsurodon",
+    "mapsUrl": "https://maps.google.com/?q=1+ter+Route+de+Cheux+14210+Baron-sur-Odon"
+  },
+  "address": {
+    "street": "1 ter route de Cheux",
+    "postalCode": "14210",
+    "city": "Baron-sur-Odon",
+    "department": "Calvados",
+    "region": "Normandie",
+    "country": "FR",
+    "lat": 49.1328,
+    "lng": -0.4792
+  },
+  "ratings": {
+    "stars": 4,
+    "bookingScore": "9,7 / 10",
+    "bookingCount": 62,
+    "bookingWelcome": "10 / 10",
+    "bookingCleanliness": "9,9 / 10",
+    "googleScore": "4,8 / 5",
+    "ecrinBeddingScore": "9,6 / 10"
+  },
+  "rules": {
+    "checkin": "16h00 – 21h00",
+    "checkout": "07h00 – 10h00",
+    "checkinIso": "16:00",
+    "checkoutIso": "10:00",
+    "cancellation": "Annulation gratuite jusqu'à 14 jours avant l'arrivée",
+    "priceRange": "145 € – 240 € / nuit",
+    "paymentAccepted": "Carte Bancaire, Virement SEPA, Chèques-Vacances ANCV, PayPal",
+    "petsAllowed": false,
+    "smokingAllowed": false,
+    "partiesAllowed": false
+  },
+  "defaultOgImage": "/assets/photos/le-cottage/gite-le-cottage-05.webp",
+  "analytics": {
+    "matomo": {
+      "enabled": false,
+      "url": "https://stats.leclosdebaronsurodon.com/",
+      "siteId": "1",
+      "cookieLess": true
+    }
+  },
+  "reviews": [
+    {
+      "author": "David",
+      "initials": "D",
+      "source": "Avis vérifié Booking.com · France",
+      "quote": "Nous avons fortement aimé l'accueil des propriétaires qui sont fort sympathiques. Séjour très agréable, le logement est très propre ! La douche très agréable ! En plus à côté des chevaux. Je conseille fortement…"
+    },
+    {
+      "author": "Florian",
+      "initials": "F",
+      "source": "Avis vérifié Booking.com · France",
+      "quote": "Tout était parfait, hôte charmante et accueillante, logement irréprochable. Cadre reposant et agréable. Conseils gastronomiques au top."
+    },
+    {
+      "author": "Mélanie Lacasse",
+      "initials": "ML",
+      "source": "Avis Google · Séjour en mai",
+      "quote": "Quel magnifique havre de paix, chargé d'histoire. Nous avons passé un fabuleux séjour dans ce gîte d'exception, coquet à souhait, tout bien équipé…"
+    },
+    {
+      "author": "Riviere",
+      "initials": "R",
+      "source": "Avis vérifié Booking.com · France",
+      "quote": "Le cadre, la gentillesse et la bienveillance de l'hôte, la déco vraiment top, rien à dire."
+    },
+    {
+      "author": "Tomi Ylöstalo",
+      "initials": "TY",
+      "source": "Avis Google · 7 nuits en famille",
+      "lang": "en",
+      "quote": "What a gem! We stayed for 7 nights with family of four and loved it. Modern spacious apartment in the middle of beautiful and peaceful countryside. Still only 15mins from Caen and perfect base to visit all places of interest around Normandie.",
+      "translation": "Quelle pépite ! 7 nuits en famille à quatre, nous avons adoré. Logement moderne et spacieux au cœur d'une campagne paisible, à seulement 15 min de Caen."
+    },
+    {
+      "author": "Mylene Mac Duff",
+      "initials": "MM",
+      "source": "Avis Google · Séjour en mai",
+      "lang": "en",
+      "quote": "Our stay was magical! Surrounded by nature, this gem was so comfortable. Clean, well equipped kitchen, lots of space and perfectly located for daily trips…",
+      "translation": "Séjour magique ! Entourée par la nature, cette pépite était d'un grand confort. Cuisine propre et bien équipée, beaux espaces et emplacement idéal."
+    }
+  ]
+}

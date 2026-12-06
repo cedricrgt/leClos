@@ -1,0 +1,343 @@
+---
+layout: layouts/base.njk
+title: "Gîtes de charme 4★ proche Caen & Plages D-Day | Le Clos"
+description: "3 gîtes 4★ indépendants à Baron-sur-Odon, 10 min de Caen et 25 min des Plages du Débarquement : Le Ranch (4 pers.), L'Écrin (4 pers.) et Le Cottage (9 pers.)."
+ogTitle: "Le Clos de Baron-sur-Odon — Trois gîtes de charme 4★ en Normandie"
+ogDescription: "Le Ranch, L'Écrin et Le Cottage aux portes de Caen et des plages du Débarquement. Accueil par Stéphanie & Cyril (9,7/10 Booking, 4,8/5 Google)."
+ogImage: "/assets/photos/le-cottage/gite-le-cottage-05.webp"
+permalink: "/index.html"
+---
+
+{% block headExtra %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["VacationRental", "LodgingBusiness"],
+  "@id": "{{ site.url }}/#lodging",
+  "name": "{{ site.name }} — Le Ranch, L'Écrin & Le Cottage",
+  "description": "Trois gîtes de charme indépendants classés 4 étoiles (Le Ranch 55 m², L'Écrin 65 m² et Le Cottage 140 m²) à Baron-sur-Odon, à 10 minutes de Caen et 25 minutes des plages du Débarquement.",
+  "url": "{{ site.url }}/",
+  "email": "{{ site.contact.email }}",
+  {% if site.contact.phoneHref %}"telephone": "{{ site.contact.phoneHref }}",{% endif %}
+  "image": [
+    "{{ '/assets/photos/le-cottage/gite-le-cottage-05.webp' | absoluteUrl(site.url) }}",
+    "{{ '/assets/photos/le-ranch/gite-le-ranch-02.webp' | absoluteUrl(site.url) }}",
+    "{{ '/assets/photos/l-ecrin/clos-baron-sur-odon-12.webp' | absoluteUrl(site.url) }}"
+  ],
+  "starRating": {
+    "@type": "Rating",
+    "ratingValue": "4",
+    "bestRating": "5"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "9.7",
+    "bestRating": "10",
+    "ratingCount": {{ site.ratings.bookingCount }}
+  },
+  "priceRange": "{{ site.rules.priceRange }}",
+  "currenciesAccepted": "EUR",
+  "paymentAccepted": "{{ site.rules.paymentAccepted }}",
+  "checkinTime": "{{ site.rules.checkinIso }}",
+  "checkoutTime": "{{ site.rules.checkoutIso }}",
+  "petsAllowed": false,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ site.address.street }}",
+    "postalCode": "{{ site.address.postalCode }}",
+    "addressLocality": "{{ site.address.city }}",
+    "addressRegion": "{{ site.address.region }}",
+    "addressCountry": "{{ site.address.country }}"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": {{ site.address.lat }},
+    "longitude": {{ site.address.lng }}
+  },
+  "containsPlace": [
+    {% for g in gites %}
+    {
+      "@type": "Accommodation",
+      "name": "{{ g.name }} (jusqu'à {{ g.maxGuests }} pers.)",
+      "url": "{{ g.url | absoluteUrl(site.url) }}",
+      "floorSize": { "@type": "QuantitativeValue", "value": {{ g.surface }}, "unitCode": "MTK" },
+      "numberOfBedrooms": {{ g.bedrooms }},
+      "numberOfBathroomsTotal": {{ g.bathrooms }},
+      "occupancy": { "@type": "QuantitativeValue", "maxValue": {{ g.maxGuests }} }
+    }{% if not loop.last %},{% endif %}
+    {% endfor %}
+  ],
+  "amenityFeature": [
+    { "@type": "LocationFeatureSpecification", "name": "Baignoire balnéo (Le Cottage)", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Babyfoot et espace bar (Le Cottage)", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Terrasses privatives face aux chevaux", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Parking privé clos et local motos/vélos", "value": true },
+    { "@type": "LocationFeatureSpecification", "name": "Récupération gratuite des courses E.Leclerc Drive avant arrivée", "value": true }
+  ]
+}
+</script>
+{% endblock %}
+
+<!-- 1. HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">★ ★ ★ ★ Manoir du XVIIIe · {{ site.ratings.bookingScore }} Booking.com (Accueil {{ site.ratings.bookingWelcome }}) &amp; {{ site.ratings.googleScore }} Google</span>
+      <h1 id="contenu-principal" tabindex="-1">Gîtes de charme 4★ à Baron-sur-Odon, proche Caen et Plages du Débarquement</h1>
+      <p class="hero-subline">Trois maisons de charme, entre pierres normandes, forêt et chevaux.</p>
+      <p class="hero-lead">
+        À 10 minutes de Caen et 25 minutes des plages du Débarquement, choisissez la maison adaptée à votre séjour : <strong>Le Ranch</strong> de plain-pied (4 pers.), <strong>L'Écrin</strong> 2 chambres (4 pers.) ou <strong>Le Cottage</strong> avec balnéo et babyfoot (9 pers., ou jusqu'à 15 pers. en réunissant le Clos).
+      </p>
+
+      <div class="host-welcome-chip">
+        <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/07/cyril-steph-768x1024.jpg"
+             alt="Stéphanie et Cyril, vos hôtes au Clos de Baron-sur-Odon"
+             width="104" height="104">
+        <p>
+          <strong>Accueillis en personne par Stéphanie &amp; Cyril (note Accueil 10/10).</strong> En réservant ici en direct, vous bénéficiez du meilleur tarif garanti sans commission plateforme.
+        </p>
+      </div>
+
+      <search aria-label="Vérification rapide des disponibilités">
+        <form class="quick-book-bar" action="/reservation/" method="get">
+          <div class="quick-book-grid">
+            <div class="field">
+              <label for="quick-checkin">Arrivée</label>
+              <input type="date" id="quick-checkin" name="checkin" value="2027-05-14">
+            </div>
+            <div class="field">
+              <label for="quick-checkout">Départ</label>
+              <input type="date" id="quick-checkout" name="checkout" value="2027-05-17">
+            </div>
+            <div class="field">
+              <label for="quick-guests">Gîte souhaité</label>
+              <select id="quick-guests" name="unit">
+                <option value="140" selected>Le Cottage (9 pers. max)</option>
+                <option value="55">Le Ranch (4 pers. max)</option>
+                <option value="65">L'Écrin (4 pers. max)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-forest quick-book-submit">Voir le tarif direct</button>
+          </div>
+          <ul class="quick-reassurance" role="list">
+            <li>✓ <strong>Dès 145 € / nuit</strong> meilleur tarif direct</li>
+            <li>✓ Annulation gratuite J-14</li>
+            <li>✓ Courses E.Leclerc Drive rangées gratuitement</li>
+          </ul>
+        </form>
+      </search>
+    </div>
+
+    {% set heroDim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-05.webp'] %}
+    {% set floatDim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-01.webp'] %}
+    <div class="hero-visual">
+      <figure class="hero-frame">
+        <img src="/assets/photos/le-cottage/gite-le-cottage-05.webp"
+             alt="Façade en pierre de Caen, toit d'ardoise et terrasse ensoleillée du Clos de Baron-sur-Odon"
+             fetchpriority="high"
+             width="{{ heroDim.width or 1199 }}" height="{{ heroDim.height or 800 }}">
+      </figure>
+
+      <div class="hero-floating-card">
+        <img src="/assets/photos/le-cottage/gite-le-cottage-01.webp"
+             alt="Terrasse dressée face aux paddocks des chevaux à Baron-sur-Odon"
+             loading="lazy" decoding="async"
+             width="{{ floatDim.width or 1200 }}" height="{{ floatDim.height or 800 }}">
+        <p>
+          <strong>Terrasses privatives face aux paddocks</strong><br>
+          Déjeunez face aux chevaux des Écuries de l'Odon, à 5 minutes à pied de la rivière et des bois.
+        </p>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <strong>3 Gîtes 4★</strong>
+          <span>Le Ranch · L'Écrin · Le Cottage</span>
+        </div>
+        <div class="metric-box">
+          <strong>2 à 15 pers.</strong>
+          <span>En duo, famille ou tribu</span>
+        </div>
+        <div class="metric-box">
+          <strong>10 / 10</strong>
+          <span>Accueil · 62 avis vérifiés</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. NOS 3 GÎTES (Liens dédiés) -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Meublés de tourisme 4 étoiles · Baron-sur-Odon</span>
+      <h2>Trois maisons indépendantes pour chaque format de séjour.</h2>
+      <p>Chaque gîte dispose de sa propre entrée, de sa terrasse privative avec barbecue et d'un accès au jardin arboré face aux chevaux.</p>
+    </div>
+
+    <div class="gite-summary-grid">
+      {% for g in gites %}
+        {% set gdim = photosMeta[g.heroPhoto] %}
+        <article class="gite-summary-card">
+          <div class="gite-summary-media">
+            <img src="{{ g.heroPhoto }}"
+                 alt="{{ g.heroAlt }}"
+                 loading="lazy" decoding="async"
+                 width="{{ gdim.width or 1200 }}" height="{{ gdim.height or 800 }}">
+          </div>
+          <div class="gite-summary-body">
+            <span class="space-tag" style="align-self:flex-start;">{{ g.shortTag }}</span>
+            <h3>{{ g.name }}</h3>
+            <p>{{ g.tagline }}</p>
+            <div class="gite-summary-footer">
+              <div>
+                <span class="unit-price-from">Tarif direct dès</span>
+                <strong class="unit-price-val" style="font-size:1.35rem;">{{ g.priceFrom }} € <small>/ nuit</small></strong>
+              </div>
+              <a href="{{ g.url }}" class="btn btn-primary">Découvrir {{ g.name }}</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- 3. VOS HÔTES -->
+<section id="vos-hotes" class="section section-sand">
+  <div class="container hosts-grid">
+    <figure class="hosts-portrait">
+      <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/07/cyril-steph-768x1024.jpg"
+           alt="Portrait de Cyril et Stéphanie souriants au Clos de Baron-sur-Odon"
+           loading="lazy" decoding="async"
+           width="768" height="1024">
+      <figcaption>Stéphanie &amp; Cyril — installés à Baron-sur-Odon avec leurs trois garçons, les chevaux voisins et la chouette effraie du domaine.</figcaption>
+    </figure>
+
+    <div>
+      <span class="eyebrow">Une maison habitée par le sens de l'accueil</span>
+      <h2>De l'exigence des grands hôtels parisiens à la douceur d'un clos normand.</h2>
+      <p>
+        Citadins et grands voyageurs pendant des années, nous avons eu un coup de foudre immédiat pour ce coin préservé de la vallée de l'Odon afin d'y voir grandir nos trois fils au vert, ralentir le rythme et ouvrir notre porte à des voyageurs venus de tous horizons.
+      </p>
+      <p>
+        <strong>Stéphanie</strong> a appris l'art du détail en tant que Responsable Relation Clientèle au <em>Sofitel Paris Arc de Triomphe</em>, avant de rejoindre l'aventure familiale Harley-Davidson. <strong>Cyril</strong>, ancien ingénieur chez Thales, partage avec elle depuis 2018 la direction de la concession <em>Harley-Davidson de Caen</em>. De ce double parcours est née notre promesse : allier la rigueur feutrée d'un 4 étoiles à la chaleur décontractée d'une maison d'amis.
+      </p>
+
+      <blockquote class="hosts-quote">
+        « Que vous veniez en famille sur les traces du Débarquement, entre amis pour un week-end au vert ou à moto sur les routes normandes, nous aimons que vous vous sentiez attendus dès le portail franchi. »
+      </blockquote>
+
+      <ul class="pillars-list" role="list">
+        <li class="pillar-card">
+          <strong>Lits faits &amp; linge hôtelier</strong>
+          <p>Draps doux, serviettes moelleuses et maison chauffée avant votre arrivée en hiver.</p>
+        </li>
+        <li class="pillar-card">
+          <strong>Frigo rempli sans corvée</strong>
+          <p>Commandez au E.Leclerc Drive d'Ifs : nous récupérons et rangeons vos courses gratuitement.</p>
+        </li>
+        <li class="pillar-card">
+          <strong>Conciergerie &amp; Mobilité</strong>
+          <p>Petit-déjeuner, planches normandes, vélos Serial 1 et motos Harley-Davidson livrées au Clos.</p>
+        </li>
+      </ul>
+      <p style="margin-block-start:1.25rem;">
+        <a href="/conciergerie-services/" class="btn btn-outline">Découvrir tous nos services &amp; conciergerie</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. AVIS CLIENTS VÉRIFIÉS + IDÉES DE SÉJOURS -->
+<section class="section">
+  <div class="container">
+    <div id="avis" class="reviews-showcase" aria-labelledby="reviews-heading" style="margin-block-start:0;">
+      <div class="reviews-header-bar">
+        <div>
+          <span class="eyebrow" style="margin-block-end:0.35rem;">Paroles d'hôtes · {{ site.ratings.bookingCount }} séjours vérifiés</span>
+          <h2 id="reviews-heading" style="margin:0;">Ce que nos voyageurs retiennent de leur passage au Clos.</h2>
+        </div>
+
+        <div class="reviews-kpi-row" aria-label="Synthèse des notes clients vérifiées">
+          <div class="reviews-kpi-pill">
+            <strong>{{ site.ratings.bookingScore }}</strong>
+            <span>Booking.com ({{ site.ratings.bookingCount }} avis)</span>
+          </div>
+          <div class="reviews-kpi-pill">
+            <strong>{{ site.ratings.bookingWelcome }}</strong>
+            <span>Accueil (Booking.com)</span>
+          </div>
+          <div class="reviews-kpi-pill">
+            <strong>{{ site.ratings.googleScore }}</strong>
+            <span>Avis Google · Propreté {{ site.ratings.bookingCleanliness }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-editorial-grid">
+        {% for rev in site.reviews %}
+        <article class="review-card">
+          <div class="review-meta">
+            <span class="review-avatar" aria-hidden="true">{{ rev.initials }}</span>
+            <div>
+              <strong>{{ rev.author }}</strong>
+              <span class="review-source">★★★★★ · {{ rev.source }}</span>
+            </div>
+          </div>
+          <blockquote class="review-text"{% if rev.lang %} lang="{{ rev.lang }}"{% endif %}>
+            « {{ rev.quote }} »
+          </blockquote>
+          {% if rev.translation %}
+          <p class="review-translation"><strong>Traduction :</strong> « {{ rev.translation }} »</p>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="direct-guarantee-bar">
+        <div>
+          <strong>Pourquoi réserver directement ici auprès de Stéphanie &amp; Cyril ?</strong>
+          <p>
+            <strong>Tarif garanti 10 à 15 % inférieur</strong> aux plateformes de réservation (zéro commission intermédiaire), même souplesse d'annulation gratuite jusqu'à J-14, échanges directs et <strong>courses Leclerc Drive rangées gratuitement</strong> avant votre arrivée.
+          </p>
+        </div>
+        <a href="/reservation/" class="btn btn-primary" style="flex-shrink:0;">Profiter du tarif direct</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. APERÇU GUIDES DE SÉJOUR & TOURISME -->
+<section class="section section-forest">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Préparer votre venue en Normandie</span>
+      <h2>Idées de séjours au départ de Baron-sur-Odon.</h2>
+      <p>Week-end en famille, road-trip moto, tourisme de mémoire sur les Plages du Débarquement ou escapade en duo : suivez nos itinéraires concrets avec temps de trajet réels depuis le Clos.</p>
+    </div>
+
+    <div class="guides-grid">
+      {% for s in sejours %}
+        {% set sdim = photosMeta[s.image] %}
+        <article class="service-card">
+          <img src="{{ s.image }}" alt="{{ s.imageAlt }}" loading="lazy" decoding="async" width="{{ sdim.width or 1200 }}" height="{{ sdim.height or 800 }}">
+          <div class="service-body">
+            <span class="service-price-pill">{{ s.duration }}</span>
+            <h3>{{ s.shortTitle }}</h3>
+            <p>{{ s.excerpt }}</p>
+            <p style="margin-block-start:1rem;">
+              <a href="{{ s.url }}" class="btn btn-primary">Lire l'itinéraire complet</a>
+            </p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <p style="margin-block-start:2rem;display:flex;flex-wrap:wrap;gap:1rem;">
+      <a href="/autour-du-clos/" class="btn btn-outline">Explorer les alentours (Caen, Côte 112, D-Day)</a>
+      <a href="/sejours/" class="btn btn-outline">Voir tous nos guides de séjour</a>
+    </p>
+  </div>
+</section>

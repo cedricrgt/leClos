@@ -1,0 +1,119 @@
+---
+layout: layouts/base.njk
+title: "Contact & Accès | Le Clos de Baron-sur-Odon (Calvados)"
+description: "Contactez Stéphanie & Cyril en direct pour réserver un gîte ou privatiser le Clos à Baron-sur-Odon (10 min de Caen, 25 min du ferry d'Ouistreham)."
+ogImage: "/assets/photos/le-cottage/gite-le-cottage-05.webp"
+breadcrumbs:
+  - label: "Contact & Accès"
+permalink: "/contact/index.html"
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Échangeons directement · Réponse dans la journée</span>
+    <h1 id="contenu-principal" tabindex="-1">Contacter Stéphanie &amp; Cyril et rejoindre Le Clos de Baron-sur-Odon</h1>
+    <p class="page-hero-lead">
+      Question sur l'un de nos 3 gîtes, privatisation groupe jusqu'à 15 personnes, location de motos Harley-Davidson ou horaires d'arrivée : écrivez-nous directement.
+    </p>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <h2>Nos coordonnées directes</h2>
+        <ul class="contact-channels" role="list">
+          <li>
+            <strong>Téléphone / WhatsApp ({{ site.hosts }})</strong><br>
+            {% if site.contact.phoneHref %}
+              <a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phoneDisplay }}</a>
+              {% if site.contact.mobileHref %} / <a href="tel:{{ site.contact.mobileHref }}">{{ site.contact.mobileDisplay }}</a>{% endif %}
+            {% else %}
+              <span>Numéro direct en cours d'ajout (centralisé dans <code>site.json</code>)</span>
+            {% endif %}
+          </li>
+          <li>
+            <strong>Courriel</strong><br>
+            <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+          </li>
+          <li>
+            <strong>Adresse du Domaine (3 gîtes)</strong><br>
+            <span>{{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }} ({{ site.address.department }}, {{ site.address.region }})</span>
+          </li>
+          <li>
+            <strong>Vie du Clos au fil des saisons</strong><br>
+            <a href="{{ site.contact.instagram }}" rel="noopener noreferrer" target="_blank">Suivre {{ site.contact.instagramHandle }} sur Instagram</a>
+          </li>
+        </ul>
+
+        <div class="map-static-card">
+          <h3 style="font-size:1.2rem;margin-block:0 0.5rem;">Comment rejoindre Le Clos facilement ?</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin-block-end:1rem;">
+            • <strong>En voiture depuis Paris :</strong> 2h20 par l'A13 (périphérique sud de Caen, sortie Bretteville-sur-Odon).<br>
+            • <strong>En train :</strong> Gare SNCF de Caen (2h00 depuis Paris Saint-Lazare), puis 15 min en taxi ou voiture de location.<br>
+            • <strong>En ferry (Royaume-Uni) :</strong> Terminal Brittany Ferries d'Ouistreham à 25 min.<br>
+            • <strong>Coordonnées GPS :</strong> {{ site.address.lat }}, {{ site.address.lng }}
+          </p>
+          <a class="btn btn-outline" href="{{ site.contact.mapsUrl }}" target="_blank" rel="noopener noreferrer">
+            Ouvrir l'itinéraire dans Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <h2 style="margin-block-start:0;">Nous écrire</h2>
+        <form action="/api/contact.php" method="post" data-contact-form data-demo-mode="true">
+          <!-- Champ honeypot anti-spam invisible -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="contact-website">Ne pas remplir ce champ</label>
+            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-stack">
+            <div class="field">
+              <label for="contact-name">Votre nom complet <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="Ex. : Thomas Lefèvre" required>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contact-email">Votre adresse e-mail <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="contact-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="thomas.lefevre@exemple.fr" required>
+              </div>
+              <div class="field">
+                <label for="contact-phone">Téléphone (optionnel)</label>
+                <input type="tel" id="contact-phone" name="phone" autocomplete="tel" placeholder="06 98 76 54 32">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-topic">Objet de votre message</label>
+              <select id="contact-topic" name="topic">
+                <option value="disponibilite">Disponibilité d'un gîte (Le Ranch, L'Écrin ou Le Cottage)</option>
+                <option value="privatisation">Privatisation de 2 ou 3 gîtes (groupe jusqu'à 15 pers.)</option>
+                <option value="harley">Location vélo électrique Serial 1 / moto Harley-Davidson</option>
+                <option value="autre">Autre question</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="contact-message">Votre message pour Stéphanie &amp; Cyril <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Précisez vos dates envisagées, le nombre de personnes ou toute question utile…" required></textarea>
+            </div>
+
+            <p class="rgpd-note" style="margin-block-start:0;">
+              <strong>Protection de vos données (RGPD) :</strong> Les données saisies servent uniquement à répondre à votre demande de renseignement ou de séjour auprès du Clos de Baron-sur-Odon. Aucune prospection commerciale ni cession à des tiers. <a href="/politique-confidentialite/">En savoir plus sur vos droits</a>.
+            </p>
+
+            <button type="submit" class="btn btn-forest" style="justify-self:start;">
+              Envoyer mon message à Stéphanie &amp; Cyril
+            </button>
+
+            <div class="form-feedback" data-contact-feedback hidden role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

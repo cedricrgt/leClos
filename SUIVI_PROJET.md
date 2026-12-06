@@ -2,8 +2,8 @@
 
 > Document de passation et de pilotage destiné à l'agent de développement. Contient le récapitulatif de l'existant, la vérité terrain des hébergements, les anomalies identifiées dans le prototype et la feuille de route de mise en production.
 
-**Dernière mise à jour :** 2026-12-02  
-**Dépôt local :** `D:\Archive-mac\dev\leClos` (Git initialisé — commit `4b6e39e`)  
+**Dernière mise à jour :** 2026-12-06  
+**Dépôt local :** `D:\Archive-mac\dev\leClos` (Eleventy 11ty v3 -> build statique `dist/`)  
 **Domaine cible :** `https://www.leclosdebaronsurodon.com/` (Hébergement : **o2switch**)
 
 ---
@@ -125,4 +125,9 @@ Le prototype initial ayant été conçu autour du seul *Cottage* avant l'ajout d
 ---
 
 ## 6. Journal des Modifications (Changelog Projet)
+- **2026-12-06** : Refactorisation complète du prototype mono-page en **site multi-pages statique de production (Eleventy 11ty v3 -> `dist/`)** :
+  - **16 pages générées** : Accueil (`/`), 3 fiches gîtes (`/gites/le-cottage/`, `/gites/le-ranch/`, `/gites/l-ecrin/`), `/conciergerie-services/`, `/autour-du-clos/`, `/reservation/` (stepper 3 étapes + devis dynamique JS), `/contact/` (+ `src/api/contact.php` sécurisé o2switch), 3 pages légales (`/mentions-legales/`, `/cgv/`, `/politique-confidentialite/`), et la rubrique `/sejours/` + 4 guides piliers SEO/GEO.
+  - **Médias & Polices** : conversion des 29 JPG en WebP optimisés (`3,82 Mo -> 2,11 Mo`, -45 %) dans `src/assets/photos/{le-cottage,le-ranch,l-ecrin}/` avec dimensions `photosMeta.json` (`CLS = 0`) ; auto-hébergement des 14 fichiers `.woff2` (*Cormorant Garamond* & *Plus Jakarta Sans*, zéro Google Fonts).
+  - **WCAG 2.2 AA & Nettoyage pré-prod** : suppression de tous les artefacts de maquette (`Maquette Visuelle HTML/CSS`, `Prototype visuel`, `Description provisoire`, `test-injection-audit.html`), correction des contrastes `.cal-day.is-booked` et boutons sur `.section-forest`, centralisation de toutes les données dans `src/_data/site.json`, pré-câblage Matomo sans cookies.
+  - **SEO & GEO** : URLs absolues HTTPS partout (`og:image`, JSON-LD `VacationRental`, `Article`, `FAQPage`, `BreadcrumbList`), `robots.txt`, `sitemap.xml`, `llms.txt` v2, `.htaccess.example` mis à jour (redirections 301 multi-pages, CSP stricte sans Google Fonts, cache WebP/woff2). Audit automatisé `npm run audit` : 0 erreur.
 - **2026-12-02** : Initialisation du dépôt Git (`4b6e39e`), import du prototype HTML/CSS/photos/`llms.txt`/`.htaccess.example`, configuration de `.agents/skills/` (12 skills), création de `AGENTS.md`, `SUIVI_PROJET.md`, `.agents/product-marketing.md` et mise à jour de `README.md`.

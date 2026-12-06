@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "weekend-famille-caen-plages-debarquement",
+    "url": "/sejours/weekend-famille-caen-plages-debarquement/",
+    "title": "Week-end en famille près de Caen et des Plages du Débarquement",
+    "shortTitle": "Week-end en famille (4 à 9 pers.)",
+    "duration": "3 jours / 2 ou 3 nuits",
+    "audience": "Familles & tribus (4 à 9 personnes)",
+    "access": "2h20 depuis Paris (A13) · 15 min Gare de Caen · 25 min Ferry Ouistreham",
+    "excerpt": "Un itinéraire 3 jours pensé avec des enfants : Festyland à 8 min, Mémorial de Caen à 15 min, Arromanches à 25–30 min, chevaux et trampoline au jardin, courses Leclerc Drive déjà rangées.",
+    "image": "/assets/photos/le-cottage/gite-le-cottage-01.webp",
+    "imageAlt": "Table de pique-nique en famille face aux chevaux au Clos de Baron-sur-Odon",
+    "recommendedGites": ["le-cottage", "l-ecrin"]
+  },
+  {
+    "slug": "road-trip-moto-normandie-dday",
+    "url": "/sejours/road-trip-moto-normandie-dday/",
+    "title": "Road-trip moto en Normandie & Plages du Débarquement",
+    "shortTitle": "Road-trip moto & Harley-Davidson",
+    "duration": "2 à 3 jours",
+    "audience": "Motards, duo ou petits groupes (FR & ferry UK Ouistreham)",
+    "access": "25 min du terminal ferry d'Ouistreham · Parking clos & local fermé sur place",
+    "excerpt": "Boucles moto entre Plages du Débarquement, Côte Fleurie et lacets de Suisse Normande, avec les conseils de Cyril & Stéphanie (concessionnaires Harley-Davidson Caen).",
+    "image": "/assets/photos/normandie/harley-road-glide.webp",
+    "imageAlt": "Moto Harley-Davidson prête pour un road-trip sur les routes normandes",
+    "recommendedGites": ["le-ranch", "l-ecrin", "le-cottage"]
+  },
+  {
+    "slug": "visiter-plages-debarquement-cote-112",
+    "url": "/sejours/visiter-plages-debarquement-cote-112/",
+    "title": "Visiter les Plages du Débarquement et la Côte 112 au calme",
+    "shortTitle": "Tourisme de mémoire D-Day & Côte 112",
+    "duration": "2 à 4 jours",
+    "audience": "Passionnés d'histoire, couples et familles",
+    "access": "Côte 112 à pied · Mémorial 15 min · Sword, Juno, Arromanches & Omaha à 25–35 min",
+    "excerpt": "Comment organiser 2 à 4 jours sur les sites majeurs du D-Day sans subir la foule côtière, en dormant au pied de la Côte 112 à Baron-sur-Odon.",
+    "image": "/assets/photos/normandie/arromanches-mulberry.webp",
+    "imageAlt": "Vestiges du port artificiel Mulberry sur la plage d'Arromanches-les-Bains en Normandie",
+    "recommendedGites": ["le-cottage", "l-ecrin"]
+  },
+  {
+    "slug": "weekend-amoureux-normandie-caen",
+    "url": "/sejours/weekend-amoureux-normandie-caen/",
+    "title": "Week-end en amoureux en Normandie près de Caen",
+    "shortTitle": "Escapade en amoureux au vert",
+    "duration": "2 jours / 2 nuits",
+    "audience": "Couples en quête de calme et de nature",
+    "access": "2h00 en train Paris Saint-Lazare → Caen (+15 min) · 2h20 en voiture",
+    "excerpt": "Ralentir face aux chevaux, marcher le long de l'Odon, profiter d'une baignoire balnéo ou d'un gîte plain-pied cocooning, planche normande et petit-déjeuner servis sur place.",
+    "image": "/assets/photos/le-ranch/gite-le-ranch-07.webp",
+    "imageAlt": "Table face aux chevaux dans le gîte Le Ranch au Clos de Baron-sur-Odon",
+    "recommendedGites": ["le-ranch", "le-cottage"]
+  }
+]

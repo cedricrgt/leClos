@@ -1,0 +1,56 @@
+---
+layout: layouts/base.njk
+title: "Mentions légales | Le Clos de Baron-sur-Odon"
+description: "Mentions légales obligatoires (LCEN) du site Le Clos de Baron-sur-Odon : éditeur, SIRET, hébergeur o2switch et propriété intellectuelle."
+breadcrumbs:
+  - label: "Mentions légales"
+permalink: "/mentions-legales/index.html"
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Information légale · Loi pour la Confiance dans l'Économie Numérique (LCEN)</span>
+    <h1 id="contenu-principal" tabindex="-1">Mentions légales</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container legal-prose">
+    <h2>1. Éditeur du site</h2>
+    <p>
+      Le site <strong>{{ site.url }}</strong> est édité par :<br>
+      <strong>{{ site.legalOperator }}</strong> — Exploitation <em>{{ site.name }}</em><br>
+      Adresse : {{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }}, France<br>
+      Code APE : {{ site.apeCode }} (Location de logements)<br>
+      SIRET : {% if site.siret %}<strong>{{ site.siret }}</strong>{% else %}<em>[{{ site.siretPlaceholder }}]</em>{% endif %}<br>
+      Courriel : <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% if site.contact.phoneHref %}<br>Téléphone : <a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phoneDisplay }}</a>{% endif %}
+    </p>
+    <p>
+      <strong>Directrice de la publication :</strong> {{ site.legalOperator }}.
+    </p>
+
+    <h2>2. Hébergement</h2>
+    <p>
+      Le site est hébergé en France par :<br>
+      <strong>{{ site.hostProvider.name }}</strong> ({{ site.hostProvider.legalForm }})<br>
+      {{ site.hostProvider.address }}<br>
+      SIRET : {{ site.hostProvider.siret }} — {{ site.hostProvider.rcs }}<br>
+      Téléphone : {{ site.hostProvider.phone }} — Site : <a href="{{ site.hostProvider.url }}" target="_blank" rel="noopener noreferrer">{{ site.hostProvider.url }}</a>
+    </p>
+
+    <h2>3. Propriété intellectuelle</h2>
+    <p>
+      L'ensemble des textes, photographies des trois gîtes (Le Ranch, L'Écrin et Le Cottage), l'emblème de la chouette céladon ainsi que la structure du site sont la propriété exclusive de {{ site.name }} ou font l'objet d'une autorisation d'utilisation. Toute reproduction, représentation ou diffusion sans autorisation écrite préalable est interdite.
+    </p>
+
+    <h2>4. Responsabilité &amp; Liens externes</h2>
+    <p>
+      Les informations présentées (temps de trajet, activités locales, tarifs indicatifs) sont vérifiées avec soin et régulièrement actualisées. Les liens vers des sites tiers (offices de tourisme, musées, cartes) sont fournis à titre informatif et n'engagent pas la responsabilité de l'éditeur quant à leur contenu.
+    </p>
+
+    <h2>5. Données personnelles &amp; Médiation</h2>
+    <p>
+      Pour connaître les modalités de traitement de vos données personnelles, consultez notre <a href="/politique-confidentialite/">Politique de confidentialité (RGPD)</a>. Les conditions contractuelles de location saisonnière et les coordonnées du médiateur de la consommation figurent dans nos <a href="/cgv/">Conditions Générales de Vente</a>.
+    </p>
+  </div>
+</section>
