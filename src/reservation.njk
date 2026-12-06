@@ -264,15 +264,22 @@ permalink: "/reservation/index.html"
             </div>
           </fieldset>
 
-          <div class="choice-card" style="padding:0.85rem;margin-block-end:1rem;">
+          <div class="choice-card" style="padding:0.85rem;margin-block-end:0.75rem;">
             <input type="checkbox" id="accept-cgv" name="accept_cgv" required>
             <label for="accept-cgv" style="font-size:0.85rem;line-height:1.45;cursor:pointer;">
               J'ai lu et j'accepte les <a href="/cgv/">conditions générales de location saisonnière</a> (conditions d'annulation, logements non-fumeurs, animaux non admis). <span class="required-mark" aria-hidden="true">*</span>
             </label>
           </div>
 
+          <div class="choice-card" style="padding:0.75rem 0.85rem;margin-block-end:1rem;">
+            <input type="checkbox" id="booking-optin" name="marketing_optin" value="yes">
+            <label for="booking-optin" style="font-size:0.84rem;line-height:1.45;cursor:pointer;">
+              J'accepte de recevoir occasionnellement les actualités et offres saisonnières du Clos de Baron-sur-Odon par e-mail (facultatif, désinscription possible à tout moment).
+            </label>
+          </div>
+
           <p class="rgpd-note">
-            <strong>Information RGPD :</strong> Les informations recueillies dans ce formulaire sont utilisées exclusivement par {{ site.legalOperator }} ({{ site.name }}) pour traiter votre demande de réservation et préparer votre accueil. Elles ne sont jamais revendues à des tiers. Pour exercer vos droits (accès, rectification, suppression), consultez notre <a href="/politique-confidentialite/">politique de confidentialité</a>.
+            <strong>Information RGPD :</strong> Les informations recueillies dans ce formulaire sont utilisées par {{ site.legalOperator }} ({{ site.name }}) pour traiter votre demande de réservation et préparer votre accueil (et, uniquement si vous cochez la case dédiée, pour vous envoyer nos actualités). Elles ne sont jamais revendues à des tiers. Pour exercer vos droits, consultez notre <a href="/politique-confidentialite/">politique de confidentialité</a>.
           </p>
 
           <div class="stepper-actions">

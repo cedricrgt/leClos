@@ -34,8 +34,8 @@ permalink: "/contact/index.html"
             {% endif %}
           </li>
           <li>
-            <strong>Courriel</strong><br>
-            <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+            <strong>Formulaire de contact</strong><br>
+            <span>Utilisez le formulaire ci-contre pour toute question ou demande de séjour : réponse personnelle dans la journée.</span>
           </li>
           <li>
             <strong>Adresse du Domaine (3 gîtes)</strong><br>
@@ -102,8 +102,15 @@ permalink: "/contact/index.html"
               <textarea id="contact-message" name="message" rows="4" placeholder="Précisez vos dates envisagées, le nombre de personnes ou toute question utile…" required></textarea>
             </div>
 
+            <div class="choice-card" style="padding:0.75rem 0.85rem;">
+              <input type="checkbox" id="contact-optin" name="marketing_optin" value="yes">
+              <label for="contact-optin" style="font-size:0.84rem;line-height:1.45;cursor:pointer;">
+                J'accepte de recevoir occasionnellement les actualités et disponibilités saisonnières du Clos de Baron-sur-Odon par e-mail (facultatif, désinscription possible à tout moment).
+              </label>
+            </div>
+
             <p class="rgpd-note" style="margin-block-start:0;">
-              <strong>Protection de vos données (RGPD) :</strong> Les données saisies servent uniquement à répondre à votre demande de renseignement ou de séjour auprès du Clos de Baron-sur-Odon. Aucune prospection commerciale ni cession à des tiers. <a href="/politique-confidentialite/">En savoir plus sur vos droits</a>.
+              <strong>Protection de vos données (RGPD) :</strong> Les données saisies servent à répondre à votre demande auprès du Clos de Baron-sur-Odon (et, uniquement si vous cochez la case ci-dessus, à vous adresser nos actualités). Aucune cession à des tiers. <a href="/politique-confidentialite/">En savoir plus sur vos droits</a>.
             </p>
 
             <button type="submit" class="btn btn-forest" style="justify-self:start;">

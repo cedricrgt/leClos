@@ -22,14 +22,14 @@
             <li><a href="/conciergerie-services/">Conciergerie, Drive offert &amp; Motos</a></li>
             <li><a href="/autour-du-clos/">Autour du Clos &amp; Plages D-Day</a></li>
             <li><a href="/sejours/">Idées de séjours en Normandie</a></li>
-            <li><a href="/reservation/">Tarifs &amp; Réservation directe</a></li>
+            <li><a href="/reservation/">Tarifs &amp; Réservation</a></li>
           </ul>
         </div>
 
         <div>
           <h3>Informations légales &amp; contact</h3>
           <ul>
-            <li><a href="/contact/">Contact direct &amp; Accès</a></li>
+            <li><a href="/contact/">Nous contacter &amp; Accès</a></li>
             <li><a href="/mentions-legales/">Mentions légales (LCEN)</a></li>
             <li><a href="/cgv/">CGV Location Saisonnière &amp; Médiation MTV</a></li>
             <li><a href="/politique-confidentialite/">Politique de confidentialité &amp; RGPD</a></li>
@@ -44,7 +44,7 @@
           {% if site.siret %}SIRET {{ site.siret }}{% else %}SIRET : à renseigner avant mise en ligne{% endif %} · Hébergement : {{ site.hostProvider.name }}).
         </span>
         <span>
-          <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% if site.contact.phoneHref %} · <a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phoneDisplay }}</a>{% endif %}
+          <a href="/contact/">Formulaire de contact</a>{% if site.contact.phoneHref %} · <a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phoneDisplay }}</a>{% endif %}
         </span>
       </div>
     </div>

@@ -2938,8 +2938,9 @@ fieldset {
   font-family: var(--font-display);
   font-style: italic;
   font-size: clamp(1.25rem, 2vw, 1.6rem);
-  font-weight: 600;
-  color: var(--logo-celadon-light);
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgb(15 44 51 / 0.68);
   margin-block: 0 0.85rem;
 }
 
