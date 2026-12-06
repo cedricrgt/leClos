@@ -125,6 +125,7 @@ Le prototype initial ayant été conçu autour du seul *Cottage* avant l'ajout d
 ---
 
 ## 6. Journal des Modifications (Changelog Projet)
+- **2026-12-06 (PR `feat/hero-immersif`)** : Refonte du Hero de la page d'accueil en **Hero photographique plein cadre** (`hero.webp` converti en vrai WebP 1014×768), scrim directionnel WCAG 2.2 AA, bandeau de réservation en **glassmorphism** (fond translucide densifié au survol/focus, contraste texte 100 % préservé) et **3 vignettes d'ambiance en chevauchement** (Option B) permettant de basculer la grande photo du Hero.
 - **2026-12-06** : Refactorisation complète du prototype mono-page en **site multi-pages statique de production (Eleventy 11ty v3 -> `dist/`)** :
   - **16 pages générées** : Accueil (`/`), 3 fiches gîtes (`/gites/le-cottage/`, `/gites/le-ranch/`, `/gites/l-ecrin/`), `/conciergerie-services/`, `/autour-du-clos/`, `/reservation/` (stepper 3 étapes + devis dynamique JS), `/contact/` (+ `src/api/contact.php` sécurisé o2switch), 3 pages légales (`/mentions-legales/`, `/cgv/`, `/politique-confidentialite/`), et la rubrique `/sejours/` + 4 guides piliers SEO/GEO.
   - **Médias & Polices** : conversion des 29 JPG en WebP optimisés (`3,82 Mo -> 2,11 Mo`, -45 %) dans `src/assets/photos/{le-cottage,le-ranch,l-ecrin}/` avec dimensions `photosMeta.json` (`CLS = 0`) ; auto-hébergement des 14 fichiers `.woff2` (*Cormorant Garamond* & *Plus Jakarta Sans*, zéro Google Fonts).

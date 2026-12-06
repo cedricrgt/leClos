@@ -1,6 +1,25 @@
 (() => {
   "use strict";
 
+  /* 0. Sélecteur de photo d'ambiance du Hero immersif (accueil) */
+  const heroMainImg = document.querySelector("[data-hero-main-img]");
+  const heroThumbs = Array.from(document.querySelectorAll("[data-hero-thumb]"));
+  if (heroMainImg && heroThumbs.length) {
+    const BASE = (document.body.dataset.base || "/").replace(/\/?$/, "/");
+    heroThumbs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const imgPath = btn.dataset.imgPath;
+        const imgAlt = btn.dataset.imgAlt || heroMainImg.alt;
+        if (!imgPath) return;
+        heroMainImg.src = `${BASE}${imgPath.replace(/^\/+/, "")}`;
+        heroMainImg.alt = imgAlt;
+        heroThumbs.forEach((other) => {
+          other.setAttribute("aria-pressed", String(other === btn));
+        });
+      });
+    });
+  }
+
   /* 1. Menu déroulant accessible ("Nos 3 Gîtes") */
   const dropdownTrigger = document.querySelector("[data-dropdown-trigger]");
   const dropdownMenu = document.querySelector("[data-dropdown-menu]");
