@@ -25,3 +25,11 @@ Ce fichier définit les règles techniques, éditoriales et métier obligatoires
 
 ## 5. Maintien du Suivi
 - À chaque livraison significative (correction d'anomalie, ajout de page, branchement formulaire/réservation, optimisation médias), mettre à jour l'état d'avancement et le journal des modifications dans `SUIVI_PROJET.md`.
+
+## 6. Workflow Git & Pull Requests (Obligatoire)
+- **Interdiction absolue de pusher directement sur `main`** (ni de fusionner soi-même sans validation humaine explicite).
+- Pour chaque évolution, correction ou refactorisation :
+  1. Créer une branche dédiée depuis `main` (ex. `feat/...`, `fix/...`, `chore/...`).
+  2. Commiter et pousser uniquement sur cette branche (`git push -u origin <branche>`).
+  3. Ouvrir une Pull Request ciblant `main` (via `gh pr create`) avec un résumé factuel des changements et des vérifications exécutées, puis attendre la revue et validation de l'utilisateur.
+
