@@ -92,7 +92,7 @@ Le prototype initial ayant été conçu autour du seul *Cottage* avant l'ajout d
 - [ ] **Numéro(s) de téléphone / WhatsApp** à afficher publiquement (`index.html:1430`).
 - [ ] **Validation de la grille tarifaire exacte** par gîte et par saison (basse/moyenne/haute saison, minimum de nuits, frais de ménage éventuels, taxe de séjour exacte par adulte/nuit, tarif privatisation des 3 gîtes).
 - [ ] **Vérification d'équipements du Cottage** : confirmer ou retirer la mention *"poêle à granulés / cheminée"* et la capacité maximale exacte assurée (6, 8 ou 9 couchages).
-- [ ] **10e photo pour L'Écrin** (ou ajustement de la grille photo à 9 visuels).
+- [ ] **Photos paysage HD pour L'Écrin** (min. 1600 px de large) pour remplacer le Hero triptyque provisoire (les 9 photos actuelles sont en portrait `675×900`).
 - [ ] **Adhésion au médiateur de la consommation** (MTV ou autre médiateur agréé CECMC).
 
 ### 4.2. Arbitrages Techniques à Trancher avec Cédric

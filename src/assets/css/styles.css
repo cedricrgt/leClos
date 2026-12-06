@@ -3597,3 +3597,35 @@ html:has(dialog[open]) {
   font-size: 0.78rem;
   color: var(--text-secondary);
 }
+
+/* Hero Triptyque pour gîtes dont les photos sources sont en portrait (L'Écrin 675x900) */
+.gite-hero-triptych {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3px;
+  background-color: var(--bg-forest-deep);
+}
+
+.gite-hero-triptych img {
+  position: static;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.gite-hero-triptych img:nth-child(n + 2) {
+  display: none;
+}
+
+@media (min-width: 36rem) {
+  .gite-hero-triptych {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gite-hero-triptych img:nth-child(n + 2) {
+    display: block;
+  }
+}
