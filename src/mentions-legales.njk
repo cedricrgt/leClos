@@ -19,9 +19,8 @@ permalink: "/mentions-legales/index.html"
     <h2>1. Éditeur du site</h2>
     <p>
       Le site <strong>{{ site.url }}</strong> est édité par :<br>
-      <strong>{{ site.legalOperator }}</strong> — Exploitation <em>{{ site.name }}</em><br>
+      <strong>{{ site.legalOperator }}</strong> · Exploitation <em>{{ site.name }}</em><br>
       Adresse : {{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }}, France<br>
-      Code APE : {{ site.apeCode }} (Location de logements)<br>
       SIRET : {% if site.siret %}<strong>{{ site.siret }}</strong>{% else %}<em>[{{ site.siretPlaceholder }}]</em>{% endif %}<br>
       Courriel : <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>{% if site.contact.phoneHref %}<br>Téléphone : <a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phoneDisplay }}</a>{% endif %}
     </p>
@@ -34,8 +33,8 @@ permalink: "/mentions-legales/index.html"
       Le site est hébergé en France par :<br>
       <strong>{{ site.hostProvider.name }}</strong> ({{ site.hostProvider.legalForm }})<br>
       {{ site.hostProvider.address }}<br>
-      SIRET : {{ site.hostProvider.siret }} — {{ site.hostProvider.rcs }}<br>
-      Téléphone : {{ site.hostProvider.phone }} — Site : <a href="{{ site.hostProvider.url }}" target="_blank" rel="noopener noreferrer">{{ site.hostProvider.url }}</a>
+      SIRET : {{ site.hostProvider.siret }} · {{ site.hostProvider.rcs }}<br>
+      Téléphone : {{ site.hostProvider.phone }} · Site : <a href="{{ site.hostProvider.url }}" target="_blank" rel="noopener noreferrer">{{ site.hostProvider.url }}</a>
     </p>
 
     <h2>3. Propriété intellectuelle</h2>

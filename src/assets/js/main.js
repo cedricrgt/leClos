@@ -272,7 +272,7 @@
       }
       if (sumTitle) sumTitle.textContent = unit.name;
       if (sumDates) {
-        sumDates.textContent = `${nights} nuit${nights > 1 ? "s" : ""} · Tarif direct garanti (-10 à -15 % vs plateformes)`;
+        sumDates.textContent = `${nights} nuit${nights > 1 ? "s" : ""} · Estimation indicative`;
       }
       if (sumNightLabel) sumNightLabel.textContent = `${nights} nuit${nights > 1 ? "s" : ""} × ${unit.price},00 €`;
       if (sumNightVal) sumNightVal.textContent = formatEuro(stayTotal);
@@ -293,7 +293,7 @@
         el.textContent = `${unit.price} €`;
       });
       const calTitle = document.querySelector("[data-cal-title]");
-      if (calTitle) calTitle.textContent = `Aperçu tarifaire — ${unit.name}`;
+      if (calTitle) calTitle.textContent = `Aperçu tarifaire · ${unit.name}`;
     };
 
     const showStep = (step) => {

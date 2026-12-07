@@ -7,9 +7,8 @@
   "lang": "fr",
   "hosts": "Stéphanie & Cyril",
   "legalOperator": "Stéphanie Pottier-Ragot",
-  "apeCode": "6820A",
   "siret": "",
-  "siretPlaceholder": "SIRET en cours d'enregistrement — à compléter dans src/_data/site.json",
+  "siretPlaceholder": "SIRET en cours d'enregistrement · à compléter dans src/_data/site.json",
   "hostProvider": {
     "name": "o2switch",
     "legalForm": "SAS au capital de 100 000 €",
@@ -20,7 +19,7 @@
     "url": "https://www.o2switch.fr"
   },
   "mediator": {
-    "name": "MTV — Médiation Tourisme et Voyage",
+    "name": "MTV · Médiation Tourisme et Voyage",
     "address": "BP 80 303, 75823 Paris Cedex 17",
     "url": "https://www.mtv.travel",
     "statusNote": "Adhésion / référence de contrat à confirmer par l'exploitant avant mise en production."

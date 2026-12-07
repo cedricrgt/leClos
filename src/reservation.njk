@@ -1,19 +1,19 @@
 ---
 layout: layouts/base.njk
-title: "Réservation directe gîtes 4★ proche Caen | Le Clos"
-description: "Réservez en direct Le Ranch (145 €), L'Écrin (175 €) ou Le Cottage (215 €) à Baron-sur-Odon : zéro commission plateforme, Chèques-Vacances ANCV et Drive offert."
+title: "Réservation gîtes 4★ proche Caen | Le Clos"
+description: "Réservez Le Ranch (145 €), L'Écrin (175 €) ou Le Cottage (215 €) à Baron-sur-Odon : Chèques-Vacances ANCV acceptés et courses E.Leclerc Drive offertes."
 ogImage: "/assets/photos/le-cottage/gite-le-cottage-05.webp"
 breadcrumbs:
-  - label: "Réservation directe"
+  - label: "Réservation"
 permalink: "/reservation/index.html"
 ---
 
 <section class="page-hero">
   <div class="container">
-    <span class="eyebrow">Réservation directe · Tarif garanti 10 à 15 % inférieur aux plateformes</span>
-    <h1 id="contenu-principal" tabindex="-1">Réserver votre gîte en direct au Clos de Baron-sur-Odon</h1>
+    <span class="eyebrow">Votre séjour au Clos de Baron-sur-Odon</span>
+    <h1 id="contenu-principal" tabindex="-1">Réserver votre gîte au Clos de Baron-sur-Odon</h1>
     <p class="page-hero-lead">
-      Sélectionnez votre maison, vos dates et vos options d'accueil en 3 étapes simples. Meilleur tarif direct sans commission, Chèques-Vacances ANCV acceptés et courses E.Leclerc Drive rangées gratuitement.
+      Sélectionnez votre maison, vos dates et vos options d'accueil en 3 étapes simples. Chèques-Vacances ANCV acceptés et courses E.Leclerc Drive rangées gratuitement avant votre arrivée.
     </p>
   </div>
 </section>
@@ -60,8 +60,8 @@ permalink: "/reservation/index.html"
                 <input type="radio" id="unit-{{ g.unitKey }}" name="selected_unit" value="{{ g.unitKey }}"{% if g.unitKey == "140" %} checked{% endif %}>
                 <span class="choice-label-content">
                   <span class="choice-title">{{ g.name }} ({{ g.maxGuests }} pers. max · {{ g.surface }} m²)</span>
-                  <span class="choice-price">{{ g.priceFrom }} € / nuit en direct</span>
-                  <span class="choice-desc">Au lieu d'environ {{ g.otaPrice }} €/nuit sur plateformes. {{ g.shortTag }}.</span>
+                  <span class="choice-price">À partir de {{ g.priceFrom }} € / nuit</span>
+                  <span class="choice-desc">{{ g.shortTag }}.</span>
                 </span>
               </label>
               {% endfor %}
@@ -70,7 +70,7 @@ permalink: "/reservation/index.html"
 
           <div class="calendar-mockup" role="group" aria-label="Aperçu tarifaire selon le gîte sélectionné">
             <div class="calendar-top">
-              <span class="calendar-month" data-cal-title>Aperçu tarifaire — Le Cottage (9 pers. max)</span>
+              <span class="calendar-month" data-cal-title>Aperçu tarifaire · Le Cottage (9 pers. max)</span>
               <div class="calendar-legend">
                 <span><span class="legend-dot dot-free" aria-hidden="true"></span>Disponible (<span data-cal-price>215 €</span>)</span>
                 <span><span class="legend-dot dot-selected" aria-hidden="true"></span>Sélection</span>
@@ -298,7 +298,7 @@ permalink: "/reservation/index.html"
           <img data-summary-img src="/assets/photos/le-cottage/gite-le-cottage-05.webp" alt="Aperçu du gîte Le Cottage" width="144" height="96">
           <div>
             <strong data-summary-title style="font-size:1.05rem;">Le Cottage (9 pers. max)</strong>
-            <span data-summary-dates style="display:block;font-size:0.84rem;color:var(--text-secondary);">3 nuits · Tarif direct garanti (-10 à -15 % vs plateformes)</span>
+            <span data-summary-dates style="display:block;font-size:0.84rem;color:var(--text-secondary);">3 nuits · Estimation indicative</span>
           </div>
         </div>
 
@@ -335,9 +335,9 @@ permalink: "/reservation/index.html"
         </div>
 
         <ul class="trust-list" role="list">
-          <li>✓ <strong>Meilleur tarif garanti :</strong> zéro commission OTA.</li>
+          <li>✓ <strong>Accueil en personne :</strong> remis en main propre par Stéphanie &amp; Cyril.</li>
           <li>✓ <strong>Courses Drive offertes :</strong> rangées au frais avant votre arrivée.</li>
-          <li>✓ <strong>Échange direct :</strong> <a href="/contact/">contacter Stéphanie &amp; Cyril</a>.</li>
+          <li>✓ <strong>Une question ?</strong> <a href="/contact/">Écrire à Stéphanie &amp; Cyril</a>.</li>
         </ul>
       </aside>
     </form>

@@ -29,12 +29,12 @@
         <h1 id="contenu-principal" tabindex="-1">{{ g.h1 }}</h1>
       </div>
 
-      <aside class="gite-hero-price-card" aria-label="Tarif direct de {{ g.name }}">
+      <aside class="gite-hero-price-card" aria-label="Tarif de {{ g.name }}">
         <div class="price-line">
           <span class="price-amount">Dès {{ g.priceFrom }} € <small style="font-size:0.95rem;font-family:var(--font-sans);font-weight:600;">/ nuit</small></span>
-          <span class="price-ota">vs ~{{ g.otaPrice }} € sur OTA</span>
+          <span class="price-ota">Jusqu'à {{ g.maxGuests }} pers.</span>
         </div>
-        <a href="/reservation/?unit={{ g.unitKey }}" class="btn btn-forest" style="inline-size:100%;">Réserver {{ g.name }} en direct</a>
+        <a href="/reservation/?unit={{ g.unitKey }}" class="btn btn-forest" style="inline-size:100%;">Réserver {{ g.name }}</a>
         <a href="/contact/" class="btn btn-outline" style="inline-size:100%;">Poser une question à Stéphanie &amp; Cyril</a>
       </aside>
     </div>
@@ -108,7 +108,7 @@
     ]
     </script>
 
-    <dialog class="hero-lightbox" data-hero-lightbox aria-label="Galerie photo plein écran — {{ g.name }}">
+    <dialog class="hero-lightbox" data-hero-lightbox aria-label="Galerie photo plein écran · {{ g.name }}">
       <div class="hero-lightbox-inner">
         <div class="hero-lightbox-bar">
           <span class="hero-lightbox-counter" data-lightbox-counter>1 / {{ g.photos.length }}</span>
@@ -120,7 +120,7 @@
           <img src="{{ g.heroPhoto }}" alt="" data-lightbox-img>
           <figcaption>
             <strong data-lightbox-gite>{{ g.name }}</strong>
-            <span aria-hidden="true"> — </span>
+            <span aria-hidden="true"> · </span>
             <span data-lightbox-caption></span>
           </figcaption>
         </figure>
@@ -155,7 +155,7 @@
     <div class="house-rules-strip" aria-label="Informations pratiques du séjour">
       <span class="rule-item"><strong>Arrivée :</strong> {{ site.rules.checkin }}</span>
       <span class="rule-item"><strong>Départ :</strong> {{ site.rules.checkout }}</span>
-      <span class="rule-item"><strong>Tarif direct :</strong> Dès {{ g.priceFrom }} €/nuit (vs ~{{ g.otaPrice }} € sur plateformes)</span>
+      <span class="rule-item"><strong>Tarif :</strong> À partir de {{ g.priceFrom }} €/nuit</span>
       <span class="rule-item"><strong>Drive offert :</strong> Courses E.Leclerc d'Ifs rangées avant votre arrivée</span>
       <span class="rule-item"><span class="rule-badge-restriction">Non-fumeur</span> Logement non-fumeur &amp; sans fêtes</span>
       <span class="rule-item"><span class="rule-badge-restriction">Sans animaux</span> Animaux non admis</span>

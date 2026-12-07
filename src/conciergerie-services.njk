@@ -23,7 +23,7 @@ permalink: "/conciergerie-services/index.html"
       </div>
     </div>
     <p class="gite-hero-summary">
-      Arriver en Normandie sans courir au supermarché, savourer un petit-déjeuner servi sur place ou partir sillonner la Côte Fleurie en vélo électrique Serial 1 ou en Harley-Davidson : nous préparons ces attentions à la demande dès votre réservation.
+      Arriver en Normandie sans passer par le supermarché, prendre un petit-déjeuner sur place ou partir sur les routes de la Côte Fleurie en vélo électrique Serial 1 ou en Harley-Davidson : nous préparons ces services à la demande dès votre réservation.
     </p>
   </div>
 </section>
@@ -31,11 +31,12 @@ permalink: "/conciergerie-services/index.html"
 <section class="section section-forest">
   <div class="container">
     <div class="services-grid">
+      {% set panierDim = photosMeta['/assets/photos/normandie/panier-courses.webp'] %}
       <article class="service-card">
-        <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/08/Cave-vin-bouteilles.jpg"
-             alt="Service gratuit de récupération et rangement des courses E.Leclerc Drive"
+        <img src="/assets/photos/normandie/panier-courses.webp"
+             alt="Panier de fruits et légumes frais illustrant le service gratuit de courses E.Leclerc Drive"
              loading="lazy" decoding="async"
-             width="600" height="400">
+             width="{{ panierDim.width or 900 }}" height="{{ panierDim.height or 600 }}">
         <div class="service-body">
           <span class="service-price-pill">100 % Offert par vos hôtes</span>
           <h2>Courses E.Leclerc Drive rangées avant l'arrivée</h2>
