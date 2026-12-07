@@ -2902,7 +2902,7 @@ fieldset {
     overflow: visible;
     max-inline-size: 56rem;
     margin-inline: auto;
-    margin-block-start: clamp(-2.25rem, -4vw, -3.5rem);
+    margin-block-start: clamp(-4.5rem, -4vw, -3.5rem);
     padding-inline: clamp(0.5rem, 2vw, 1.5rem);
   }
 
