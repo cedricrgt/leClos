@@ -1,8 +1,8 @@
 <aside class="cta-gite-box" aria-labelledby="cta-gite-heading">
   <div>
-    <span class="eyebrow" style="color:var(--logo-celadon-light);margin-block-end:0.35rem;">Réservation directe · Sans commission plateforme</span>
+    <span class="eyebrow" style="color:var(--logo-celadon-light);margin-block-end:0.35rem;">Votre séjour au Clos de Baron-sur-Odon</span>
     <h2 id="cta-gite-heading">{{ ctaTitle or "Quel gîte choisir pour ce séjour ?" }}</h2>
-    <p>{{ ctaIntro or "Réservez directement auprès de Stéphanie & Cyril : tarif garanti 10 à 15 % inférieur aux plateformes, échanges directs et courses E.Leclerc Drive rangées gratuitement avant votre arrivée." }}</p>
+    <p>{{ ctaIntro or "Réservez votre maison auprès de Stéphanie & Cyril : accueil en personne, conseils de balades autour du Clos et courses E.Leclerc Drive rangées gratuitement avant votre arrivée." }}</p>
   </div>
   <div class="cta-gite-cards">
     {% for gid in recommendedGites %}
@@ -12,7 +12,7 @@
             <span class="space-tag" style="align-self:flex-start;">{{ g.shortTag }}</span>
             <h3>{{ g.name }}</h3>
             <p>{{ g.tagline }}</p>
-            <p><strong>Dès {{ g.priceFrom }} € / nuit</strong> en direct</p>
+            <p><strong>À partir de {{ g.priceFrom }} € / nuit</strong></p>
             <div class="cta-actions">
               <a href="{{ g.url }}" class="btn btn-outline">Découvrir {{ g.name }}</a>
               <a href="/reservation/?unit={{ g.unitKey }}" class="btn btn-primary">Réserver</a>

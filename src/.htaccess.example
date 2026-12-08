@@ -10,6 +10,7 @@
   RewriteRule ^ https://www.leclosdebaronsurodon.com%{REQUEST_URI} [R=301,L]
 
   # 2. Redirections 301 des anciennes URLs WordPress vers les nouvelles pages dédiées
+  RewriteRule ^llm\.txt$ /llms.txt [R=301,L]
   RewriteRule ^cottage/?$ /gites/le-cottage/ [R=301,L]
   RewriteRule ^visites/?$ /autour-du-clos/ [R=301,L]
   RewriteRule ^quoi-faire-a-proximite-du-gite/?$ /autour-du-clos/ [R=301,L]

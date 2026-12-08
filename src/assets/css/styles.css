@@ -799,6 +799,17 @@ p {
   color: var(--bg-forest-deep);
 }
 
+/* Test couleur exacte du logo (#78a6b0) sur les boutons de la section Idées de séjours */
+.section-forest .guides-grid .btn-primary {
+  background-color: var(--logo-celadon);
+  color: var(--bg-forest-deep);
+}
+
+.section-forest .guides-grid .btn-primary:hover {
+  background-color: var(--logo-celadon-light);
+  color: var(--bg-forest-deep);
+}
+
 .section-forest .btn-outline {
   border-color: var(--logo-celadon-light);
   color: var(--text-on-dark);
@@ -852,9 +863,9 @@ p {
   margin-block: 1.5rem;
   margin-inline: 0;
   padding: 1.15rem 1.35rem;
-  border-inline-start: 4px solid var(--logo-celadon);
+  border: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  border-radius: var(--radius-md);
   font-family: var(--font-display);
   font-size: 1.35rem;
   font-style: italic;
@@ -1476,10 +1487,27 @@ p {
 
 .review-translation {
   margin: 0;
+  margin-block-start: auto;
   padding-block-start: 0.6rem;
   border-block-start: 1px dashed var(--border-subtle);
   font-size: 0.8rem;
   color: var(--text-secondary);
+}
+
+@media (min-width: 44rem) {
+  @supports (grid-template-rows: subgrid) {
+    .review-card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+      row-gap: 0;
+    }
+
+    .review-text,
+    .review-translation {
+      margin-block-start: 0.75rem;
+    }
+  }
 }
 
 .direct-guarantee-bar {
@@ -2535,7 +2563,7 @@ fieldset {
   padding: 1.5rem 1.75rem;
   border-radius: var(--radius-md);
   background-color: var(--bg-sand);
-  border-inline-start: 4px solid var(--bg-forest);
+  border: 1px solid var(--border-subtle);
   margin-block: 2rem;
 }
 

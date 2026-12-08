@@ -9,7 +9,7 @@
     "@context": "https://schema.org",
     "@type": "VacationRental",
     "@id": "{{ g.url | absoluteUrl(site.url) }}#vacation-rental",
-    "name": "{{ g.name }} — {{ site.name }}",
+    "name": "{{ g.name }} · {{ site.name }}",
     "description": {{ g.summary | dump | safe }},
     "url": "{{ g.url | absoluteUrl(site.url) }}",
     "image": [
