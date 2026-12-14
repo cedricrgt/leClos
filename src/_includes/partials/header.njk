@@ -1,9 +1,14 @@
+{% set curLang = lang or site.lang or 'fr' %}
+{% set loc = locales[curLang] or locales.fr %}
+{% set t = i18n[curLang] or i18n.fr %}
+{% set frAltUrl = collections.all | findAlternateUrl(translationKey, 'fr', '/') %}
+{% set enAltUrl = collections.all | findAlternateUrl(translationKey, 'en', '/en/') %}
   <!-- Bandeau supérieur d'hospitalité -->
   <div class="top-bar">
     <div class="container top-bar-inner">
-      <span>★ ★ ★ ★ Meublé de tourisme classé · {{ site.address.city }} (10 min de Caen · 25 min des Plages du Débarquement)</span>
+      <span>{{ t.topBar.badge }}</span>
       <span>
-        <a href="/contact/">Une question ? Écrivez à {{ site.hosts }}</a>{% if site.contact.phoneHref %} · <a href="tel:{{ site.contact.phoneHref }}"><strong>{{ site.contact.phoneDisplay }}</strong></a>{% endif %}
+        <a href="{{ t.nav.contact.url }}">{{ t.topBar.question }} {{ site.hosts }}</a>{% if site.contact.phoneHref %} · <a href="tel:{{ site.contact.phoneHref }}"><strong>{{ site.contact.phoneDisplay }}</strong></a>{% endif %}
       </span>
     </div>
   </div>
@@ -40,13 +45,14 @@
     </svg>
 
     <div class="container header-inner">
-      <a class="brand-link" href="/" aria-label="Accueil · Le Clos de Baron-sur-Odon">
+      <a class="brand-link" href="{{ loc.homeUrl }}">
         <svg class="brand-owl" aria-hidden="true" viewBox="0 0 100 100">
           <use href="#owl-emblem"/>
         </svg>
         <span class="brand-text">
+          <span class="visually-hidden">{{ loc.homeLabel }} · </span>
           <span class="brand-name">Le Clos de <em>Baron-sur-Odon</em></span>
-          <span class="brand-sub">{{ site.tagline }}</span>
+          <span class="brand-sub">{{ t.brandSub }}</span>
         </span>
       </a>
 
@@ -54,38 +60,37 @@
               class="nav-burger"
               aria-expanded="false"
               aria-controls="site-nav-menu"
-              aria-label="Ouvrir le menu de navigation"
+              aria-label="{{ t.nav.openMenu }}"
               data-burger-trigger>
         <span class="nav-burger-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="nav-burger-text">Menu</span>
+        <span class="nav-burger-text">{{ t.nav.menuLabel }}</span>
       </button>
 
-      <nav id="site-nav-menu" class="site-nav" aria-label="Principale" data-burger-menu>
+      <nav id="site-nav-menu" class="site-nav" aria-label="{{ t.nav.ariaLabel }}" data-burger-menu>
         <ul>
           <li class="nav-item-dropdown">
             <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="menu-gites" data-dropdown-trigger>
-              Nos 3 Gîtes <span aria-hidden="true">▾</span>
+              {{ t.nav.gitesTrigger }} <span aria-hidden="true">▾</span>
             </button>
             <div id="menu-gites" class="nav-dropdown-menu" data-dropdown-menu>
-              <a href="/gites/le-cottage/"{% if page.url == "/gites/le-cottage/" %} aria-current="page"{% endif %}>
-                <strong>Le Cottage</strong>
-                <small>140 m² · Jusqu'à 9 pers. · Balnéo &amp; Babyfoot</small>
+              {% for gItem in t.nav.gites %}
+              <a href="{{ gItem.url }}"{% if page.url == gItem.url %} aria-current="page"{% endif %}>
+                <strong>{{ gItem.name }}</strong>
+                <small>{{ gItem.meta }}</small>
               </a>
-              <a href="/gites/le-ranch/"{% if page.url == "/gites/le-ranch/" %} aria-current="page"{% endif %}>
-                <strong>Le Ranch</strong>
-                <small>55 m² · Plain-pied · 2 à 4 pers. · Vue chevaux</small>
-              </a>
-              <a href="/gites/l-ecrin/"{% if page.url == "/gites/l-ecrin/" %} aria-current="page"{% endif %}>
-                <strong>L'Écrin</strong>
-                <small>65 m² · 2 chambres · 4 pers. · Douche italienne</small>
-              </a>
+              {% endfor %}
             </div>
           </li>
-          <li><a href="/conciergerie-services/"{% if page.url == "/conciergerie-services/" %} aria-current="page"{% endif %}>Conciergerie</a></li>
-          <li><a href="/autour-du-clos/"{% if page.url == "/autour-du-clos/" %} aria-current="page"{% endif %}>Autour du Clos</a></li>
-          <li><a href="/sejours/"{% if page.url and page.url.startsWith("/sejours/") %} aria-current="page"{% endif %}>Idées de séjours</a></li>
-          <li><a href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>Contact</a></li>
-          <li><a href="/reservation/" class="btn btn-primary btn-nav"{% if page.url == "/reservation/" %} aria-current="page"{% endif %}>Réserver</a></li>
+          <li><a href="{{ t.nav.conciergerie.url }}"{% if page.url == t.nav.conciergerie.url %} aria-current="page"{% endif %}>{{ t.nav.conciergerie.label }}</a></li>
+          <li><a href="{{ t.nav.autour.url }}"{% if page.url == t.nav.autour.url %} aria-current="page"{% endif %}>{{ t.nav.autour.label }}</a></li>
+          <li><a href="{{ t.nav.sejours.url }}"{% if page.url and page.url.startsWith(t.nav.sejours.url) %} aria-current="page"{% endif %}>{{ t.nav.sejours.label }}</a></li>
+          <li><a href="{{ t.nav.contact.url }}"{% if page.url == t.nav.contact.url %} aria-current="page"{% endif %}>{{ t.nav.contact.label }}</a></li>
+          <li class="lang-switcher" aria-label="{{ t.nav.langSwitchLabel }}">
+            <a href="{{ frAltUrl }}" hreflang="fr" lang="fr"{% if curLang == 'fr' %} aria-current="true"{% endif %}>FR</a>
+            <span aria-hidden="true">/</span>
+            <a href="{{ enAltUrl }}" hreflang="en" lang="en"{% if curLang == 'en' %} aria-current="true"{% endif %}>EN</a>
+          </li>
+          <li><a href="{{ t.nav.reservation.url }}" class="btn btn-primary btn-nav"{% if page.url == t.nav.reservation.url %} aria-current="page"{% endif %}>{{ t.nav.reservation.label }}</a></li>
         </ul>
       </nav>
     </div>

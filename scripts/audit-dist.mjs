@@ -80,6 +80,25 @@ for (const file of htmlFiles) {
     }
   }
 
+  // Check language & og:locale consistency
+  const htmlLang = (html.match(/<html\s+lang="([^"]+)"/i) || [])[1] || "";
+  const ogLocale = (html.match(/<meta property="og:locale" content="([^"]+)"/i) || [])[1] || "";
+  if (!htmlLang) errors.push(`${rel}: missing <html lang>`);
+  if (htmlLang === "fr" && ogLocale !== "fr_FR") errors.push(`${rel}: og:locale "${ogLocale}" mismatch for lang="fr"`);
+  if (htmlLang === "en" && ogLocale !== "en_GB") errors.push(`${rel}: og:locale "${ogLocale}" mismatch for lang="en"`);
+
+  // Check hreflang alternate links resolve to real built pages
+  const hreflangs = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="https:\/\/www\.leclosdebaronsurodon\.com(\/[^"]*)"/gi)];
+  if (hreflangs.length === 0) {
+    errors.push(`${rel}: missing hreflang alternate links`);
+  }
+  for (const hm of hreflangs) {
+    const targetPath = hm[2] === "/" ? "index.html" : path.join(hm[2].replace(/^\//, ""), "index.html");
+    if (!fs.existsSync(path.join(dist, targetPath))) {
+      errors.push(`${rel}: broken hreflang="${hm[1]}" target "${hm[2]}"`);
+    }
+  }
+
   // Check internal links & local assets
   const urls = [...html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)].map((m) => m[1]);
   for (const u of urls) {
@@ -97,6 +116,10 @@ for (const rootFile of ["robots.txt", "sitemap.xml", "llms.txt"]) {
   if (!fs.existsSync(path.join(dist, rootFile))) {
     errors.push(`Missing root file: ${rootFile}`);
   }
+}
+const sitemapXml = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
+if (!sitemapXml.includes('xhtml:link rel="alternate"')) {
+  errors.push("sitemap.xml: missing xhtml:link hreflang alternates");
 }
 
 console.log(`Audited ${htmlFiles.length} HTML pages + robots.txt, sitemap.xml, llms.txt.`);

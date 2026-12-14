@@ -1,0 +1,94 @@
+---
+layout: layouts/guide.njk
+translationKey: stay-ferry
+title: "Gîte proche ferry Ouistreham (Portsmouth–Caen) | Le Clos"
+description: "À 25 min du terminal ferry d'Ouistreham : 3 gîtes 4★ à Baron-sur-Odon avec parking privé clos, local motos et courses E.Leclerc Drive rangées avant votre arrivée."
+h1: "Gîte proche du ferry d'Ouistreham : votre base au calme à 25 min du port"
+ogImage: "/assets/photos/normandie/pegasus-bridge.webp"
+breadcrumbs:
+  - label: "Idées de séjours"
+    url: "/sejours/"
+  - label: "Gîte proche ferry Ouistreham"
+recommendedGites:
+  - le-ranch
+  - l-ecrin
+  - le-cottage
+hero:
+  image: "/assets/photos/normandie/pegasus-bridge.webp"
+  alt: "Pegasus Bridge à Bénouville, sur le canal de Caen à la mer, sur la route du port d'Ouistreham"
+  badge: "Ferry Portsmouth–Ouistreham · 25 min du Clos"
+  credit: "Pegasus Bridge à Bénouville, sur le canal reliant Caen au port d'Ouistreham · Photo : Rundvald (Domaine public)."
+  summary: "Descendre du ferry à Ouistreham ne devrait pas rimer avec supermarché à la hâte ou stationnement dans la rue. À 25 minutes du port, vous posez vos valises au calme face aux chevaux, avec vos courses déjà rangées dans le réfrigérateur."
+  synthesis:
+    - dt: "Pour quel séjour"
+      dd: "Première étape après la traversée ou base pour une semaine en Normandie"
+    - dt: "Profil"
+      dd: "Voyageurs britanniques et irlandais, familles, motards"
+    - dt: "Accès au domaine"
+      dd: "25 min du terminal Brittany Ferries d'Ouistreham · 15 min du Mémorial de Caen"
+    - dt: "À l'arrivée"
+      dd: "Parking privé clos, local motos fermé, courses E.Leclerc Drive rangées offertes"
+faq:
+  - q: "Combien de temps faut-il entre le terminal ferry d'Ouistreham et Le Clos ?"
+    a: "Comptez environ 25 minutes par le périphérique de Caen et l'A84 (sortie Baron-sur-Odon), sans traverser les rues embouteillées du littoral."
+  - q: "Comment fonctionne l'arrivée tardive après le ferry de Portsmouth ?"
+    a: "L'accueil habituel se fait entre 16h00 et 21h00. Si votre traversée arrive en soirée, prévenez Stéphanie & Cyril à l'avance pour organiser votre remise de clés et retrouver vos courses déjà rangées au frais."
+  - q: "Le parking est-il sécurisé pour une voiture chargée ou une moto ?"
+    a: "Oui. Le domaine dispose d'un parking privé clos sur place et d'un local commun fermé pour les motos et vélos."
+permalink: "/sejours/gite-proche-ferry-ouistreham-caen/index.html"
+---
+
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section">
+  <div class="container guide-prose">
+    <h2>Pourquoi dormir à Baron-sur-Odon plutôt que sur le port ?</h2>
+    <p>
+      Le port de <strong>Caen-Ouistreham</strong> (liaisons Brittany Ferries depuis Portsmouth) se trouve à environ <strong>25 minutes</strong> du Clos par voie rapide. Vous évitez l'agitation portuaire et les embouteillages de la côte en été, tout en restant à portée immédiate des Plages du Débarquement : Sword Beach à 25 minutes, Arromanches et Bayeux à 30 minutes.
+    </p>
+
+    <h2>Ce qui vous attend en sortant du bateau</h2>
+
+    <article class="day-card">
+      <span class="space-tag">Zéro corvée à l'arrivée</span>
+      <h3>Vos courses E.Leclerc Drive récupérées et rangées gratuitement</h3>
+      <p>
+        Après la traversée, avec des enfants ou plusieurs heures de route dans les jambes, faire les courses le premier soir n'a rien d'agréable. Commandez en ligne au <strong>E.Leclerc Drive d'Ifs</strong> avant de partir : Stéphanie &amp; Cyril récupèrent vos achats et les rangent dans votre réfrigérateur et vos placards avant votre arrivée.
+      </p>
+      {% set panDim = photosMeta['/assets/photos/normandie/panier-courses.webp'] %}
+      <figure class="guide-figure">
+        <img src="/assets/photos/normandie/panier-courses.webp" alt="Panier de fruits et légumes frais du service Drive rangé avant votre arrivée" loading="lazy" decoding="async" width="{{ panDim.width }}" height="{{ panDim.height }}">
+        <figcaption>Service Drive offert : vos courses vous attendent déjà rangées dans le gîte.</figcaption>
+      </figure>
+    </article>
+
+    <article class="day-card">
+      <span class="space-tag">Voitures, motos &amp; vélos</span>
+      <h3>Stationnement clos sur place et local fermé</h3>
+      <p>
+        Voiture familiale chargée, moto ou vélos : vous stationnez dans l'enceinte privée et close du domaine. Un local fermé abrite les deux-roues pour la nuit.
+      </p>
+    </article>
+
+    <article class="day-card">
+      <span class="space-tag">Une maison adaptée à votre équipage</span>
+      <h3>Duo, famille ou grand groupe : 3 gîtes 4 étoiles indépendants</h3>
+      <p>
+        <strong>Le Ranch</strong> (55 m², plain-pied, 2 à 4 pers.) pour une étape simple dès la sortie du bateau, <strong>L'Écrin</strong> (65 m², 2 chambres séparées, douche à l'italienne) pour 4 personnes, ou <strong>Le Cottage</strong> (140 m², jusqu'à 9 pers., baignoire balnéo et babyfoot) pour les grandes familles.
+      </p>
+    </article>
+
+    {% set ctaTitle = "Réserver votre gîte à 25 min du ferry d'Ouistreham" %}
+    {% include "partials/cta-gite.njk" %}
+
+    <h2>Questions fréquentes des voyageurs arrivant par le ferry</h2>
+    {% for item in faq %}
+    <details class="faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <div class="faq-answer">
+        <p>{{ item.a }}</p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>

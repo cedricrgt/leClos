@@ -1,0 +1,24 @@
+{
+  "fr": {
+    "code": "fr",
+    "hreflang": "fr",
+    "ogLocale": "fr_FR",
+    "inLanguage": "fr-FR",
+    "label": "FR",
+    "name": "Français",
+    "prefix": "",
+    "homeUrl": "/",
+    "homeLabel": "Accueil"
+  },
+  "en": {
+    "code": "en",
+    "hreflang": "en",
+    "ogLocale": "en_GB",
+    "inLanguage": "en-GB",
+    "label": "EN",
+    "name": "English",
+    "prefix": "/en",
+    "homeUrl": "/en/",
+    "homeLabel": "Home"
+  }
+}

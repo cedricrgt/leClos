@@ -1,5 +1,9 @@
+{% set curLang = lang or site.lang or 'fr' %}
+{% set loc = locales[curLang] or locales.fr %}
+{% set t = i18n[curLang] or i18n.fr %}
+{% set alternates = collections.all | getAlternates(translationKey) %}
 <!DOCTYPE html>
-<html lang="{{ site.lang }}">
+<html lang="{{ curLang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,9 +11,17 @@
   <meta name="description" content="{{ description }}">
   <link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Synthèse structurée GEO (llms.txt)">
+  {% if alternates and alternates.length > 1 %}
+    {% for alt in alternates %}
+      {% set altLoc = locales[alt.lang] or locales.fr %}
+  <link rel="alternate" hreflang="{{ altLoc.hreflang }}" href="{{ alt.url | absoluteUrl(site.url) }}">
+    {% endfor %}
+    {% set xDefaultUrl = collections.all | findAlternateUrl(translationKey, 'fr', '/') %}
+  <link rel="alternate" hreflang="x-default" href="{{ xDefaultUrl | absoluteUrl(site.url) }}">
+  {% endif %}
 
   <!-- Open Graph / Partage social (URLs absolues HTTPS) -->
-  <meta property="og:locale" content="{{ site.locale }}">
+  <meta property="og:locale" content="{{ loc.ogLocale }}">
   <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
@@ -30,8 +42,8 @@
       {
         "@type": "ListItem",
         "position": 1,
-        "name": "Accueil",
-        "item": "{{ '/' | absoluteUrl(site.url) }}"
+        "name": {{ loc.homeLabel | dump | safe }},
+        "item": "{{ loc.homeUrl | absoluteUrl(site.url) }}"
       }{% for crumb in breadcrumbs %},
       {
         "@type": "ListItem",
@@ -63,8 +75,8 @@
   </script>
   {% endif %}
 </head>
-<body data-base="{{ '/' | url }}">
-  <a href="#contenu-principal" class="skip-link visually-hidden">Aller au contenu principal</a>
+<body data-base="{{ '/' | url }}" data-lang="{{ curLang }}">
+  <a href="#contenu-principal" class="skip-link visually-hidden">{{ t.skipLink }}</a>
 
   {% include "partials/header.njk" %}
 

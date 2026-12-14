@@ -1,0 +1,128 @@
+---
+layout: layouts/base.njk
+translationKey: contact
+title: "Contact & Directions | Le Clos de Baron-sur-Odon"
+description: "Contact Stéphanie & Cyril directly to book one of our 3 4★ holiday cottages in Baron-sur-Odon (10 min from Caen, 25 min from Ouistreham ferry)."
+ogImage: "/assets/photos/le-cottage/gite-le-cottage-05.webp"
+breadcrumbs:
+  - label: "Contact & Directions"
+permalink: "/en/contact/index.html"
+hero:
+  image: "/assets/photos/hero.webp"
+  alt: "Le Clos de Baron-sur-Odon, 18th-century Normandy estate facing horse paddocks"
+  badge: "Direct contact · Same-day reply"
+  title: "Contact Stéphanie & Cyril and reach Le Clos de Baron-sur-Odon"
+  credit: "The estate, 1 ter route de Cheux in Baron-sur-Odon (10 min from Caen, 25 min from Ouistreham ferry)."
+  summary: "Questions about our 3 cottages, group hire, Harley-Davidson rental, or late ferry check-in: write to us directly."
+---
+
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section section-sand">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <h2>Direct contact details</h2>
+        <ul class="contact-channels" role="list">
+          <li>
+            <strong>Phone / WhatsApp ({{ site.hosts }})</strong><br>
+            {% if site.contact.phoneHref %}
+              <a href="tel:{{ site.contact.phoneHref }}">{{ site.contact.phoneDisplay }}</a>
+              {% if site.contact.mobileHref %} / <a href="tel:{{ site.contact.mobileHref }}">{{ site.contact.mobileDisplay }}</a>{% endif %}
+            {% else %}
+              <span>Direct phone number being added (centralised in <code>site.json</code>)</span>
+            {% endif %}
+          </li>
+          <li>
+            <strong>Contact form</strong><br>
+            <span>Use the form opposite for any question or group enquiry: personal reply the same day.</span>
+          </li>
+          <li>
+            <strong>Estate Address (all 3 cottages)</strong><br>
+            <span>{{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }} ({{ site.address.department }}, {{ site.address.region }}, France)</span>
+          </li>
+          <li>
+            <strong>Seasonal updates from Le Clos</strong><br>
+            <a href="{{ site.contact.instagram }}" rel="noopener noreferrer" target="_blank">Follow {{ site.contact.instagramHandle }} on Instagram</a>
+          </li>
+        </ul>
+
+        <div class="map-static-card">
+          <h3 style="font-size:1.2rem;margin-block:0 0.5rem;">How to reach Le Clos easily</h3>
+          <p style="font-size:0.9rem;color:var(--text-secondary);margin-block-end:1rem;">
+            • <strong>By Ferry (UK / Ireland):</strong> Brittany Ferries Portsmouth–Ouistreham terminal is 25 min away.<br>
+            • <strong>By Car from Calais / Eurotunnel:</strong> ~3h30 via A16 / A29 / A13.<br>
+            • <strong>By Train:</strong> Caen SNCF station (2h00 from Paris Saint-Lazare), then 15 min by taxi or hire car.<br>
+            • <strong>GPS Coordinates:</strong> {{ site.address.lat }}, {{ site.address.lng }}
+          </p>
+          <a class="btn btn-outline" href="{{ site.contact.mapsUrl }}" target="_blank" rel="noopener noreferrer">
+            Open directions in Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <h2 style="margin-block-start:0;">Send us a message</h2>
+        <form action="/api/contact.php" method="post" data-contact-form data-demo-mode="true">
+          <input type="hidden" name="lang" value="en">
+          <!-- Invisible anti-spam honeypot -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="contact-website">Leave this field blank</label>
+            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-stack">
+            <div class="field">
+              <label for="contact-name">Your full name <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="contact-name" name="name" autocomplete="name" placeholder="e.g. Oliver Bennett" required>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="contact-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="contact-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="oliver.bennett@example.co.uk" required>
+              </div>
+              <div class="field">
+                <label for="contact-phone">Phone / WhatsApp (optional)</label>
+                <input type="tel" id="contact-phone" name="phone" autocomplete="tel" placeholder="+44 7700 900123">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-topic">Subject</label>
+              <select id="contact-topic" name="topic">
+                <option value="disponibilite">Cottage availability (Le Ranch, L'Écrin or Le Cottage)</option>
+                <option value="group">Group hire (2 or 3 cottages · 10–15 guests)</option>
+                <option value="famille">Family stay / baby equipment</option>
+                <option value="harley">Serial 1 e-bike / Harley-Davidson rental</option>
+                <option value="autre">Other question</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="contact-message">Your message for Stéphanie &amp; Cyril <span class="required-mark" aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" rows="4" placeholder="Share your preferred dates, number of guests, ferry arrival time, or any questions…" required></textarea>
+            </div>
+
+            <div class="choice-card" style="padding:0.75rem 0.85rem;">
+              <input type="checkbox" id="contact-optin" name="marketing_optin" value="yes">
+              <label for="contact-optin" style="font-size:0.84rem;line-height:1.45;cursor:pointer;">
+                I agree to receive occasional seasonal availability updates from Le Clos de Baron-sur-Odon by email (optional, unsubscribe anytime).
+              </label>
+            </div>
+
+            <p class="rgpd-note" style="margin-block-start:0;">
+              <strong>Data protection (GDPR):</strong> Your details are used solely to reply to your enquiry (and send updates only if you tick the box above). Never sold to third parties. <a href="/en/privacy-policy/">Read our privacy policy</a>.
+            </p>
+
+            <button type="submit" class="btn btn-forest" style="justify-self:start;">
+              Send message to Stéphanie &amp; Cyril
+            </button>
+
+            <div class="form-feedback" data-contact-feedback hidden role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

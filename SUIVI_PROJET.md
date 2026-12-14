@@ -125,6 +125,11 @@ Le prototype initial ayant été conçu autour du seul *Cottage* avant l'ajout d
 ---
 
 ## 6. Journal des Modifications (Changelog Projet)
+- **2026-12-12 (Branche `feat/en-i18n`)** : Déploiement de l'architecture multilingue Eleventy i18n (`FR` + `EN`) et enrichissement de `/sejours/` :
+  - **Architecture i18n** : `EleventyI18nPlugin`, `src/_data/locales.json`, `src/_data/i18n.json`, sélecteur `FR / EN` dans le header, balises `hreflang` bidirectionnelles + `x-default` via `translationKey`, `og:locale` et JSON-LD `inLanguage` dynamiques.
+  - **Version anglaise complète (`/en/`, 18 pages)** : Accueil (`/en/`), 3 fiches gîtes (`/en/cottages/...`), `/en/concierge-services/`, `/en/around-le-clos/`, `/en/booking/`, `/en/contact/`, `/en/stays/` + 6 guides, et pages légales (`/en/legal-notice/`, `/en/terms/` avec primauté du texte français, `/en/privacy-policy/`). Adaptation culturelle (retrait ANCV, focus ferry Ouistreham).
+  - **Nouveaux guides evergreen (FR + EN)** : *Gîte proche ferry d'Ouistreham* (`/sejours/gite-proche-ferry-ouistreham-caen/`) et *Privatisation groupe 10–15 pers.* (`/sejours/privatisation-groupe-normandie-caen/`).
+  - **Backend, SEO & Audit** : `src/api/contact.php` bilingue (`lang=fr|en`), `src/assets/js/main.js` localisé, `sitemap.xml` avec `xhtml:link rel="alternate"`, levée de la redirection 301 `/en/` dans `src/.htaccess.example` (conservation de la 301 pour `/es/` et `/de/`), et extension de `scripts/audit-dist.mjs` (36 pages HTML + `hreflang` + `og:locale`, 0 erreur).
 - **2026-12-07 (PR `content/humanisation-globale`)** : Passe éditoriale et UI/UX globale sur l'ensemble du site :
   - Humanisation complète des textes (suppression des tournures IA, des tirets cadratins `—`, du jargon « OTA » et des comparatifs de tarifs plateformes, des mentions de durées imposées « 2 à 4 jours / 2 ou 3 nuits »).
   - Cohérence métier : remplacement de *Le Cottage* par *L'Écrin* dans le guide amoureux, clarification de la nécessité d'un véhicule (Côte 112 à pied ou en quelques minutes en voiture, location en gare de Caen), suppression de `Code APE 6820A` du footer et des mentions légales, redirection 301 `/llm.txt -> /llms.txt` dans `.htaccess.example`.

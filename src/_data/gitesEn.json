@@ -1,0 +1,243 @@
+[
+  {
+    "id": "le-cottage",
+    "unitKey": "140",
+    "name": "Le Cottage",
+    "url": "/en/cottages/le-cottage/",
+    "ref": "Gîtes de France ref. 3628",
+    "surface": 140,
+    "maxGuests": 9,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "priceFrom": 215,
+    "otaPrice": 240,
+    "shortTag": "140 m² · Up to 9 guests · Spa bath & Foosball",
+    "heroBadge": "140 m² · 48 m² private garden",
+    "tagline": "The spacious family house for get-togethers: attic lounge with bar & foosball, spa bath, and 48 m² private enclosed garden facing the horses.",
+    "summary": "Designed for larger families, multi-generational stays, or friends travelling together, Le Cottage offers 140 m² of warm Normandy stone and exposed timber beams. Ground floor: spacious dining & living area, open-plan fitted kitchen, and direct access to the 48 m² private garden facing the paddocks. Upstairs: large mezzanine lounge with bar and foosball table, two bedrooms (including a master suite with en-suite shower), and a bathroom with spa bathtub.",
+    "heroPhoto": "/assets/photos/le-cottage/gite-le-cottage-05.webp",
+    "heroAlt": "Caen stone facade and 48 m² private terrace of Le Cottage in Baron-sur-Odon",
+    "cardPhoto": "/assets/photos/le-cottage/gite-le-cottage-02.webp",
+    "cardAlt": "Spacious attic lounge of Le Cottage with bar area, foosball table, and blue sofa",
+    "seoTitle": "Le Cottage 9-Guest Normandy Gîte near Caen · Spa Bath",
+    "seoDescription": "Book Le Cottage (140 m², up to 9 guests) in Baron-sur-Odon, 10 min from Caen & 25 min from Ouistreham ferry: spa bath, foosball, 48 m² private garden. From €215/night direct.",
+    "h1": "Le Cottage: 4★ family holiday house for up to 9 guests near Caen",
+    "spaces": [
+      {
+        "tag": "Attic Floor",
+        "title": "Large Lounge, Bar & Foosball",
+        "items": [
+          "Bright cathedral-ceiling lounge with bar counter and foosball table",
+          "Children's games, flat-screen TV, and free Wi-Fi",
+          "Additional sofa bed bringing total capacity up to 9 guests"
+        ]
+      },
+      {
+        "tag": "2 Bedrooms · Spa Bath",
+        "title": "Master Suite, Family Room & Spa Bath",
+        "items": [
+          "Bedroom 1 (2 guests): Queen-size 160×200 cm bed with en-suite shower room and WC",
+          "Bedroom 2 (4 guests): Queen-size 160×200 cm bed + bunk bed (80×190 cm)",
+          "Dedicated bathroom with spa bathtub and WC"
+        ]
+      },
+      {
+        "tag": "Ground Floor",
+        "title": "Dining Room & Open Kitchen",
+        "items": [
+          "Generous family dining area and separate ground-floor WC",
+          "Fully equipped open kitchen (oven, dishwasher, induction hob, coffee maker)",
+          "Laundry facilities (washing machine, tumble dryer) and baby gear on request"
+        ]
+      },
+      {
+        "tag": "48 m² Private Garden",
+        "title": "Terrace, Garden & Secure Bike/Moto Shed",
+        "items": [
+          "48 m² private enclosed terrace & garden with picnic table, deckchairs, parasol, and barbecue",
+          "Access to shared garden (trampoline, swing set, table tennis) facing the horses",
+          "Shared locked shed for motorcycles & bicycles, plus gated private parking"
+        ]
+      }
+    ],
+    "amenities": [
+      "Spa bathtub",
+      "Foosball table and bar lounge",
+      "48 m² private garden and terrace",
+      "Direct view of horse paddocks",
+      "Gated private parking and locked bike/motorcycle shed",
+      "Free E.Leclerc Drive grocery pickup & fridge stocking"
+    ],
+    "photos": [
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-02.webp", "alt": "Le Cottage: spacious attic lounge with bar area, foosball table, and blue sofa", "caption": "Attic lounge, bar area & foosball table", "featured": true },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-05.webp", "alt": "Le Cottage: Normandy stone facade and 48 m² private terrace with deckchairs", "caption": "Stone facade & 48 m² private terrace" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-04.webp", "alt": "Le Cottage: open-plan fitted kitchen overlooking the dining area", "caption": "Open kitchen & exposed stone wall" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-08.webp", "alt": "Le Cottage: 2-guest bedroom with 160x200 bed, dressing area, and en-suite shower", "caption": "160×200 cm bedroom, dressing & en-suite" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-01.webp", "alt": "Le Cottage: outdoor picnic table under parasol facing the neighbouring horses", "caption": "Al fresco dining facing the horses" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-03.webp", "alt": "Le Cottage: solid oak dining table for family meals on the ground floor", "caption": "Ground-floor family dining area" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-06.webp", "alt": "Le Cottage: 48 m² private enclosed garden, deckchairs, and stone barbecue", "caption": "Private 48 m² garden & barbecue" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-07.webp", "alt": "Le Cottage: fitted kitchen, laundry area, and terrace access", "caption": "Kitchen, laundry & terrace access" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-09.webp", "alt": "Le Cottage: 4-guest family bedroom with 160x200 bed and 80x190 bunk bed", "caption": "Family room (160×200 + 80×190 bunk bed)" },
+      { "src": "/assets/photos/le-cottage/gite-le-cottage-10.webp", "alt": "Le Cottage: warm interior decor and natural materials", "caption": "Refined decor & 4-star comfort" }
+    ]
+  },
+  {
+    "id": "le-ranch",
+    "unitKey": "55",
+    "name": "Le Ranch",
+    "url": "/en/cottages/le-ranch/",
+    "ref": "Gîtes de France ref. 3627",
+    "surface": 55,
+    "maxGuests": 4,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "priceFrom": 145,
+    "otaPrice": 173,
+    "shortTag": "55 m² · Ground floor · 2–4 guests · Horse view",
+    "heroBadge": "55 m² · 23 m² private terrace",
+    "tagline": "Single-level ground-floor living in a bright timber-accented cottage, with a 23 m² private terrace overlooking the horse paddocks.",
+    "summary": "Set entirely on the ground floor in a thoughtfully renovated outbuilding, Le Ranch is tailored for couples or small families (up to 4 guests with the living room sofa bed). Whether enjoying morning coffee on the 23 m² private terrace or dining indoors, the horses of the neighbouring stables are right outside your window in the peaceful Odon Valley.",
+    "heroPhoto": "/assets/photos/le-ranch/gite-le-ranch-02.webp",
+    "heroAlt": "Bright ground-floor living area of Le Ranch facing the horse paddocks in Baron-sur-Odon",
+    "seoTitle": "Le Ranch Ground-Floor Normandy Cottage · Near Caen",
+    "seoDescription": "Stay at Le Ranch (55 m², ground-floor, 2–4 guests) in Baron-sur-Odon: 160×200 bed, 23 m² terrace with BBQ facing horses, 10 min from Caen. From €145/night direct.",
+    "h1": "Le Ranch: ground-floor 4★ cottage (2–4 guests) facing horse paddocks",
+    "spaces": [
+      {
+        "tag": "Single-Level Living",
+        "title": "Living Room & Open Kitchen",
+        "items": [
+          "Dining corner overlooking the horses and fully equipped kitchen (induction hob, dishwasher, washing machine)",
+          "Cosy lounge with convertible sofa bed (+2 extra guests) and flat-screen TV",
+          "Pierrade / raclette grill provided for cosy Normandy evenings"
+        ]
+      },
+      {
+        "tag": "Bedroom & En-Suite",
+        "title": "160×200 Bedroom & Dressing",
+        "items": [
+          "1 independent double bedroom (Queen-size 160×200 cm bed, 4★ bedding)",
+          "Dedicated walk-in dressing area and baby-friendly equipment",
+          "En-suite shower room with WC"
+        ]
+      },
+      {
+        "tag": "23 m² Private Terrace",
+        "title": "Outdoor Living & Shared Garden",
+        "items": [
+          "23 m² private terrace with outdoor dining set, lounge chairs, and parasol",
+          "Built-in stone barbecue facing the Écuries de l'Odon horse paddocks",
+          "Access to shared garden (trampoline, swing set, table tennis)"
+        ]
+      },
+      {
+        "tag": "Bikers & Location",
+        "title": "Locked Garage & Easy Access",
+        "items": [
+          "Shared locked shed for motorcycles & bicycles, plus gated private parking",
+          "Private ground-floor entrance",
+          "15–20 min to Caen & Mémorial, 25–30 min to D-Day Beaches & Ouistreham ferry"
+        ]
+      }
+    ],
+    "amenities": [
+      "55 m² single-level ground-floor layout",
+      "160×200 cm Queen bed and dressing area",
+      "23 m² private terrace with built-in BBQ",
+      "Direct view over horse paddocks",
+      "Locked shed for motorcycles and bicycles",
+      "Free E.Leclerc Drive grocery pickup & fridge stocking"
+    ],
+    "photos": [
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-02.webp", "alt": "Le Ranch: bright ground-floor living and dining room overlooking the pastures", "caption": "Bright ground-floor living area facing pastures", "featured": true },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-03.webp", "alt": "Le Ranch: independent bedroom with 160x200 bed and charred wood headboard", "caption": "160×200 cm bedroom & charred wood headboard" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-11.webp", "alt": "Le Ranch: open-plan kitchen with induction hob, dishwasher, and washing machine", "caption": "Open kitchen, dishwasher & laundry" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-07.webp", "alt": "Le Ranch: dining table with direct view of a horse in the neighbouring paddock", "caption": "Dining table facing the neighbouring horses" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-05.webp", "alt": "Le Ranch: cosy lounge corner with wall-mounted flat-screen TV", "caption": "Lounge corner, large TV & ranch-style decor" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-08.webp", "alt": "Le Ranch: convertible sofa bed for 2 additional guests", "caption": "Convertible sofa (+2 extra sleeping spots)" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-15.webp", "alt": "Le Ranch: bright double bedroom with dressing and en-suite shower access", "caption": "Double bedroom, dressing & en-suite" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-09.webp", "alt": "Le Ranch: rattan mirror and warm guest welcome", "caption": "15–20 min from Caen & 25–30 min from D-Day beaches" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-06.webp", "alt": "Le Ranch: warm ranch-inspired interior details", "caption": "Thoughtful ranch-inspired interior" },
+      { "src": "/assets/photos/le-ranch/gite-le-ranch-14.webp", "alt": "Embroidered straw hat Le Clos de Baron-sur-Odon inside Le Ranch", "caption": "Le Clos de Baron-sur-Odon signature" }
+    ]
+  },
+  {
+    "id": "l-ecrin",
+    "unitKey": "65",
+    "name": "L'Écrin",
+    "url": "/en/cottages/l-ecrin/",
+    "ref": "2-bedroom independent cottage",
+    "surface": 65,
+    "maxGuests": 4,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "priceFrom": 175,
+    "otaPrice": 203,
+    "shortTag": "65 m² · 2 bedrooms · 4 guests · Walk-in shower",
+    "heroBadge": "65 m² · Walk-in shower & private terrace",
+    "tagline": "Two separate upstairs bedrooms, a soundproofed sage-toned lounge, and a private terrace—ideal for families or two couples.",
+    "summary": "Designed for families with children or two couples wanting separate bedrooms, L'Écrin offers 65 m² of soundproofed comfort blending Normandy stone, soft sage tones, and full modern appliances. Downstairs, a spacious open kitchen opens onto the private terrace with barbecue; upstairs, two quiet bedrooms (bedding rated 9.6/10) share a mineral bathroom with a large walk-in shower and double vanity.",
+    "heroPhoto": "/assets/photos/l-ecrin/clos-baron-sur-odon-11.webp",
+    "heroAlt": "Warm sage-toned living room with sofa and round wooden dining table at L'Écrin in Baron-sur-Odon",
+    "seoTitle": "L'Écrin 2-Bedroom Normandy Cottage (4 Guests) · Near Caen",
+    "seoDescription": "Book L'Écrin (65 m², 2 separate bedrooms, up to 4 guests) in Baron-sur-Odon: walk-in shower, full kitchen, private terrace & BBQ. From €175/night direct.",
+    "h1": "L'Écrin: 2-bedroom 4★ holiday cottage (up to 4 guests) near Caen",
+    "spaces": [
+      {
+        "tag": "65 m² · Ground Floor",
+        "title": "Soundproofed Lounge & Open Kitchen",
+        "items": [
+          "Private entrance, soundproofed living area, lounge seating, and flat-screen TV",
+          "Full kitchen: oven, hob, microwave, dishwasher, toaster, kettle, coffee machine",
+          "Round dining table opening onto the private terrace"
+        ]
+      },
+      {
+        "tag": "Upstairs · 2 Bedrooms",
+        "title": "Restful Sleep (Bedding Rated 9.6/10)",
+        "items": [
+          "Bedroom 1: 1 large double bed under exposed beams, bedside sockets, and storage",
+          "Bedroom 2: 2 single beds (+ folding bed available on request)",
+          "Baby safety gates, high chair, and board games"
+        ]
+      },
+      {
+        "tag": "Bathroom & Laundry",
+        "title": "Walk-In Shower & Washer/Dryer",
+        "items": [
+          "Large mineral walk-in shower, light-wood double vanity, and WC",
+          "Washing machine, tumble dryer, iron, ironing board, and drying rack",
+          "Bed linen and bath towels included"
+        ]
+      },
+      {
+        "tag": "Outdoors & Estate",
+        "title": "Private Terrace & Amenities",
+        "items": [
+          "Private tiled terrace with outdoor furniture, deckchairs, parasol, and barbecue",
+          "Access to shared garden, trampoline, swing set, table tennis, and bike/moto shed",
+          "10–15 min to Caen & Festyland, 25–30 min to D-Day Beaches & Ouistreham ferry"
+        ]
+      }
+    ],
+    "amenities": [
+      "2 separate upstairs bedrooms (bedding rated 9.6/10)",
+      "Large walk-in shower and double vanity",
+      "Soundproofed lounge and fully equipped kitchen",
+      "Washing machine, tumble dryer, and baby equipment",
+      "Private terrace with barbecue",
+      "Free E.Leclerc Drive grocery pickup & fridge stocking"
+    ],
+    "photos": [
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-12.webp", "alt": "L'Écrin: fully equipped open kitchen, round oak table, and garden door", "caption": "Open-plan kitchen & dining area", "featured": true },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-10.webp", "alt": "L'Écrin: bright lounge with armchairs, botanical rug, and flat-screen TV", "caption": "Soundproofed lounge & flat-screen TV" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-09.webp", "alt": "L'Écrin: master bedroom under exposed beams with double bed", "caption": "Bedroom 1: double bed under exposed beams" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-08.webp", "alt": "L'Écrin: second bedroom with two single beds and skylight", "caption": "Bedroom 2: 2 single beds & oak flooring" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-14.webp", "alt": "L'Écrin: private tiled terrace with outdoor table, deckchairs, parasol, and barbecue", "caption": "Private terrace with deckchairs & BBQ" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-02.webp", "alt": "L'Écrin: large mineral-tiled walk-in shower with black fixtures", "caption": "Large mineral walk-in shower" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-07.webp", "alt": "L'Écrin: double vanity bathroom, wall-hung WC, and laundry corner", "caption": "Double vanity & laundry space" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-11.webp", "alt": "L'Écrin: view from sage-toned lounge towards built-in oven and microwave", "caption": "Sage lounge & built-in kitchen" },
+      { "src": "/assets/photos/l-ecrin/clos-baron-sur-odon-13.webp", "alt": "L'Écrin: oak staircase leading to upstairs bedrooms", "caption": "Oak staircase to upstairs bedrooms" }
+    ]
+  }
+]

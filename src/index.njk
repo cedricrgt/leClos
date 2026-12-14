@@ -1,5 +1,6 @@
 ---
 layout: layouts/base.njk
+translationKey: home
 title: "Gîtes de charme 4★ proche Caen & Plages D-Day | Le Clos"
 description: "3 gîtes 4★ indépendants à Baron-sur-Odon, 10 min de Caen et 25 min des Plages du Débarquement : Le Ranch (4 pers.), L'Écrin (4 pers.) et Le Cottage (9 pers.)."
 ogTitle: "Le Clos de Baron-sur-Odon · Trois gîtes de charme 4★ en Normandie"
@@ -116,9 +117,9 @@ permalink: "/index.html"
         </div>
 
         <div class="hero-host-pill">
-          <img src="https://www.leclosdebaronsurodon.com/wp-content/uploads/2022/07/cyril-steph-768x1024.jpg"
+          <img src="/assets/img/cyril-steph.webp"
                alt="Stéphanie et Cyril, vos hôtes au Clos de Baron-sur-Odon"
-               width="88" height="88">
+               width="176" height="235">
           <span><strong>Accueillis en personne par Stéphanie &amp; Cyril</strong></span>
         </div>
       </div>
@@ -245,7 +246,7 @@ permalink: "/index.html"
       </div>
     </div>
     <figure class="hero-lightbox-figure">
-      <img src="/assets/photos/hero.webp" alt="" data-lightbox-img>
+      <img src="/assets/photos/hero.webp" alt="" width="{{ heroMainDim.width or 1014 }}" height="{{ heroMainDim.height or 768 }}" data-lightbox-img>
       <figcaption>
         <strong data-lightbox-gite>Le Clos de Baron-sur-Odon</strong>
         <span aria-hidden="true"> · </span>

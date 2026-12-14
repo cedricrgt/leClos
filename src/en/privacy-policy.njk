@@ -1,0 +1,41 @@
+---
+layout: layouts/base.njk
+translationKey: privacy
+title: "Privacy Policy & GDPR | Le Clos de Baron-sur-Odon"
+description: "Personal data processing (GDPR), retention periods, CNIL rights, and cookie-free analytics at Le Clos de Baron-sur-Odon."
+breadcrumbs:
+  - label: "Privacy Policy"
+permalink: "/en/privacy-policy/index.html"
+hero:
+  image: "/assets/photos/le-ranch/gite-le-ranch-14.webp"
+  alt: "Embroidered hat with Le Clos de Baron-sur-Odon emblem inside Le Ranch"
+  badge: "Personal Data Protection · GDPR"
+  title: "Privacy Policy"
+  credit: "Le Clos de Baron-sur-Odon signature, Le Ranch cottage."
+---
+
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section">
+  <div class="container legal-prose">
+    <h2>1. Data Controller</h2>
+    <p>
+      Personal data collected through the contact and booking forms is processed by <strong>{{ site.legalOperator }}</strong> ({{ site.name }}, {{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }}, France · <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>).
+    </p>
+
+    <h2>2. Purpose &amp; Retention</h2>
+    <p>
+      Your contact details are used solely to reply to your enquiries, prepare your seasonal rental contract, and coordinate your arrival (such as the free E.Leclerc Drive grocery drop). Data is never sold or shared with third-party advertisers and is retained only for the duration necessary for customer management and legal accounting obligations.
+    </p>
+
+    <h2>3. Cookie-Free Analytics</h2>
+    <p>
+      This website uses no advertising cookies and loads no third-party tracking scripts or external Google Fonts. Audience measurement relies exclusively on cookie-free, CNIL-exempt self-hosted Matomo statistics.
+    </p>
+
+    <h2>4. Your Rights</h2>
+    <p>
+      Under the GDPR, you have the right to access, rectify, erase, or restrict the processing of your data by emailing <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>. You also have the right to lodge a complaint with the French data protection authority (CNIL).
+    </p>
+  </div>
+</section>

@@ -1,0 +1,100 @@
+---
+layout: layouts/base.njk
+translationKey: around
+title: "Around Le Clos: Caen, Hill 112 & D-Day Beaches"
+description: "What to visit from Baron-sur-Odon? Hill 112 on foot, Festyland 8 min, Caen & Memorial 15 min, D-Day Landing Beaches and Suisse Normande within 30 min."
+ogImage: "/assets/photos/le-cottage/gite-le-cottage-01.webp"
+breadcrumbs:
+  - label: "Around Le Clos"
+permalink: "/en/around-le-clos/index.html"
+---
+
+{% set autourDim = photosMeta['/assets/photos/normandie/arromanches-mulberry.webp'] %}
+<section class="interior-hero-section">
+  <div class="container">
+    <div class="editorial-hero-banner">
+      <img src="/assets/photos/normandie/arromanches-mulberry.webp"
+           alt="Arromanches beach and Mulberry harbour remains, 30 minutes from Baron-sur-Odon"
+           fetchpriority="high"
+           width="{{ autourDim.width or 1200 }}" height="{{ autourDim.height or 795 }}">
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+      <div class="editorial-hero-copy">
+        <span class="hero-badge-pill">Calvados, Normandy · 10–35 min drive</span>
+        <h1 id="contenu-principal" tabindex="-1">Around Le Clos: Odon Valley, Caen &amp; the D-Day Beaches</h1>
+      </div>
+    </div>
+    <p class="editorial-hero-credit">Arromanches-les-Bains beach (30 min from Le Clos) · Photo: Jebulon (CC0).</p>
+    <p class="gite-hero-summary">
+      Located 10 minutes west of Caen, Baron-sur-Odon gives you peaceful countryside facing the horses while keeping the Caen Memorial, D-Day Landing Beaches, and Suisse Normande within a 35-minute drive.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="surroundings-grid">
+      <article class="distance-card">
+        <span class="distance-time">On foot · 1 to 5 min</span>
+        <h2>Nature right at the garden gate</h2>
+        <ul>
+          <li><strong>Écuries de l'Odon</strong>: horses graze right beside the estate's private terraces</li>
+          <li>Peaceful Odon riverbanks and Baron-sur-Odon woods</li>
+          <li>Forêt des Amis de Jean Bosco (shaded family walking trails)</li>
+          <li><strong>Hill 112 (Côte 112)</strong>: historic Battle of Normandy landmark (summer 1944)</li>
+        </ul>
+      </article>
+
+      <article class="distance-card">
+        <span class="distance-time">By car · 8 to 20 min</span>
+        <h2>Caen: Ducal Castle, Memorial &amp; Family Fun</h2>
+        <ul>
+          <li><strong>Vieux-la-Romaine Museum</strong> 8 min away (Gallo-Roman archaeological site)</li>
+          <li><strong>Festyland Park</strong> 8–15 min away (great family theme park)</li>
+          <li><strong>Caen Memorial</strong>, Museum for Peace (15–20 min)</li>
+          <li>William the Conqueror's Castle, Abbaye aux Hommes &amp; Abbaye aux Dames</li>
+          <li>Medieval Vaugueux quarter, Colline aux Oiseaux &amp; Place Saint-Sauveur market</li>
+        </ul>
+      </article>
+
+      <article class="distance-card">
+        <span class="distance-time">By car · 25 to 35 min</span>
+        <h2>D-Day Beaches &amp; Suisse Normande</h2>
+        <ul>
+          <li>Ouistreham Riva-Bella (UK ferry port), Pegasus Bridge &amp; <strong>Sword Beach</strong> (25 min)</li>
+          <li><strong>Juno Beach</strong>, <strong>Arromanches</strong> (Mulberry harbour) &amp; <strong>Omaha Beach</strong> / Colleville</li>
+          <li>Côte Fleurie &amp; Belle Époque seafront in Cabourg</li>
+          <li>Gorges, kayaking, hiking &amp; scenic roads in <strong>Suisse Normande</strong> (30 min)</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Day-by-day itineraries</span>
+      <h2>Six Normandy stay guides from Le Clos</h2>
+      <p>Tested routes and outings from Baron-sur-Odon, with tips on choosing the right cottage for your group.</p>
+    </div>
+
+    <div class="guides-grid">
+      {% for s in sejoursEn %}
+        {% set sdim = photosMeta[s.image] %}
+        <article class="gite-summary-card">
+          <div class="gite-summary-media">
+            <img src="{{ s.image }}" alt="{{ s.imageAlt }}" loading="lazy" decoding="async" width="{{ sdim.width or 1200 }}" height="{{ sdim.height or 800 }}">
+          </div>
+          <div class="gite-summary-body">
+            <span class="space-tag" style="align-self:flex-start;">{{ s.duration }} · {{ s.audience }}</span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.excerpt }}</p>
+            <div class="gite-summary-footer">
+              <a href="{{ s.url }}" class="btn btn-primary">Read this guide</a>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

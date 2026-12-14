@@ -1,0 +1,73 @@
+---
+layout: layouts/guide.njk
+translationKey: stay-romantic
+title: "Romantic Weekend in Normandy near Caen | Le Clos"
+description: "Couples getaway 25 min from Ouistreham ferry: ground-floor Le Ranch facing horses or 2-bedroom L'Écrin with walk-in shower, Odon river walks, and Normandy platters."
+h1: "Romantic countryside getaway in Normandy near Caen"
+ogImage: "/assets/photos/le-ranch/gite-le-ranch-07.webp"
+breadcrumbs:
+  - label: "Stay Guides"
+    url: "/en/stays/"
+  - label: "Romantic weekend in Normandy"
+recommendedGites:
+  - le-ranch
+  - l-ecrin
+faq:
+  - q: "Which cottage is best for a couple?"
+    a: "Le Ranch (55 m², ground-floor, 160×200 bed, 23 m² private terrace facing the horses) is ideal for two. L'Écrin (65 m²) is a great alternative if you prefer a large walk-in shower and a spacious upstairs master suite."
+  - q: "Can we order breakfast or a Normandy dinner platter?"
+    a: "Yes. Breakfast (€15/guest) and local Normandy cheese/charcuterie platters (€45 for 2) can be arranged on request with Stéphanie & Cyril."
+  - q: "Is a car required?"
+    a: "Yes, a car (or motorcycle) is recommended to explore the beaches, Bayeux, and Suisse Normande freely. Gated private parking is included."
+hero:
+  image: "/assets/photos/le-ranch/gite-le-ranch-07.webp"
+  alt: "Dining table inside Le Ranch with a direct view of a neighbouring horse"
+  badge: "Getaway for two · 25 min from Ouistreham ferry"
+  credit: "Breakfast facing the neighbouring horses inside Le Ranch, Baron-sur-Odon."
+  summary: "Coffee on a private terrace facing the horses, quiet walks along the Odon, a Normandy platter in the evening: a weekend without watching the clock, 10 minutes from Caen."
+  synthesis:
+    - dt: "Ideal for"
+      dd: "Weekend for two or a quiet week"
+    - dt: "Group"
+      dd: "Couples looking for calm, nature and 4★ comfort"
+    - dt: "Getting here"
+      dd: "25 min from Ouistreham ferry · 2h00 train Paris–Caen (+15 min)"
+    - dt: "Little extras"
+      dd: "Normandy platter, breakfast (€15), free grocery drop"
+permalink: "/en/stays/romantic-weekend-normandy-caen/index.html"
+---
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section">
+  <div class="container guide-prose">
+
+    <article class="day-card">
+      <span class="space-tag">Slow Mornings &amp; Countryside Walks</span>
+      <h3>Coffee with the horses and walks along the Odon Valley</h3>
+      <p>
+        Take your morning coffee on the private terrace at <strong>Le Ranch</strong> while the horses graze across the fence, then follow the peaceful trails around Baron-sur-Odon and the Odon river. Electric Serial 1 bicycles can also be rented on site.
+      </p>
+    </article>
+
+    <article class="day-card">
+      <span class="space-tag">Afternoon Coast &amp; Evening Platter</span>
+      <h3>Cabourg Belle Époque promenade or Caen Abbeys</h3>
+      <p>
+        Spend the afternoon strolling the seafront in <strong>Cabourg (35 min)</strong> or exploring Caen's historic Abbaye aux Hommes (15 min), then return to enjoy a local Normandy cheese &amp; cider platter in complete peace.
+      </p>
+    </article>
+
+    {% set ctaTitle = "Pick your cottage for two" %}
+    {% include "partials/cta-gite.njk" %}
+
+    <h2>Couples getaway FAQ</h2>
+    {% for item in faq %}
+    <details class="faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <div class="faq-answer">
+        <p>{{ item.a }}</p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
