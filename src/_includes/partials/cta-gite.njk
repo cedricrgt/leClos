@@ -1,21 +1,24 @@
+{% set curLang = lang or site.lang or 'fr' %}
+{% set t = (i18n[curLang] or i18n.fr).ctaGite %}
+{% set gitesList = gitesEn if curLang == 'en' else gites %}
 <aside class="cta-gite-box" aria-labelledby="cta-gite-heading">
   <div>
-    <span class="eyebrow" style="color:var(--logo-celadon-light);margin-block-end:0.35rem;">Votre séjour au Clos de Baron-sur-Odon</span>
-    <h2 id="cta-gite-heading">{{ ctaTitle or "Quel gîte choisir pour ce séjour ?" }}</h2>
-    <p>{{ ctaIntro or "Réservez votre maison auprès de Stéphanie & Cyril : accueil en personne, conseils de balades autour du Clos et courses E.Leclerc Drive rangées gratuitement avant votre arrivée." }}</p>
+    <span class="eyebrow" style="color:var(--logo-celadon-light);margin-block-end:0.35rem;">{{ t.eyebrow }}</span>
+    <h2 id="cta-gite-heading">{{ ctaTitle or t.defaultTitle }}</h2>
+    <p>{{ ctaIntro or t.defaultIntro }}</p>
   </div>
   <div class="cta-gite-cards">
     {% for gid in recommendedGites %}
-      {% for g in gites %}
+      {% for g in gitesList %}
         {% if g.id == gid %}
           <article class="cta-gite-mini">
             <span class="space-tag" style="align-self:flex-start;">{{ g.shortTag }}</span>
             <h3>{{ g.name }}</h3>
             <p>{{ g.tagline }}</p>
-            <p><strong>À partir de {{ g.priceFrom }} € / nuit</strong></p>
+            <p><strong>{{ t.fromPricePrefix }} {{ g.priceFrom }} € {{ t.perNight }}</strong></p>
             <div class="cta-actions">
-              <a href="{{ g.url }}" class="btn btn-outline">Découvrir {{ g.name }}</a>
-              <a href="/reservation/?unit={{ g.unitKey }}" class="btn btn-primary">Réserver</a>
+              <a href="{{ g.url }}" class="btn btn-outline">{{ t.discover }} {{ g.name }}</a>
+              <a href="{{ t.bookingBaseUrl }}?unit={{ g.unitKey }}" class="btn btn-primary">{{ t.book }}</a>
             </div>
           </article>
         {% endif %}

@@ -1,0 +1,79 @@
+---
+layout: layouts/guide.njk
+translationKey: stay-moto
+title: "Normandy Motorcycle Tour & D-Day Base | Le Clos"
+description: "Biker-friendly cottages 25 min from Ouistreham ferry: gated parking, locked motorcycle shed, laundry, Harley-Davidson rental on site, and D-Day & Suisse Normande loops."
+h1: "Normandy motorcycle tour & D-Day Beaches: your biker base near Caen"
+ogImage: "/assets/photos/normandie/harley-road-glide.webp"
+breadcrumbs:
+  - label: "Stay Guides"
+    url: "/en/stays/"
+  - label: "Normandy motorcycle tour"
+recommendedGites:
+  - le-ranch
+  - l-ecrin
+  - le-cottage
+faq:
+  - q: "Are motorcycles parked securely overnight?"
+    a: "Yes. Le Clos offers gated private parking inside the estate plus a shared locked shed to shelter motorcycles and riding gear overnight."
+  - q: "Can we rent a Harley-Davidson directly at the estate?"
+    a: "Yes. Stéphanie & Cyril run the Harley-Davidson Caen dealership and can arrange motorcycle delivery directly to Le Clos (or electric Serial 1 bikes for local rides)."
+  - q: "How far is the estate from the Portsmouth–Ouistreham ferry?"
+    a: "Only 25 minutes via the Caen ring road and A84, making it an ideal first stop or multi-day base right off the ferry."
+hero:
+  image: "/assets/photos/normandie/harley-road-glide.webp"
+  alt: "Harley-Davidson Road Glide ready for a Normandy road trip"
+  badge: "By motorbike · 25 min from Ouistreham ferry"
+  credit: "Harley-Davidson rental delivered to Le Clos via the Caen dealership · Photo: Jakub Maciejewski (CC BY-SA 3.0)."
+  summary: "On a motorcycle trip, knowing your bike is safe at night matters as much as the route. In Baron-sur-Odon, Cyril and Stéphanie welcome you as fellow riders, 25 minutes from the Ouistreham ferry."
+  synthesis:
+    - dt: "Ideal for"
+      dd: "Riding weekend or a week of Normandy loops"
+    - dt: "Group"
+      dd: "Solo, duo or riding group (up to 9 at Le Cottage)"
+    - dt: "Getting here"
+      dd: "25 min from Ouistreham ferry · 2h20 from Paris (A13)"
+    - dt: "For your bikes"
+      dd: "Gated parking, locked shed, laundry for wet gear, Harley-Davidson rental"
+permalink: "/en/stays/normandy-motorcycle-tour-dday/index.html"
+---
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section">
+  <div class="container guide-prose">
+
+    <article class="day-card">
+      <span class="space-tag">Loop 1 · D-Day Coast &amp; Bocage Roads</span>
+      <h3>Pegasus Bridge, Arromanches, Omaha &amp; Bayeux</h3>
+      <p>
+        Head out from Baron-sur-Odon towards <strong>Pegasus Bridge</strong> (25 min), ride along Sword, Juno, and Gold Beach to <strong>Arromanches</strong>, then follow the coastal road to <strong>Omaha Beach</strong> and Pointe du Hoc before returning through Bayeux.
+      </p>
+    </article>
+
+    <article class="day-card">
+      <span class="space-tag">Loop 2 · Suisse Normande Twisties</span>
+      <h3>Clécy, Roche d'Oëtre &amp; the Orne Gorge (30–45 min)</h3>
+      <p>
+        South of Baron-sur-Odon, the D562 and winding valley roads around <strong>Thury-Harcourt and Clécy</strong> offer sweeping bends, granite cliffs, and riverside café stops—far quieter than the summer coast.
+      </p>
+      {% set harleyDim = photosMeta['/assets/photos/normandie/harley-road-glide.webp'] %}
+      <figure class="guide-figure">
+        <img src="/assets/photos/normandie/harley-road-glide.webp" alt="Harley-Davidson touring motorcycle ready for Normandy roads" loading="lazy" decoding="async" width="{{ harleyDim.width }}" height="{{ harleyDim.height }}">
+        <figcaption>Harley-Davidson rental and local route advice directly from your hosts Cyril &amp; Stéphanie.</figcaption>
+      </figure>
+    </article>
+
+    {% set ctaTitle = "Choose your biker-friendly cottage" %}
+    {% include "partials/cta-gite.njk" %}
+
+    <h2>Motorcycle stay FAQ</h2>
+    {% for item in faq %}
+    <details class="faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <div class="faq-answer">
+        <p>{{ item.a }}</p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>

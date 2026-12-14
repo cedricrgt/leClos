@@ -1,0 +1,340 @@
+---
+layout: layouts/base.njk
+translationKey: booking
+title: "Direct Booking 4★ Cottages near Caen | Le Clos"
+description: "Book Le Ranch (€145), L'Écrin (€175), or Le Cottage (€215) directly in Baron-sur-Odon, 25 min from Ouistreham ferry: free E.Leclerc Drive grocery drop & gated parking."
+ogImage: "/assets/photos/le-cottage/gite-le-cottage-05.webp"
+breadcrumbs:
+  - label: "Direct Booking"
+permalink: "/en/booking/index.html"
+hero:
+  image: "/assets/photos/le-ranch/gite-le-ranch-02.webp"
+  alt: "Bright ground-floor living area of Le Ranch facing the horse paddocks"
+  badge: "Direct owner rate · Zero platform fees"
+  title: "Book your 4★ cottage directly with the owners"
+  credit: "Ground-floor living area of Le Ranch, facing the Écuries de l'Odon horses."
+  summary: "Select your cottage, dates, and welcome options in 3 simple steps—direct owner rates with no platform fees and free E.Leclerc Drive grocery stocking before arrival."
+---
+
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section section-sand">
+  <div class="container">
+    <ol class="stepper-nav" aria-label="Booking steps">
+      <li>
+        <button type="button" class="stepper-btn" data-step-btn="1" aria-current="step">
+          <span class="step-badge" aria-hidden="true">1</span>
+          <span>Cottage, dates &amp; guests</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="stepper-btn" data-step-btn="2">
+          <span class="step-badge" aria-hidden="true">2</span>
+          <span>Extras &amp; concierge</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="stepper-btn" data-step-btn="3">
+          <span class="step-badge" aria-hidden="true">3</span>
+          <span>Details &amp; payment</span>
+        </button>
+      </li>
+    </ol>
+
+    <form class="booking-layout" action="/en/booking/" method="post" data-booking-form novalidate>
+      <div class="booking-panel">
+
+        <!-- STEP 1 -->
+        <div class="stepper-panel" data-step-panel="1">
+          <div class="step-header">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h2>Choose your cottage, dates, and group size</h2>
+          </div>
+
+          <fieldset style="margin-block-end: 1.25rem;">
+            <legend class="legend-title">Which cottage would you like to book?</legend>
+            <div class="choice-stack">
+              {% for g in gitesEn %}
+              <label class="choice-card" for="unit-{{ g.unitKey }}">
+                <input type="radio" id="unit-{{ g.unitKey }}" name="selected_unit" value="{{ g.unitKey }}"{% if g.unitKey == "140" %} checked{% endif %}>
+                <span class="choice-label-content">
+                  <span class="choice-title">{{ g.name }} (up to {{ g.maxGuests }} guests · {{ g.surface }} m²)</span>
+                  <span class="choice-price">From {{ g.priceFrom }} € / night</span>
+                  <span class="choice-desc">{{ g.shortTag }}.</span>
+                </span>
+              </label>
+              {% endfor %}
+            </div>
+          </fieldset>
+
+          <div class="calendar-mockup" role="group" aria-label="Indicative rate preview for selected cottage">
+            <div class="calendar-top">
+              <span class="calendar-month" data-cal-title>Rate preview · Le Cottage</span>
+              <div class="calendar-legend">
+                <span><span class="legend-dot dot-free" aria-hidden="true"></span>Available (<span data-cal-price>215 €</span>)</span>
+                <span><span class="legend-dot dot-selected" aria-hidden="true"></span>Selected</span>
+                <span><span class="legend-dot dot-booked" aria-hidden="true"></span>Unavailable</span>
+              </div>
+            </div>
+            <div class="calendar-grid" aria-hidden="true">
+              <span class="cal-dow">Mon</span><span class="cal-dow">Tue</span><span class="cal-dow">Wed</span><span class="cal-dow">Thu</span><span class="cal-dow">Fri</span><span class="cal-dow">Sat</span><span class="cal-dow">Sun</span>
+              <span class="cal-day">10<small data-cal-price>215 €</small></span>
+              <span class="cal-day">11<small data-cal-price>215 €</small></span>
+              <span class="cal-day is-booked">12<small>Booked</small></span>
+              <span class="cal-day is-booked">13<small>Booked</small></span>
+              <span class="cal-day is-selected">14<small>Check-in</small></span>
+              <span class="cal-day is-selected">15<small data-cal-price>215 €</small></span>
+              <span class="cal-day is-selected">16<small data-cal-price>215 €</small></span>
+              <span class="cal-day">17<small>Check-out</small></span>
+              <span class="cal-day">18<small data-cal-price>215 €</small></span>
+              <span class="cal-day">19<small data-cal-price>215 €</small></span>
+              <span class="cal-day">20<small data-cal-price>215 €</small></span>
+              <span class="cal-day">21<small data-cal-price>215 €</small></span>
+              <span class="cal-day">22<small data-cal-price>215 €</small></span>
+              <span class="cal-day">23<small data-cal-price>215 €</small></span>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="book-checkin">Check-in date <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="date" id="book-checkin" name="checkin_date" value="2027-05-14" required>
+            </div>
+            <div class="field">
+              <label for="book-checkout">Check-out date <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="date" id="book-checkout" name="checkout_date" value="2027-05-17" required>
+            </div>
+            <div class="field">
+              <label for="book-adults">Adults <span class="required-mark" aria-hidden="true">*</span></label>
+              <select id="book-adults" name="adults" required>
+                <option value="1">1 adult</option>
+                <option value="2" selected>2 adults</option>
+                <option value="3">3 adults</option>
+                <option value="4">4 adults</option>
+                <option value="5">5 adults</option>
+                <option value="6">6 adults</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="book-children">Children (under 14)</label>
+              <select id="book-children" name="children">
+                <option value="0" selected>No children</option>
+                <option value="1">1 child</option>
+                <option value="2">2 children (free cot / high chair)</option>
+                <option value="3">3 children</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="stepper-actions">
+            <span></span>
+            <button type="button" class="btn btn-primary" data-next-step="2">Continue to extras →</button>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="stepper-panel" data-step-panel="2" hidden>
+          <div class="step-header">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h2>Tailor your arrival (optional)</h2>
+          </div>
+
+          <fieldset>
+            <legend class="legend-title">Which arrival services would you like?</legend>
+            <div class="choice-stack">
+              <label class="choice-card" for="opt-drive">
+                <input type="checkbox" id="opt-drive" name="option_drive" value="yes" checked>
+                <span class="choice-label-content">
+                  <span class="choice-title">Free E.Leclerc Drive (Ifs) grocery pickup &amp; fridge stocking</span>
+                  <span class="choice-price">Free (0 €)</span>
+                  <span class="choice-desc">We send you the pickup slot details 48 hours before arrival.</span>
+                </span>
+              </label>
+
+              <label class="choice-card" for="opt-platter">
+                <input type="checkbox" id="opt-platter" name="option_platter" value="45">
+                <span class="choice-label-content">
+                  <span class="choice-title">Normandy cheese &amp; charcuterie welcome platter (4–6 guests)</span>
+                  <span class="choice-price">+ 45.00 €</span>
+                  <span class="choice-desc">PDO Normandy cheeses, artisan charcuterie, Isigny butter, and fresh bread.</span>
+                </span>
+              </label>
+
+              <label class="choice-card" for="opt-breakfast">
+                <input type="checkbox" id="opt-breakfast" name="option_breakfast" value="15">
+                <span class="choice-label-content">
+                  <span class="choice-title">Continental breakfast (on site or in cottage)</span>
+                  <span class="choice-price">15.00 € / guest / morning</span>
+                  <span class="choice-desc">Payable on site for the mornings you choose.</span>
+                </span>
+              </label>
+
+              <label class="choice-card" for="opt-bikes">
+                <input type="checkbox" id="opt-bikes" name="option_bikes" value="quote">
+                <span class="choice-label-content">
+                  <span class="choice-title">Serial 1 e-bike or Harley-Davidson motorcycle rental</span>
+                  <span class="choice-price">On quote</span>
+                  <span class="choice-desc">Cyril will follow up with availability from Harley-Davidson Caen.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="stepper-actions">
+            <button type="button" class="btn btn-outline" data-prev-step="1">← Back to dates</button>
+            <button type="button" class="btn btn-primary" data-next-step="3">Continue to details →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="stepper-panel" data-step-panel="3" hidden>
+          <div class="step-header">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h2>Your details &amp; payment preference</h2>
+          </div>
+
+          <div class="form-stack" style="margin-block-end:1.5rem;">
+            <div class="field">
+              <label for="guest-name">Full name <span class="required-mark" aria-hidden="true">*</span></label>
+              <input type="text" id="guest-name" name="fullname" autocomplete="name" placeholder="e.g. Claire Bennett" required>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="guest-email">Email address <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="email" id="guest-email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="claire.bennett@example.co.uk" required>
+              </div>
+              <div class="field">
+                <label for="guest-phone">Mobile / WhatsApp <span class="required-mark" aria-hidden="true">*</span></label>
+                <input type="tel" id="guest-phone" name="phone" autocomplete="tel" placeholder="+44 7700 900123" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="guest-note">Note for Stéphanie &amp; Cyril (ferry arrival time, travel cot, motorcycle trailer…)</label>
+              <textarea id="guest-note" name="guest_note" rows="3" placeholder="e.g. Arriving on the Portsmouth–Ouistreham ferry around 6:00 PM with two children."></textarea>
+            </div>
+          </div>
+
+          <fieldset style="margin-block-end:1.25rem;">
+            <legend class="legend-title">Preferred payment schedule</legend>
+            <div class="choice-stack">
+              <label class="choice-card" for="schedule-deposit">
+                <input type="radio" id="schedule-deposit" name="payment_schedule" value="deposit" checked>
+                <span class="choice-label-content">
+                  <span class="choice-title">30% deposit on confirmation (recommended)</span>
+                  <span class="choice-price">30%</span>
+                  <span class="choice-desc">Remaining 70% balance due before arrival as per contract terms.</span>
+                </span>
+              </label>
+              <label class="choice-card" for="schedule-full">
+                <input type="radio" id="schedule-full" name="payment_schedule" value="full">
+                <span class="choice-label-content">
+                  <span class="choice-title">Full stay payment upfront</span>
+                  <span class="choice-price">100%</span>
+                  <span class="choice-desc">Single payment with paid invoice issued upon confirmation.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset style="margin-block-end:1.25rem;">
+            <legend class="legend-title">Preferred payment method</legend>
+            <div class="payment-methods-tabs">
+              <label class="pay-tab" for="method-card">
+                <input type="radio" id="method-card" name="payment_method" value="card" checked>
+                <span>Card / Stripe</span>
+              </label>
+              <label class="pay-tab" for="method-sepa">
+                <input type="radio" id="method-sepa" name="payment_method" value="sepa">
+                <span>SEPA Transfer</span>
+              </label>
+              <label class="pay-tab" for="method-paypal">
+                <input type="radio" id="method-paypal" name="payment_method" value="paypal">
+                <span>PayPal</span>
+              </label>
+            </div>
+            <div class="payment-demo-notice">
+              <strong>Secure payment (Stripe / bank checkout being connected):</strong> for PCI-DSS security, no card details are entered on this page. Submitting records your direct-rate request and a secure payment link (Stripe, bank IBAN, or PayPal) is sent upon confirmation.
+            </div>
+          </fieldset>
+
+          <div class="choice-card" style="padding:0.85rem;margin-block-end:0.75rem;">
+            <input type="checkbox" id="accept-cgv" name="accept_cgv" required>
+            <label for="accept-cgv" style="font-size:0.85rem;line-height:1.45;cursor:pointer;">
+              I have read and accept the <a href="/en/terms/">Booking Terms &amp; Conditions</a> (cancellation rules, non-smoking cottages, no pets, no parties). <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+          </div>
+
+          <div class="choice-card" style="padding:0.75rem 0.85rem;margin-block-end:1rem;">
+            <input type="checkbox" id="booking-optin" name="marketing_optin" value="yes">
+            <label for="booking-optin" style="font-size:0.84rem;line-height:1.45;cursor:pointer;">
+              I agree to receive occasional seasonal offers from Le Clos de Baron-sur-Odon by email (optional, unsubscribe anytime).
+            </label>
+          </div>
+
+          <p class="rgpd-note">
+            <strong>GDPR notice:</strong> Your details are used by {{ site.legalOperator }} ({{ site.name }}) solely to process your booking request and prepare your stay. Never sold to third parties. <a href="/en/privacy-policy/">Privacy Policy</a>.
+          </p>
+
+          <div class="stepper-actions">
+            <button type="button" class="btn btn-outline" data-prev-step="2">← Back to extras</button>
+            <button type="submit" class="btn btn-primary">Confirm direct booking request</button>
+          </div>
+
+          <div class="form-feedback" data-booking-feedback hidden tabindex="-1" role="status" aria-live="polite"></div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT SUMMARY -->
+      <aside class="summary-aside" aria-label="Stay price summary">
+        <div class="summary-cottage-head">
+          <img data-summary-img src="/assets/photos/le-cottage/gite-le-cottage-05.webp" alt="Preview of Le Cottage" width="144" height="96">
+          <div>
+            <strong data-summary-title style="font-size:1.05rem;">Le Cottage</strong>
+            <span data-summary-dates style="display:block;font-size:0.84rem;color:var(--text-secondary);">3 nights · Indicative estimate</span>
+          </div>
+        </div>
+
+        <table class="summary-table">
+          <caption class="visually-hidden">Estimated stay breakdown</caption>
+          <tbody>
+            <tr>
+              <th scope="row" data-summary-nights-label>3 nights × €215.00</th>
+              <td data-summary-nights-val>645.00 €</td>
+            </tr>
+            <tr>
+              <th scope="row">4★ Linen &amp; end-of-stay cleaning</th>
+              <td style="color:var(--status-ok);">Included</td>
+            </tr>
+            <tr>
+              <th scope="row">E.Leclerc Drive grocery stocking</th>
+              <td style="color:var(--status-ok);">Free</td>
+            </tr>
+            <tr data-summary-platter-row hidden>
+              <th scope="row">Normandy welcome platter</th>
+              <td>45.00 €</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="due-now-box" style="display:block;">
+          <div class="due-now-line">
+            <span data-summary-due-label>Estimated deposit (30%)</span>
+            <strong data-summary-due-val>193.50 €</strong>
+          </div>
+          <p data-summary-due-note style="margin:0.35rem 0 0;font-size:0.82rem;color:var(--text-secondary);">
+            Remaining balance of 451.50 € due before arrival as per booking terms.
+          </p>
+        </div>
+
+        <ul class="trust-list" role="list">
+          <li>✓ <strong>Personal welcome:</strong> keys handed over in person by Stéphanie &amp; Cyril.</li>
+          <li>✓ <strong>Free grocery drop:</strong> chilled in your fridge before arrival.</li>
+          <li>✓ <strong>Need help?</strong> <a href="/en/contact/">Write to Stéphanie &amp; Cyril</a>.</li>
+        </ul>
+      </aside>
+    </form>
+  </div>
+</section>

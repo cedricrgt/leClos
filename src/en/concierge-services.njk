@@ -1,0 +1,150 @@
+---
+layout: layouts/base.njk
+translationKey: concierge
+title: "Concierge, Free Grocery Drop & Biker Welcome | Le Clos"
+description: "Tailored services in Baron-sur-Odon: free E.Leclerc Drive grocery pickup & fridge stocking, breakfast (€15), Normandy platters, Serial 1 e-bikes & Harley-Davidson rental."
+ogImage: "/assets/photos/le-ranch/gite-le-ranch-09.webp"
+breadcrumbs:
+  - label: "Concierge & Services"
+permalink: "/en/concierge-services/index.html"
+---
+
+{% set concDim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-01.webp'] %}
+<section class="interior-hero-section">
+  <div class="container">
+    <div class="editorial-hero-banner">
+      <img src="/assets/photos/le-cottage/gite-le-cottage-01.webp"
+           alt="Outdoor terrace facing the horses at Le Clos de Baron-sur-Odon"
+           fetchpriority="high"
+           width="{{ concDim.width or 1200 }}" height="{{ concDim.height or 800 }}">
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+      <div class="editorial-hero-copy">
+        <span class="hero-badge-pill">Your hosts Stéphanie &amp; Cyril · Baron-sur-Odon</span>
+        <h1 id="contenu-principal" tabindex="-1">Concierge &amp; tailored services at Le Clos de Baron-sur-Odon</h1>
+      </div>
+    </div>
+    <p class="gite-hero-summary">
+      Arrive in Normandy without queuing at a supermarket, enjoy breakfast on site, or ride the Côte Fleurie on a Serial 1 e-bike or Harley-Davidson: we arrange everything on request when you book.
+    </p>
+  </div>
+</section>
+
+<section class="section section-forest">
+  <div class="container">
+    <div class="services-grid">
+      {% set panierDim = photosMeta['/assets/photos/normandie/panier-courses.webp'] %}
+      <article class="service-card">
+        <img src="/assets/photos/normandie/panier-courses.webp"
+             alt="Basket of fresh fruit and vegetables illustrating the free E.Leclerc Drive grocery service"
+             loading="lazy" decoding="async"
+             width="{{ panierDim.width or 900 }}" height="{{ panierDim.height or 600 }}">
+        <div class="service-body">
+          <span class="service-price-pill">100% Free from your hosts</span>
+          <h2>E.Leclerc Drive groceries put away before arrival</h2>
+          <p>Place your online order at <strong>E.Leclerc Drive Ifs</strong> (12 min from Le Clos) for our agreed time slot and send us your pickup code. We collect your groceries for free and stock your fridge and kitchen before 4:00 PM.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="/assets/img/plateau-fromages-normandie.webp"
+             alt="Normandy PDO cheese platter and local specialities"
+             loading="lazy" decoding="async"
+             width="800" height="428">
+        <div class="service-body">
+          <span class="service-price-pill">€15 / guest · Platters from €45</span>
+          <h2>Continental breakfast &amp; Normandy platters</h2>
+          <p>Continental breakfast served in your cottage or to take away (€15/guest/morning). For your arrival evening: local PDO Normandy cheese &amp; artisan charcuterie platters, Isigny butter, and a small wine selection.</p>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <img src="/assets/img/serial-1-rush-cty.webp"
+             alt="Serial 1 electric bike powered by Harley-Davidson"
+             loading="lazy" decoding="async"
+             width="593" height="421">
+        <div class="service-body">
+          <span class="service-price-pill">Delivered to your cottage</span>
+          <h2>Serial 1 e-bikes &amp; Harley-Davidson rental</h2>
+          <p>As dealers of <strong>Harley-Davidson Caen</strong>, Cyril and Stéphanie can deliver Serial 1 electric bicycles for local greenways or a Harley-Davidson motorcycle straight to your cottage for Normandy touring.</p>
+        </div>
+      </article>
+
+      {% set ranchDim = photosMeta['/assets/photos/le-cottage/gite-le-cottage-01.webp'] %}
+      <article class="service-card">
+        <img src="/assets/photos/le-cottage/gite-le-cottage-01.webp"
+             alt="Terrace and landscaped garden facing the horses at Le Clos"
+             loading="lazy" decoding="async"
+             width="{{ ranchDim.width or 1200 }}" height="{{ ranchDim.height or 800 }}">
+        <div class="service-body">
+          <span class="service-price-pill">Included in your stay</span>
+          <h2>Family gear &amp; Garden facing the horses</h2>
+          <p>Travel cot and high chair provided on request, plus a large landscaped garden with trampoline, swing set, and table tennis facing the horses of Écuries de l'Odon.</p>
+        </div>
+      </article>
+    </div>
+
+    <aside class="rider-banner" aria-labelledby="rider-heading">
+      <div>
+        <span class="eyebrow" style="margin-block-end:0.35rem;">Road-Trip &amp; Bikers Stopover · Ouistreham Ferry 25 min</span>
+        <h2 id="rider-heading" style="margin-block-end:0.45rem;font-size:1.65rem;">Accommodation built for motorcyclists in Normandy</h2>
+        <p style="margin:0;color:var(--text-on-dark-muted);font-size:0.95rem;">
+          Gated private parking suitable for motorcycles and trailers, a shared locked shed to shelter your bikes overnight, laundry facilities to dry riding gear, and custom roadbooks by Cyril &amp; Stéphanie across Omaha Beach, Côte Fleurie, and Suisse Normande.
+        </p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+        <a href="/en/stays/normandy-motorcycle-tour-dday/" class="btn btn-primary">View our motorcycle guide</a>
+        <a href="/en/contact/" class="btn btn-outline">Plan a riding trip</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Included across the estate</span>
+      <h2>Included in every stay, whichever cottage you choose</h2>
+    </div>
+    <div class="spaces-grid">
+      <div class="space-card">
+        <span class="space-tag">4★ Hotel Standard</span>
+        <h3>Beds made &amp; full linen</h3>
+        <ul>
+          <li>Beds made up before your arrival</li>
+          <li>Bath towels and kitchen tea towels provided</li>
+          <li>Cottage pre-heated before you arrive</li>
+        </ul>
+      </div>
+      <div class="space-card">
+        <span class="space-tag">Families &amp; Babies</span>
+        <h3>Complimentary baby gear</h3>
+        <ul>
+          <li>Travel cot and high chair on request</li>
+          <li>Stair safety gates (L'Écrin) &amp; board games</li>
+          <li>Trampoline, swing set &amp; table tennis in garden</li>
+        </ul>
+      </div>
+      <div class="space-card">
+        <span class="space-tag">Parking &amp; Security</span>
+        <h3>Gated parking &amp; locked shed</h3>
+        <ul>
+          <li>Free gated private parking on site (step-free access)</li>
+          <li>Locked shed for motorcycles and bicycles</li>
+          <li>Free Wi-Fi in all 3 houses</li>
+        </ul>
+      </div>
+      <div class="space-card">
+        <span class="space-tag">Setting &amp; Outdoors</span>
+        <h3>Garden facing the horses</h3>
+        <ul>
+          <li>Private terrace with barbecue for every cottage</li>
+          <li>Direct view of the Écuries de l'Odon horses</li>
+          <li>Footpath access to the Odon river &amp; Hill 112</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-block-start:2rem;">
+      <a href="/en/booking/" class="btn btn-primary">Choose my cottage and extras</a>
+    </p>
+  </div>
+</section>

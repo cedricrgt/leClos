@@ -1,0 +1,80 @@
+[
+  {
+    "slug": "family-weekend-caen-dday-beaches",
+    "url": "/en/stays/family-weekend-caen-dday-beaches/",
+    "title": "Family break near Caen & the D-Day Landing Beaches",
+    "shortTitle": "Family stay (4 to 9 guests)",
+    "duration": "Family",
+    "audience": "Families & multi-generational groups (4 to 9 guests)",
+    "access": "25 min from Ouistreham Ferry · 15 min from Caen Station · 2h20 from Paris (A13)",
+    "excerpt": "Family-friendly outings: Festyland 8 min away, Caen Memorial 15 min, Arromanches 25–30 min, horses & trampoline in the garden, and your E.Leclerc Drive groceries put away for free.",
+    "image": "/assets/photos/le-cottage/gite-le-cottage-01.webp",
+    "imageAlt": "Family picnic table facing the horses at Le Clos de Baron-sur-Odon",
+    "recommendedGites": ["le-cottage", "l-ecrin"]
+  },
+  {
+    "slug": "normandy-motorcycle-tour-dday",
+    "url": "/en/stays/normandy-motorcycle-tour-dday/",
+    "title": "Normandy Motorcycle Tour & D-Day Beaches Base",
+    "shortTitle": "Motorcycle tour & Harley-Davidson",
+    "duration": "By motorbike",
+    "audience": "Bikers, solo/duo riders or small riding groups (UK ferry & EU)",
+    "access": "25 min from Ouistreham Ferry Terminal · Gated parking & locked moto shed",
+    "excerpt": "Scenic riding loops across the D-Day Beaches, Côte Fleurie, and Suisse Normande twisties, with local route tips from Cyril & Stéphanie (Harley-Davidson Caen dealers).",
+    "image": "/assets/photos/normandie/harley-road-glide.webp",
+    "imageAlt": "Harley-Davidson motorcycle ready for a Normandy road trip",
+    "recommendedGites": ["le-ranch", "l-ecrin", "le-cottage"]
+  },
+  {
+    "slug": "dday-beaches-cote-112",
+    "url": "/en/stays/dday-beaches-cote-112/",
+    "title": "Visiting the D-Day Landing Beaches & Hill 112 from a quiet base",
+    "shortTitle": "D-Day Remembrance & Hill 112",
+    "duration": "History & D-Day",
+    "audience": "History enthusiasts, couples, and families",
+    "access": "Hill 112 on foot · Caen Memorial 15 min · Sword, Juno, Arromanches & Omaha 25–35 min",
+    "excerpt": "Explore the major D-Day landing beaches and Battle of Normandy sites at your own pace, away from coastal traffic, sleeping at the foot of historic Hill 112.",
+    "image": "/assets/photos/normandie/arromanches-mulberry.webp",
+    "imageAlt": "Remains of the Mulberry artificial harbour on Arromanches-les-Bains beach in Normandy",
+    "recommendedGites": ["le-cottage", "l-ecrin"]
+  },
+  {
+    "slug": "romantic-weekend-normandy-caen",
+    "url": "/en/stays/romantic-weekend-normandy-caen/",
+    "title": "Romantic countryside getaway in Normandy near Caen",
+    "shortTitle": "Romantic escape in the countryside",
+    "duration": "For two",
+    "audience": "Couples seeking peace, nature, and authenticity",
+    "access": "25 min from Ouistreham Ferry · 15 min from Caen · 2h20 from Paris",
+    "excerpt": "Slow down facing the horses, walk along the Odon river, enjoy ground-floor living at Le Ranch or the walk-in shower at L'Écrin, with optional Normandy boards and breakfast.",
+    "image": "/assets/photos/le-ranch/gite-le-ranch-07.webp",
+    "imageAlt": "Dining table facing the horses inside Le Ranch at Le Clos de Baron-sur-Odon",
+    "recommendedGites": ["le-ranch", "l-ecrin"]
+  },
+  {
+    "slug": "ouistreham-ferry-accommodation-normandy",
+    "url": "/en/stays/ouistreham-ferry-accommodation-normandy/",
+    "title": "Holiday cottages near Ouistreham Ferry (Portsmouth–Caen)",
+    "shortTitle": "Ouistreham Ferry stopover (25 min)",
+    "duration": "Ferry & UK",
+    "audience": "UK & Irish travellers arriving via Brittany Ferries Portsmouth–Ouistreham",
+    "access": "25 min from Ouistreham Ferry Port · Gated private parking & free grocery drop",
+    "excerpt": "Step off the Portsmouth–Caen ferry into quiet Normandy countryside in just 25 minutes—with gated parking and your E.Leclerc Drive groceries already chilled in the fridge.",
+    "image": "/assets/photos/normandie/panier-courses.webp",
+    "imageAlt": "Fresh groceries from E.Leclerc Drive waiting in the cottage before arrival",
+    "recommendedGites": ["le-ranch", "l-ecrin", "le-cottage"]
+  },
+  {
+    "slug": "group-accommodation-normandy-caen",
+    "url": "/en/stays/group-accommodation-normandy-caen/",
+    "title": "Private hire of 2 or 3 cottages near Caen (10 to 15 guests)",
+    "shortTitle": "Group & family hire (10–15 guests)",
+    "duration": "Group stay",
+    "audience": "Extended family reunions & quiet multi-household stays (no parties)",
+    "access": "Up to 260 m² combined · 3 independent houses on one 18th-century estate",
+    "excerpt": "Bring up to 15 guests together on one peaceful estate while keeping everyone's own independent house, kitchen, and private terrace just 10 min from Caen.",
+    "image": "/assets/photos/le-cottage/gite-le-cottage-05.webp",
+    "imageAlt": "Caen stone facade and private terrace of Le Cottage at Le Clos de Baron-sur-Odon",
+    "recommendedGites": ["le-cottage", "l-ecrin", "le-ranch"]
+  }
+]

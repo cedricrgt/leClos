@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+translationKey: legal
+title: "Legal Notice | Le Clos de Baron-sur-Odon"
+description: "Mandatory legal notice for Le Clos de Baron-sur-Odon: operator, SIRET registration, o2switch hosting, and intellectual property."
+breadcrumbs:
+  - label: "Legal Notice"
+permalink: "/en/legal-notice/index.html"
+hero:
+  image: "/assets/photos/hero.webp"
+  alt: "Le Clos de Baron-sur-Odon, 18th-century Normandy estate with three 4-star cottages"
+  badge: "Regulatory information · French LCEN"
+  title: "Legal Notice"
+  credit: "Le Clos de Baron-sur-Odon, 1 ter route de Cheux, 14210 Baron-sur-Odon, France."
+---
+
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section">
+  <div class="container legal-prose">
+    <h2>1. Website Publisher</h2>
+    <p>
+      The website <strong>{{ site.url }}</strong> is published by <strong>{{ site.legalOperator }}</strong> (sole proprietorship — furnished holiday accommodation <em>{{ site.name }}</em>).
+    </p>
+    <ul>
+      <li><strong>Address:</strong> {{ site.address.street }}, {{ site.address.postalCode }} {{ site.address.city }}, France</li>
+      <li><strong>Email:</strong> <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a></li>
+      <li><strong>SIRET:</strong> {% if site.siret %}{{ site.siret }}{% else %}<em>Pending registration (to be completed before launch)</em>{% endif %}</li>
+      <li><strong>Publication Director:</strong> {{ site.legalOperator }}</li>
+    </ul>
+
+    <h2>2. Hosting Provider</h2>
+    <p>
+      The website is hosted in France by <strong>{{ site.hostProvider.name }}</strong> ({{ site.hostProvider.legalForm }}, {{ site.hostProvider.address }} · SIRET {{ site.hostProvider.siret }} · {{ site.hostProvider.rcs }} · Phone: {{ site.hostProvider.phone }} · <a href="{{ site.hostProvider.url }}" rel="noopener">{{ site.hostProvider.url }}</a>).
+    </p>
+
+    <h2>3. Intellectual Property</h2>
+    <p>
+      All texts, photographs, logos (including the Celadon Barn Owl emblem), and layouts on this site are the exclusive property of {{ site.name }} or used under verified free licences (specifically identified regional Normandy photos). Any unauthorised reproduction is prohibited.
+    </p>
+  </div>
+</section>

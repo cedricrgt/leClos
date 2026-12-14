@@ -1,0 +1,81 @@
+---
+layout: layouts/guide.njk
+translationKey: stay-family
+title: "Family Break Caen & D-Day Landing Beaches | Le Clos"
+description: "3-day family itinerary from Baron-sur-Odon: Festyland (8 min), Caen Memorial (15 min), Arromanches (30 min), horses in the garden, and free E.Leclerc Drive grocery drop."
+h1: "Family break near Caen and the D-Day Beaches: 3-day itinerary"
+ogImage: "/assets/photos/le-cottage/gite-le-cottage-01.webp"
+breadcrumbs:
+  - label: "Stay Guides"
+    url: "/en/stays/"
+  - label: "Family break near Caen"
+recommendedGites:
+  - le-cottage
+  - l-ecrin
+faq:
+  - q: "Which cottage is best for a family with young children?"
+    a: "L'Écrin (65 m², 2 separate upstairs bedrooms with baby safety gates and high chair) suits families of 4. Le Cottage (140 m², up to 9 guests) adds a foosball lounge, spa bath, and 48 m² enclosed garden."
+  - q: "Are there outdoor play areas on the estate?"
+    a: "Yes. Children have access to the shared garden with trampoline, swing set, and table tennis—right across from the neighbouring horse paddocks."
+  - q: "How does the free E.Leclerc Drive grocery service work?"
+    a: "Place your online grocery order at E.Leclerc Drive Ifs before setting off. Stéphanie & Cyril collect and put everything away in your fridge and cupboards before your 4:00 PM check-in."
+hero:
+  image: "/assets/photos/le-cottage/gite-le-cottage-01.webp"
+  alt: "Family picnic table facing the horses at Le Clos de Baron-sur-Odon"
+  badge: "Family itinerary · 4 to 9 guests · Free grocery drop"
+  credit: "Le Cottage private terrace facing the Écuries de l'Odon horses, Baron-sur-Odon."
+  summary: "Travelling with children is easier without long daily drives or a supermarket run on the first evening. From Baron-sur-Odon, you can alternate D-Day sites, theme park fun and quiet late afternoons facing the horses."
+  synthesis:
+    - dt: "Ideal for"
+      dd: "Long weekend or family holiday week"
+    - dt: "Group"
+      dd: "Families & multi-generational groups (4 to 9 guests)"
+    - dt: "Getting here"
+      dd: "25 min from Ouistreham ferry · 15 min from Caen station · 2h20 from Paris"
+    - dt: "Parent perk"
+      dd: "E.Leclerc Drive groceries put away for free before 4:00 PM"
+permalink: "/en/stays/family-weekend-caen-dday-beaches/index.html"
+---
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section">
+  <div class="container guide-prose">
+
+    <article class="day-card">
+      <span class="space-tag">Day 1 · Arrival, horses &amp; stress-free evening</span>
+      <h3>Drop your bags and let the kids meet the horses</h3>
+      <p>
+        Arrive from the <strong>Ouistreham ferry (25 min)</strong> or the A13/A84 motorway. Your E.Leclerc Drive groceries are already chilled in the fridge, beds are made, and children can head straight to the shared garden (trampoline, swing set, table tennis) beside the Écuries de l'Odon horses.
+      </p>
+    </article>
+
+    <article class="day-card">
+      <span class="space-tag">Day 2 · Arromanches, D-Day Coast &amp; Family Beach</span>
+      <h3>Mulberry Harbour &amp; coastal ice cream</h3>
+      <p>
+        Head north through quiet country lanes to <strong>Arromanches-les-Bains (25–30 min)</strong> to see the Mulberry harbour caissons at low tide, or stop at Sword and Juno Beach. Back at the cottage in the late afternoon, fire up the private terrace barbecue while kids play in the enclosed garden.
+      </p>
+    </article>
+
+    <article class="day-card">
+      <span class="space-tag">Day 3 · Festyland (8 min) or Caen Castle &amp; Memorial</span>
+      <h3>Choose between Viking rides or living history</h3>
+      <p>
+        Just 8 minutes away in Bretteville-sur-Odon, <strong>Festyland</strong> offers a full day of family rides for younger and older children alike. Alternatively, explore <strong>Caen Castle</strong> and the <strong>Caen Memorial</strong> (15 min) before an easy return to the ferry or motorway.
+      </p>
+    </article>
+
+    {% set ctaTitle = "Pick your family cottage near Caen" %}
+    {% include "partials/cta-gite.njk" %}
+
+    <h2>Family stay FAQ</h2>
+    {% for item in faq %}
+    <details class="faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <div class="faq-answer">
+        <p>{{ item.a }}</p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>

@@ -3,14 +3,24 @@ permalink: "/sitemap.xml"
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {%- for item in collections.all %}
   {%- if item.url and not item.data.eleventyExcludeFromCollections %}
+  {%- set alternates = collections.all | getAlternates(item.data.translationKey) %}
   <url>
     <loc>{{ item.url | absoluteUrl(site.url) }}</loc>
     <lastmod>{{ item.date | isoDate }}</lastmod>
-    <changefreq>{% if item.url == "/" %}weekly{% elif item.url.startsWith("/gites/") %}monthly{% elif item.url.startsWith("/sejours/") %}monthly{% else %}yearly{% endif %}</changefreq>
-    <priority>{% if item.url == "/" %}1.0{% elif item.url.startsWith("/gites/") %}0.9{% elif item.url == "/reservation/" %}0.9{% elif item.url.startsWith("/sejours/") %}0.8{% elif item.url == "/conciergerie-services/" or item.url == "/autour-du-clos/" or item.url == "/contact/" %}0.7{% else %}0.3{% endif %}</priority>
+    <changefreq>{% if item.url == "/" or item.url == "/en/" %}weekly{% elif item.url.startsWith("/gites/") or item.url.startsWith("/en/cottages/") or item.url.startsWith("/sejours/") or item.url.startsWith("/en/stays/") %}monthly{% else %}yearly{% endif %}</changefreq>
+    <priority>{% if item.url == "/" or item.url == "/en/" %}1.0{% elif item.url.startsWith("/gites/") or item.url.startsWith("/en/cottages/") or item.url == "/reservation/" or item.url == "/en/booking/" %}0.9{% elif item.url.startsWith("/sejours/") or item.url.startsWith("/en/stays/") %}0.8{% elif item.url == "/conciergerie-services/" or item.url == "/en/concierge-services/" or item.url == "/autour-du-clos/" or item.url == "/en/around-le-clos/" or item.url == "/contact/" or item.url == "/en/contact/" %}0.7{% else %}0.3{% endif %}</priority>
+    {%- if alternates and alternates.length > 1 %}
+      {%- for alt in alternates %}
+        {%- set altLoc = locales[alt.lang] or locales.fr %}
+    <xhtml:link rel="alternate" hreflang="{{ altLoc.hreflang }}" href="{{ alt.url | absoluteUrl(site.url) }}"/>
+      {%- endfor %}
+      {%- set xDefaultUrl = collections.all | findAlternateUrl(item.data.translationKey, 'fr', '/') %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ xDefaultUrl | absoluteUrl(site.url) }}"/>
+    {%- endif %}
   </url>
   {%- endif %}
 {%- endfor %}

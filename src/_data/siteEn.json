@@ -1,0 +1,48 @@
+{
+  "name": "Le Clos de Baron-sur-Odon",
+  "shortName": "Le Clos",
+  "tagline": "4★ Holiday Cottages · Odon Valley, Normandy",
+  "url": "https://www.leclosdebaronsurodon.com",
+  "locale": "en_GB",
+  "lang": "en",
+  "hosts": "Stéphanie & Cyril",
+  "legalOperator": "Stéphanie Pottier-Ragot",
+  "rules": {
+    "checkin": "4:00 PM – 9:00 PM",
+    "checkout": "7:00 AM – 10:00 AM",
+    "checkinIso": "16:00",
+    "checkoutIso": "10:00",
+    "cancellation": "Free cancellation up to 14 days before arrival (see Booking Terms)",
+    "priceRange": "€145 – €240 / night",
+    "paymentAccepted": "Credit/Debit Card, SEPA Bank Transfer, PayPal",
+    "petsAllowed": false,
+    "smokingAllowed": false,
+    "partiesAllowed": false
+  },
+  "reviews": [
+    {
+      "author": "David",
+      "initials": "D",
+      "source": "Verified Booking.com review · France",
+      "quote": "We really loved the hosts' warm welcome—they are genuinely kind. Very pleasant stay, spotless accommodation, and a wonderful shower. Right next to the horses too. Highly recommended…"
+    },
+    {
+      "author": "Florian",
+      "initials": "F",
+      "source": "Verified Booking.com review · France",
+      "quote": "Everything was perfect: charming and welcoming host, spotless cottage, peaceful and pleasant setting. Great local dining recommendations."
+    },
+    {
+      "author": "Mélanie Lacasse",
+      "initials": "ML",
+      "source": "Google Review · May stay",
+      "quote": "What a peaceful haven, steeped in history. We had a wonderful stay in this lovely, well-equipped cottage…"
+    },
+    {
+      "author": "Riviere",
+      "initials": "R",
+      "source": "Verified Booking.com review · France",
+      "quote": "A hidden gem! 7 nights as a family of four, we loved it. Modern, spacious cottage in peaceful countryside just 15 minutes from Caen."
+    }
+  ]
+}

@@ -50,5 +50,31 @@
     "image": "/assets/photos/le-ranch/gite-le-ranch-07.webp",
     "imageAlt": "Table face aux chevaux dans le gîte Le Ranch au Clos de Baron-sur-Odon",
     "recommendedGites": ["le-ranch", "l-ecrin"]
+  },
+  {
+    "slug": "gite-proche-ferry-ouistreham-caen",
+    "url": "/sejours/gite-proche-ferry-ouistreham-caen/",
+    "title": "Gîte proche du ferry d'Ouistreham (Portsmouth–Caen) : étape à 25 min",
+    "shortTitle": "Arrivée par le ferry d'Ouistreham",
+    "duration": "Ferry & UK",
+    "audience": "Voyageurs arrivant par Brittany Ferries (Portsmouth–Ouistreham)",
+    "access": "25 min du terminal ferry d'Ouistreham · Parking privé clos & Drive rangé",
+    "excerpt": "Rejoignez le calme de Baron-sur-Odon en 25 min depuis le port d'Ouistreham, avec parking privé sécurisé et vos courses E.Leclerc Drive déjà rangées dans le frigo.",
+    "image": "/assets/photos/normandie/panier-courses.webp",
+    "imageAlt": "Panier de produits frais préparé par E.Leclerc Drive avant l'arrivée au Clos",
+    "recommendedGites": ["le-ranch", "l-ecrin", "le-cottage"]
+  },
+  {
+    "slug": "privatisation-groupe-normandie-caen",
+    "url": "/sejours/privatisation-groupe-normandie-caen/",
+    "title": "Privatiser 2 ou 3 gîtes près de Caen (10 à 15 personnes) au calme",
+    "shortTitle": "Privatisation groupe & famille (10–15 pers.)",
+    "duration": "En groupe",
+    "audience": "Réunions de famille & multi-foyers (hors fêtes et EVG/EVJF)",
+    "access": "Jusqu'à 260 m² cumulés · 3 maisons indépendantes sur un même clos",
+    "excerpt": "Réunissez jusqu'à 15 voyageurs sur un même domaine tout en gardant chacun sa maison, sa cuisine et sa terrasse privative, à 10 min de Caen.",
+    "image": "/assets/photos/le-cottage/gite-le-cottage-05.webp",
+    "imageAlt": "Façade en pierre de Caen et terrasse privative du Cottage au Clos de Baron-sur-Odon",
+    "recommendedGites": ["le-cottage", "l-ecrin", "le-ranch"]
   }
 ]

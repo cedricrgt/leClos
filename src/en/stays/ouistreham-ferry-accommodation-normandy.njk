@@ -1,0 +1,82 @@
+---
+layout: layouts/guide.njk
+translationKey: stay-ferry
+title: "Holiday Cottages near Ouistreham Ferry | Le Clos"
+description: "25 min from Portsmouth–Ouistreham ferry port: 3 4★ cottages in Baron-sur-Odon with gated parking, locked motorcycle shed, and E.Leclerc Drive groceries put away for free."
+h1: "Holiday cottages near Ouistreham Ferry (Portsmouth–Caen): 25 min from port"
+ogImage: "/assets/photos/normandie/pegasus-bridge.webp"
+breadcrumbs:
+  - label: "Stay Guides"
+    url: "/en/stays/"
+  - label: "Ouistreham Ferry stopover"
+recommendedGites:
+  - le-ranch
+  - l-ecrin
+  - le-cottage
+faq:
+  - q: "How long is the drive from Ouistreham ferry terminal to Le Clos?"
+    a: "About 25 minutes via the Caen ring road and A84 motorway (Baron-sur-Odon exit), avoiding coastal town traffic."
+  - q: "What if our ferry from Portsmouth arrives late in the evening?"
+    a: "Standard check-in is 4:00 PM – 9:00 PM. Just let Stéphanie & Cyril know your ferry schedule in advance so they can arrange key handover and have your groceries chilled."
+  - q: "Is there secure parking for a loaded car or motorcycles?"
+    a: "Yes. The estate has gated private parking on site plus a shared locked shed for motorcycles and bicycles."
+hero:
+  image: "/assets/photos/normandie/pegasus-bridge.webp"
+  alt: "Pegasus Bridge in Bénouville, on the Caen canal leading to Ouistreham ferry port"
+  badge: "Portsmouth–Ouistreham ferry · 25 min from Le Clos"
+  credit: "Pegasus Bridge in Bénouville, on the canal linking Caen to Ouistreham port · Photo: Rundvald (Public Domain)."
+  summary: "Stepping off the ferry shouldn't mean rushing to a supermarket or worrying about street parking. Just 25 minutes from Ouistreham port, you arrive to quiet countryside, gated parking and groceries already in the fridge."
+  synthesis:
+    - dt: "Ideal for"
+      dd: "First stop after the crossing or a week-long Normandy base"
+    - dt: "Group"
+      dd: "UK & Irish travellers, families, motorcyclists"
+    - dt: "Getting here"
+      dd: "25 min from Brittany Ferries Ouistreham terminal · 15 min from Caen Memorial"
+    - dt: "On arrival"
+      dd: "Gated parking, locked moto shed, free E.Leclerc Drive grocery drop"
+permalink: "/en/stays/ouistreham-ferry-accommodation-normandy/index.html"
+---
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section">
+  <div class="container guide-prose">
+    <p>
+      <strong>Caen-Ouistreham port</strong> (Brittany Ferries from Portsmouth) is just <strong>25 minutes</strong> from Le Clos de Baron-sur-Odon via dual carriageway. You bypass port congestion while staying within 25–35 minutes of all D-Day Landing Beaches and Bayeux.
+    </p>
+
+    <article class="day-card">
+      <span class="space-tag">Zero Arrival Hassle</span>
+      <h3>Your E.Leclerc Drive groceries picked up and put away for free</h3>
+      <p>
+        After a Channel crossing, the last thing you want is a supermarket run. Order online at <strong>E.Leclerc Drive Ifs</strong> before leaving the UK: Stéphanie &amp; Cyril collect your order and stock your cottage fridge and cupboards before you arrive.
+      </p>
+      {% set panDim = photosMeta['/assets/photos/normandie/panier-courses.webp'] %}
+      <figure class="guide-figure">
+        <img src="/assets/photos/normandie/panier-courses.webp" alt="Fresh groceries from E.Leclerc Drive waiting in the cottage before arrival" loading="lazy" decoding="async" width="{{ panDim.width }}" height="{{ panDim.height }}">
+        <figcaption>Free grocery drop: arrive to a stocked fridge after your ferry crossing.</figcaption>
+      </figure>
+    </article>
+
+    <article class="day-card">
+      <span class="space-tag">Cars, Motorcycles &amp; Bicycles</span>
+      <h3>Gated private parking and locked two-wheeler shed</h3>
+      <p>
+        Whether you travel by loaded family car, touring motorcycle, or bicycle, you park inside the estate's gated grounds, with a locked shed available overnight for two-wheelers.
+      </p>
+    </article>
+
+    {% set ctaTitle = "Book your cottage 25 min from Ouistreham Ferry" %}
+    {% include "partials/cta-gite.njk" %}
+
+    <h2>Ouistreham ferry travellers FAQ</h2>
+    {% for item in faq %}
+    <details class="faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <div class="faq-answer">
+        <p>{{ item.a }}</p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>

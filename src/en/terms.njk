@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+translationKey: terms
+title: "Booking Terms & Consumer Mediation | Le Clos"
+description: "Booking terms and conditions for Le Clos de Baron-sur-Odon 4★ holiday cottages: direct booking, deposit, house rules, and MTV consumer mediation."
+breadcrumbs:
+  - label: "Booking Terms"
+permalink: "/en/terms/index.html"
+hero:
+  image: "/assets/photos/le-cottage/gite-le-cottage-05.webp"
+  alt: "Caen stone facade and private terrace of Le Cottage at Le Clos de Baron-sur-Odon"
+  badge: "Seasonal rental · 4★ Holiday Cottages"
+  title: "Booking Terms & Consumer Mediation"
+  credit: "Le Cottage, one of the three 4-star holiday cottages at Le Clos de Baron-sur-Odon."
+---
+
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section">
+  <div class="container legal-prose">
+    <p><em>Note: This English summary is provided for convenience. In the event of any discrepancy or dispute, the <a href="/cgv/">French version of the Terms &amp; Conditions</a> shall prevail.</em></p>
+
+    <h2>1. Direct Booking &amp; Payment</h2>
+    <p>
+      Rates shown on <strong>{{ site.url }}</strong> are direct owner rates with no third-party platform fees. A booking becomes final once the rental contract is signed and the deposit (30% of the stay total) is received, with the remaining balance payable before arrival according to the contract schedule. Accepted methods: credit/debit card, SEPA bank transfer, and PayPal.
+    </p>
+
+    <h2>2. Check-in, Check-out &amp; House Rules</h2>
+    <ul>
+      <li><strong>Check-in:</strong> {{ siteEn.rules.checkin }} (please notify Stéphanie &amp; Cyril in advance if arriving late off the ferry).</li>
+      <li><strong>Check-out:</strong> {{ siteEn.rules.checkout }}.</li>
+      <li><strong>Quiet &amp; Peaceful Estate:</strong> Strictly non-smoking indoors; pets are not permitted; parties, loud gatherings, and stag/hen parties are strictly prohibited.</li>
+    </ul>
+
+    <h2>3. Cancellation &amp; Right of Withdrawal</h2>
+    <p>
+      Under Article L221-28 12° of the French Consumer Code, the 14-day statutory right of withdrawal does not apply to accommodation services provided on a specific date or period. Contractual cancellation terms (free cancellation up to 14 days prior to arrival) are stated in your booking contract.
+    </p>
+
+    <h2>4. Consumer Mediation</h2>
+    <p>
+      In accordance with French consumer law, after contacting {{ site.name }} in writing without a satisfactory response within 60 days, guests may refer the matter free of charge to <strong>{{ site.mediator.name }}</strong> ({{ site.mediator.address }} · <a href="{{ site.mediator.url }}" rel="noopener">{{ site.mediator.url }}</a>).
+    </p>
+  </div>
+</section>

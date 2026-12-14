@@ -1,0 +1,80 @@
+---
+layout: layouts/guide.njk
+translationKey: stay-group
+title: "Group Holiday Cottages near Caen (10–15 Guests) | Le Clos"
+description: "Hire 2 or 3 independent 4★ cottages in Baron-sur-Odon (up to 260 m², 12–15 guests) for quiet multi-generational family reunions near Caen & D-Day Beaches."
+h1: "Private hire of 2 or 3 cottages near Caen (10–15 guests): quiet family stays"
+ogImage: "/assets/photos/le-cottage/gite-le-cottage-03.webp"
+breadcrumbs:
+  - label: "Stay Guides"
+    url: "/en/stays/"
+  - label: "Group hire (10–15 guests)"
+recommendedGites:
+  - le-cottage
+  - l-ecrin
+  - le-ranch
+faq:
+  - q: "How many guests can stay when booking the entire estate?"
+    a: "Combining Le Cottage (up to 9 guests), L'Écrin (4 guests), and Le Ranch (2–4 guests) accommodates 12 to 15 guests comfortably across 3 independent houses (260 m² total)."
+  - q: "Are parties, loud celebrations, or stag/hen dos allowed?"
+    a: "No. Le Clos de Baron-sur-Odon is a peaceful residential estate facing horse paddocks: loud parties, late-night events, and stag/hen groups are strictly prohibited."
+  - q: "How do we request a quote for 2 or 3 cottages together?"
+    a: "Use our contact form or booking page with your dates and group size (adults and children): Stéphanie & Cyril reply within 24 hours with a tailored direct quote without platform fees."
+hero:
+  image: "/assets/photos/le-cottage/gite-le-cottage-03.webp"
+  alt: "Large oak dining table in Le Cottage for family meals at Le Clos de Baron-sur-Odon"
+  badge: "Groups & families · Up to 260 m² on one estate"
+  credit: "Le Cottage dining room (140 m²), the central house when hiring the whole estate."
+  summary: "Bring grandparents, parents and children together without sacrificing anyone's peace: hire 2 or 3 independent 4★ cottages facing the horses, 10 minutes from Caen."
+  synthesis:
+    - dt: "Ideal for"
+      dd: "Family reunion, quiet anniversary, multi-household stay"
+    - dt: "Capacity"
+      dd: "12 to 15 guests in 3 independent houses (260 m² combined)"
+    - dt: "Getting here"
+      dd: "10 min from Caen · 25 min from Ouistreham ferry · 2h20 from Paris"
+    - dt: "House rule"
+      dd: "Quiet stays only: no parties, no stag or hen groups"
+permalink: "/en/stays/group-accommodation-normandy-caen/index.html"
+---
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section">
+  <div class="container guide-prose">
+    <p>
+      Finding accommodation for <strong>10 to 15 guests in Normandy</strong> often forces a trade-off between a noisy bunkhouse and scattered hotel rooms. At <strong>Le Clos de Baron-sur-Odon</strong>, you share up to <strong>260 m²</strong> on one peaceful estate while giving each household its own house, kitchen, and private terrace.
+    </p>
+
+    <article class="day-card">
+      <span class="space-tag">Tailored Layout</span>
+      <h3>Le Cottage for shared meals, L'Écrin &amp; Le Ranch for quiet retreat</h3>
+      <p>
+        <strong>Le Cottage (140 m², up to 9 guests)</strong> serves naturally as your main gathering house with its large ground-floor dining room, attic bar &amp; foosball lounge, spa bath, and 48 m² private garden. Steps away, <strong>L'Écrin (65 m², 2 bedrooms)</strong> and <strong>Le Ranch (55 m², ground-floor)</strong> offer independent space for grandparents or another family.
+      </p>
+    </article>
+
+    <article class="day-card">
+      <span class="space-tag">Essential House Rule</span>
+      <h3>Designed for peaceful family gatherings (no parties or stag/hen dos)</h3>
+      <p>
+        Group hire is reserved exclusively for <strong>quiet multi-generational family stays</strong>. To respect neighbours and the neighbouring horses, all cottages are non-smoking indoors, pet-free, and strictly exclude parties or stag/hen events.
+      </p>
+      <p style="margin-block-start:1rem;">
+        <a href="/en/contact/" class="btn btn-primary">Request a group quote (2 or 3 cottages)</a>
+      </p>
+    </article>
+
+    {% set ctaTitle = "The 3 combinable cottages at Le Clos" %}
+    {% include "partials/cta-gite.njk" %}
+
+    <h2>Group hire FAQ</h2>
+    {% for item in faq %}
+    <details class="faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <div class="faq-answer">
+        <p>{{ item.a }}</p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>

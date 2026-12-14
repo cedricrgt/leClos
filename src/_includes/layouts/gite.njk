@@ -1,7 +1,10 @@
 {% extends "layouts/base.njk" %}
+{% set curLang = lang or site.lang or 'fr' %}
+{% set loc = locales[curLang] or locales.fr %}
+{% set gitesList = gitesEn if curLang == 'en' else gites %}
 
 {% block headExtra %}
-  {% for g in gites %}
+  {% for g in gitesList %}
     {% if g.id == giteId %}
   <!-- Données structurées Schema.org VacationRental dédié -->
   <script type="application/ld+json">
@@ -10,6 +13,7 @@
     "@type": "VacationRental",
     "@id": "{{ g.url | absoluteUrl(site.url) }}#vacation-rental",
     "name": "{{ g.name }} · {{ site.name }}",
+    "inLanguage": "{{ loc.inLanguage }}",
     "description": {{ g.summary | dump | safe }},
     "url": "{{ g.url | absoluteUrl(site.url) }}",
     "image": [

@@ -16,9 +16,9 @@
   RewriteRule ^quoi-faire-a-proximite-du-gite/?$ /autour-du-clos/ [R=301,L]
   RewriteRule ^(mon-compte|my-account)/?$ / [R=301,L]
 
-  # 3. Désindexation propre des fausses routes multilingues ConveyThis non traduites
-  # (À supprimer uniquement lorsqu'une vraie version anglaise traduite humainement existera)
-  RewriteRule ^(en|es|de)(/.*)?$ / [R=301,L]
+  # 3. Désindexation propre des fausses routes multilingues ConveyThis non encore traduites
+  # (/en/ est désormais actif ; /es/ et /de/ restent redirigés tant qu'ils ne sont pas traduits)
+  RewriteRule ^(es|de)(/.*)?$ / [R=301,L]
 </IfModule>
 
 <IfModule mod_headers.c>

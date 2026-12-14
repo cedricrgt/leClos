@@ -3,6 +3,35 @@
 
   /* 0. Sélecteur de photo d'ambiance du Hero + Visionneuse plein écran <dialog> (Accueil & Fiches Gîtes) */
   const BASE = (document.body.dataset.base || "/").replace(/\/?$/, "/");
+  const LANG = document.body.dataset.lang === "en" ? "en" : "fr";
+  const JS_I18N = {
+    fr: {
+      discover: "Découvrir",
+      previewAlt: (name) => `Aperçu du gîte ${name}`,
+      nightsEstimate: (n) => `${n} nuit${n > 1 ? "s" : ""} · Estimation indicative`,
+      nightsRate: (n, p) => `${n} nuit${n > 1 ? "s" : ""} × ${p},00 €`,
+      totalDueFull: "Total à régler (100 %)",
+      depositDue: "Acompte estimé (30 %)",
+      fullNote: "Règlement intégral sans autre prélèvement avant votre arrivée.",
+      depositNote: (bal) => `Solde de ${bal} à régler avant l'arrivée selon les modalités du contrat.`,
+      calTitle: (name) => `Aperçu tarifaire · ${name}`,
+      bookingThanks: (guest, unit, n) => `Merci ${guest}. Votre demande de pré-réservation pour ${unit} (${n} nuits) a bien été préparée en mode pré-production (le module de paiement Stripe / bancaire sera branché lors de la mise en ligne définitive).`,
+      contactDemo: "Merci pour votre message. En environnement local de pré-production, l'envoi SMTP est désactivé ; sur o2switch, votre message sera transmis directement à Stéphanie & Cyril.",
+    },
+    en: {
+      discover: "Explore",
+      previewAlt: (name) => `Preview of ${name}`,
+      nightsEstimate: (n) => `${n} night${n > 1 ? "s" : ""} · Indicative estimate`,
+      nightsRate: (n, p) => `${n} night${n > 1 ? "s" : ""} × €${p}.00`,
+      totalDueFull: "Total due (100%)",
+      depositDue: "Estimated deposit (30%)",
+      fullNote: "Full payment with no further charge before arrival.",
+      depositNote: (bal) => `Remaining balance of ${bal} due before arrival as per booking terms.`,
+      calTitle: (name) => `Rate preview · ${name}`,
+      bookingThanks: (guest, unit, n) => `Thank you ${guest}. Your pre-booking request for ${unit} (${n} nights) has been prepared in pre-production mode (online card/Stripe payment will be connected at launch).`,
+      contactDemo: "Thank you for your message. In local preview mode, SMTP sending is disabled; on o2switch production, your message is sent directly to Stéphanie & Cyril.",
+    },
+  }[LANG];
   const heroMainImg = document.querySelector("[data-hero-main-img]");
   const heroThumbs = Array.from(document.querySelectorAll("[data-hero-thumb]"));
   let activeHeroPath = heroThumbs[0]?.dataset.imgPath || "assets/photos/hero.webp";
@@ -75,7 +104,7 @@
         if (lbCounter) lbCounter.textContent = `${currentIndex + 1} / ${filteredSlides.length}`;
         if (lbCta && slide.url) {
           lbCta.href = `${BASE}${slide.url.replace(/^\/+/, "")}`;
-          lbCta.textContent = `${slide.ctaLabel || "Découvrir"} →`;
+          lbCta.textContent = `${slide.ctaLabel || JS_I18N.discover} →`;
         }
       };
 
@@ -234,7 +263,7 @@
     if (params.get("checkout") && checkoutInput) checkoutInput.value = params.get("checkout");
 
     const formatEuro = (val) =>
-      val.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+      val.toLocaleString(LANG === "en" ? "en-GB" : "fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 
     const getNights = () => {
       if (!checkinInput || !checkoutInput || !checkinInput.value || !checkoutInput.value) return 3;
@@ -268,24 +297,24 @@
 
       if (sumImg) {
         sumImg.src = unit.photo;
-        sumImg.alt = `Aperçu du gîte ${unit.name}`;
+        sumImg.alt = JS_I18N.previewAlt(unit.name);
       }
       if (sumTitle) sumTitle.textContent = unit.name;
       if (sumDates) {
-        sumDates.textContent = `${nights} nuit${nights > 1 ? "s" : ""} · Estimation indicative`;
+        sumDates.textContent = JS_I18N.nightsEstimate(nights);
       }
-      if (sumNightLabel) sumNightLabel.textContent = `${nights} nuit${nights > 1 ? "s" : ""} × ${unit.price},00 €`;
+      if (sumNightLabel) sumNightLabel.textContent = JS_I18N.nightsRate(nights, unit.price);
       if (sumNightVal) sumNightVal.textContent = formatEuro(stayTotal);
       if (sumPlatterRow) sumPlatterRow.hidden = !hasPlatter;
       if (sumDueLabel) {
-        sumDueLabel.textContent = schedule === "full" ? "Total à régler (100 %)" : "Acompte estimé (30 %)";
+        sumDueLabel.textContent = schedule === "full" ? JS_I18N.totalDueFull : JS_I18N.depositDue;
       }
       if (sumDueVal) sumDueVal.textContent = formatEuro(dueNow);
       if (sumDueNote) {
         sumDueNote.textContent =
           schedule === "full"
-            ? "Règlement intégral sans autre prélèvement avant votre arrivée."
-            : `Solde de ${formatEuro(total - dueNow)} à régler avant l'arrivée selon les modalités du contrat.`;
+            ? JS_I18N.fullNote
+            : JS_I18N.depositNote(formatEuro(total - dueNow));
       }
 
       // Mise à jour des prix affichés dans l'aperçu calendrier
@@ -293,7 +322,7 @@
         el.textContent = `${unit.price} €`;
       });
       const calTitle = document.querySelector("[data-cal-title]");
-      if (calTitle) calTitle.textContent = `Aperçu tarifaire · ${unit.name}`;
+      if (calTitle) calTitle.textContent = JS_I18N.calTitle(unit.name);
     };
 
     const showStep = (step) => {
@@ -363,7 +392,7 @@
         const guestName = bookingForm.querySelector("#guest-name")?.value || "";
         feedbackBox.hidden = false;
         feedbackBox.classList.remove("is-error");
-        feedbackBox.textContent = `Merci ${guestName}. Votre demande de pré-réservation pour ${unit.name} (${getNights()} nuits) a bien été préparée en mode pré-production (le module de paiement Stripe / bancaire sera branché lors de la mise en ligne définitive).`;
+        feedbackBox.textContent = JS_I18N.bookingThanks(guestName, unit.name, getNights());
         feedbackBox.focus();
       }
     });
@@ -385,7 +414,7 @@
         }
         if (feedback) {
           feedback.hidden = false;
-          feedback.textContent = "Merci pour votre message. En environnement local de pré-production, l'envoi SMTP est désactivé ; sur o2switch, votre message sera transmis directement à Stéphanie & Cyril.";
+          feedback.textContent = JS_I18N.contactDemo;
         }
       }
     });

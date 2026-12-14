@@ -8,16 +8,38 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 
+$lang = (($_POST['lang'] ?? 'fr') === 'en') ? 'en' : 'fr';
+$msg = [
+    'fr' => [
+        'method' => 'Méthode non autorisée.',
+        'honeypot' => 'Merci pour votre message.',
+        'rate' => 'Trop de demandes rapprochées. Merci de réessayer dans quelques minutes.',
+        'fields' => 'Merci de vérifier les champs obligatoires (nom, e-mail valide et message).',
+        'bad' => 'Requête invalide.',
+        'fail' => "L'envoi a échoué. Merci d'écrire directement à contact@leclosdebaronsurodon.com.",
+        'ok' => 'Votre message a bien été transmis à Stéphanie & Cyril.',
+    ],
+    'en' => [
+        'method' => 'Method not allowed.',
+        'honeypot' => 'Thank you for your message.',
+        'rate' => 'Too many requests. Please try again in a few minutes.',
+        'fields' => 'Please check all required fields (name, valid email, and message).',
+        'bad' => 'Invalid request.',
+        'fail' => 'Sending failed. Please write directly to contact@leclosdebaronsurodon.com.',
+        'ok' => 'Your message has been sent to Stéphanie & Cyril.',
+    ],
+][$lang];
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['ok' => false, 'message' => 'Méthode non autorisée.']);
+    echo json_encode(['ok' => false, 'message' => $msg['method']]);
     exit;
 }
 
 // 1. Honeypot anti-spam
 if (!empty($_POST['website'])) {
     http_response_code(200);
-    echo json_encode(['ok' => true, 'message' => 'Merci pour votre message.']);
+    echo json_encode(['ok' => true, 'message' => $msg['honeypot']]);
     exit;
 }
 
@@ -36,7 +58,7 @@ if (is_file($rateFile)) {
 }
 if (count($history) >= 5) {
     http_response_code(429);
-    echo json_encode(['ok' => false, 'message' => 'Trop de demandes rapprochées. Merci de réessayer dans quelques minutes.']);
+    echo json_encode(['ok' => false, 'message' => $msg['rate']]);
     exit;
 }
 
@@ -49,20 +71,21 @@ $message = trim((string)($_POST['message'] ?? ''));
 
 if ($name === '' || mb_strlen($name) > 120 || !filter_var($email, FILTER_VALIDATE_EMAIL) || $message === '' || mb_strlen($message) > 4000) {
     http_response_code(422);
-    echo json_encode(['ok' => false, 'message' => 'Merci de vérifier les champs obligatoires (nom, e-mail valide et message).']);
+    echo json_encode(['ok' => false, 'message' => $msg['fields']]);
     exit;
 }
 
 // Protection contre l'injection d'en-têtes SMTP
 if (preg_match('/[\r\n]/', $name) || preg_match('/[\r\n]/', $email)) {
     http_response_code(400);
-    echo json_encode(['ok' => false, 'message' => 'Requête invalide.']);
+    echo json_encode(['ok' => false, 'message' => $msg['bad']]);
     exit;
 }
 
 $to = 'contact@leclosdebaronsurodon.com';
-$subject = '[Le Clos de Baron-sur-Odon] Nouveau message (' . preg_replace('/[^a-zA-Z0-9_-]/', '', $topic) . ')';
-$body = "Nom : {$name}\n"
+$subject = '[Le Clos de Baron-sur-Odon][' . strtoupper($lang) . '] Nouveau message (' . preg_replace('/[^a-zA-Z0-9_-]/', '', $topic) . ')';
+$body = "Langue : " . strtoupper($lang) . "\n"
+      . "Nom : {$name}\n"
       . "E-mail : {$email}\n"
       . "Téléphone : " . ($phone !== '' ? $phone : 'Non renseigné') . "\n"
       . "Objet : {$topic}\n\n"
@@ -77,11 +100,11 @@ $headers = [
 $sent = @mail($to, $subject, $body, implode("\r\n", $headers));
 if (!$sent) {
     http_response_code(500);
-    echo json_encode(['ok' => false, 'message' => "L'envoi a échoué. Merci d'écrire directement à contact@leclosdebaronsurodon.com."]);
+    echo json_encode(['ok' => false, 'message' => $msg['fail']]);
     exit;
 }
 
 $history[] = $now;
 @file_put_contents($rateFile, json_encode($history));
 
-echo json_encode(['ok' => true, 'message' => 'Votre message a bien été transmis à Stéphanie & Cyril.']);
+echo json_encode(['ok' => true, 'message' => $msg['ok']]);

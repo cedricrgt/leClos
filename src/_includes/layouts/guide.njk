@@ -1,4 +1,6 @@
 {% extends "layouts/base.njk" %}
+{% set curLang = lang or site.lang or 'fr' %}
+{% set loc = locales[curLang] or locales.fr %}
 
 {% block headExtra %}
   <!-- Données structurées Schema.org Article + FAQPage -->
@@ -12,7 +14,7 @@
         "headline": {{ h1 | dump | safe }},
         "description": {{ description | dump | safe }},
         "image": "{{ (ogImage or site.defaultOgImage) | absoluteUrl(site.url) }}",
-        "inLanguage": "fr-FR",
+        "inLanguage": "{{ loc.inLanguage }}",
         "datePublished": "{{ datePublished or '2026-12-06' }}",
         "dateModified": "{{ dateModified or '2026-12-06' }}",
         "author": {

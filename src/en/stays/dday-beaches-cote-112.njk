@@ -1,0 +1,98 @@
+---
+layout: layouts/guide.njk
+translationKey: stay-dday
+title: "D-Day Landing Beaches & Hill 112 Guide | Le Clos"
+description: "Practical 2–4 day D-Day guide from Baron-sur-Odon: Hill 112 on foot, Caen Memorial (15 min), Sword, Juno, Arromanches & Omaha Beach (25–35 min)."
+h1: "Visiting the D-Day Beaches & Hill 112: practical guide from a quiet base"
+ogImage: "/assets/photos/normandie/arromanches-mulberry.webp"
+breadcrumbs:
+  - label: "Stay Guides"
+    url: "/en/stays/"
+  - label: "D-Day Beaches & Hill 112"
+recommendedGites:
+  - le-cottage
+  - l-ecrin
+faq:
+  - q: "Why stay in Baron-sur-Odon rather than right on the coast?"
+    a: "Baron-sur-Odon sits right beside the Caen ring road and N13/A84, putting Sword, Juno, Gold/Arromanches, and Omaha Beach within 25–35 minutes while avoiding coastal congestion and hotel crowding."
+  - q: "Can we walk to Hill 112 from the cottages?"
+    a: "Yes. Baron-sur-Odon lies at the foot of historic Hill 112 (Operation Epsom / Jupiter), accessible on foot or within a few minutes' drive."
+  - q: "How far is the Caen Memorial?"
+    a: "About 15 minutes by car, making it an ideal starting point for your D-Day and Battle of Normandy itinerary."
+hero:
+  image: "/assets/photos/normandie/arromanches-mulberry.webp"
+  alt: "Remains of the Mulberry artificial harbour on Arromanches-les-Bains beach in Normandy"
+  badge: "Remembrance tourism · Hill 112 & D-Day Beaches"
+  credit: "Arromanches beach and Mulberry harbour caissons, 30 minutes from Le Clos · Photo: Jebulon (CC0)."
+  summary: "Rushing from one museum to the next wears you out quickly. Staying in Baron-sur-Odon, at the foot of Hill 112, puts every British, Canadian and American sector within 15 to 35 minutes, with countryside silence every evening."
+  synthesis:
+    - dt: "Ideal for"
+      dd: "Short break or a week of visits at your own pace"
+    - dt: "Group"
+      dd: "History enthusiasts, couples and families"
+    - dt: "Getting here"
+      dd: "25 min from Ouistreham ferry · 15 min from Caen station · 2h20 from Paris"
+    - dt: "Parking"
+      dd: "Free gated private parking on site (cars, motorcycles, bicycles)"
+permalink: "/en/stays/dday-beaches-cote-112/index.html"
+---
+{% include "partials/editorial-hero.njk" %}
+
+<section class="section">
+  <div class="container guide-prose">
+
+    <article class="day-card">
+      <span class="space-tag">Day 1 · Caen Memorial &amp; Hill 112</span>
+      <h3>Set the strategic context before heading to the coast</h3>
+      <p>
+        Start at the <strong>Caen Memorial (15 min)</strong> for a clear overview of D-Day and the 100-day Battle of Normandy. In the late afternoon, walk up <strong>Hill 112</strong> straight from Baron-sur-Odon to see the ground fought over between the Odon and Orne rivers.
+      </p>
+    </article>
+
+    <article class="day-card">
+      <span class="space-tag">Day 2 · British &amp; Canadian Sectors</span>
+      <h3>Pegasus Bridge, Sword, Juno &amp; Arromanches</h3>
+      <p>
+        Begin at <strong>Pegasus Bridge</strong> in Bénouville (25 min), continue along <strong>Sword Beach</strong> and the <strong>Juno Beach Centre</strong> in Courseulles-sur-Mer, and finish at <strong>Arromanches</strong> to view the Mulberry artificial harbour remains.
+      </p>
+      <div class="guide-photo-duo">
+        {% set memDim = photosMeta['/assets/photos/normandie/memorial-caen.webp'] %}
+        <figure class="guide-figure">
+          <img src="/assets/photos/normandie/memorial-caen.webp" alt="Historical exhibition at Caen Memorial" loading="lazy" decoding="async" width="{{ memDim.width }}" height="{{ memDim.height }}">
+          <figcaption>Caen Memorial (15 min) · Photo: Andy Li (CC0).</figcaption>
+        </figure>
+        {% set pegDim = photosMeta['/assets/photos/normandie/pegasus-bridge.webp'] %}
+        <figure class="guide-figure">
+          <img src="/assets/photos/normandie/pegasus-bridge.webp" alt="Pegasus Bridge in Bénouville over the Caen canal" loading="lazy" decoding="async" width="{{ pegDim.width }}" height="{{ pegDim.height }}">
+          <figcaption>Pegasus Bridge in Bénouville (25 min) · Photo: Rundvald (Public Domain).</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <span class="space-tag">Day 3 · US Sector &amp; Bayeux</span>
+      <h3>Omaha Beach, Colleville-sur-Mer &amp; Bayeux War Cemetery</h3>
+      <p>
+        Take the N13 dual carriageway (35 min) to <strong>Omaha Beach</strong>, the <strong>Normandy American Cemetery</strong> at Colleville-sur-Mer, and Pointe du Hoc. Stop in <strong>Bayeux</strong> on the return leg to visit the Commonwealth War Cemetery and medieval Tapestry.
+      </p>
+      {% set omaDim = photosMeta['/assets/photos/normandie/omaha-colleville.webp'] %}
+      <figure class="guide-figure">
+        <img src="/assets/photos/normandie/omaha-colleville.webp" alt="Normandy American Cemetery at Colleville-sur-Mer overlooking Omaha Beach" loading="lazy" decoding="async" width="{{ omaDim.width }}" height="{{ omaDim.height }}">
+        <figcaption>Normandy American Cemetery overlooking Omaha Beach (35 min) · Photo: Myrabella (CC BY-SA 3.0).</figcaption>
+      </figure>
+    </article>
+
+    {% set ctaTitle = "Choose your quiet base for a D-Day tour" %}
+    {% include "partials/cta-gite.njk" %}
+
+    <h2>D-Day itinerary FAQ</h2>
+    {% for item in faq %}
+    <details class="faq-item"{% if loop.first %} open{% endif %}>
+      <summary>{{ item.q }}</summary>
+      <div class="faq-answer">
+        <p>{{ item.a }}</p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,44 @@
+{#
+  Hero éditorial de référence, commun à toutes les pages intérieures (hors accueil et fiches gîtes).
+  Données lues dans le frontmatter :
+    hero:
+      image: "/assets/photos/..."      (obligatoire, doit exister dans photosMeta.json)
+      alt: "..."                       (obligatoire)
+      badge: "..."                     (optionnel)
+      title: "..."                     (optionnel, sinon `h1`)
+      credit: "..."                    (optionnel, légende / crédit photo)
+      summary: "..."                   (optionnel, chapô)
+      synthesis: [{ dt, dd }]          (optionnel, synthèse des guides)
+#}
+{% set heroDim = photosMeta[hero.image] %}
+<section class="interior-hero-section">
+  <div class="container">
+    <div class="editorial-hero-banner">
+      <img src="{{ hero.image }}"
+           alt="{{ hero.alt }}"
+           fetchpriority="high"
+           width="{{ heroDim.width or 1200 }}" height="{{ heroDim.height or 800 }}">
+      <div class="editorial-hero-scrim" aria-hidden="true"></div>
+      <div class="editorial-hero-copy">
+        {% if hero.badge %}<span class="hero-badge-pill">{{ hero.badge }}</span>{% endif %}
+        <h1 id="contenu-principal" tabindex="-1">{{ hero.title or h1 }}</h1>
+      </div>
+    </div>
+    {% if hero.credit %}<p class="editorial-hero-credit">{{ hero.credit }}</p>{% endif %}
+    {% if hero.summary %}
+    <p class="gite-hero-summary">
+      {{ hero.summary }}
+    </p>
+    {% endif %}
+    {% if hero.synthesis and hero.synthesis.length %}
+    <dl class="guide-synthesis">
+      {% for row in hero.synthesis %}
+      <div>
+        <dt>{{ row.dt }}</dt>
+        <dd>{{ row.dd }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% endif %}
+  </div>
+</section>

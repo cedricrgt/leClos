@@ -1,4 +1,9 @@
-{% for g in gites %}
+{% set curLang = lang or site.lang or 'fr' %}
+{% set gp = (i18n[curLang] or i18n.fr).gitePage %}
+{% set gitesList = gitesEn if curLang == 'en' else gites %}
+{% set checkinStr = siteEn.rules.checkin if curLang == 'en' else site.rules.checkin %}
+{% set checkoutStr = siteEn.rules.checkout if curLang == 'en' else site.rules.checkout %}
+{% for g in gitesList %}
   {% if g.id == giteId %}
 {% set heroDim = photosMeta[g.heroPhoto] %}
 <section class="interior-hero-section">
@@ -13,14 +18,14 @@
         <button type="button"
                 class="hero-fullscreen-btn"
                 data-gite-lightbox-index="0"
-                aria-label="Voir les {{ g.photos.length }} photos de {{ g.name }} en plein écran">
+                aria-label="{{ gp.viewPhotosAria }} · {{ g.name }}">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 3 21 3 21 9"></polyline>
             <polyline points="9 21 3 21 3 15"></polyline>
             <line x1="21" y1="3" x2="14" y2="10"></line>
             <line x1="3" y1="21" x2="10" y2="14"></line>
           </svg>
-          <span>Voir les {{ g.photos.length }} photos</span>
+          <span>{{ gp.viewPhotosBtn }} {{ g.photos.length }} {{ gp.photosWord }}</span>
         </button>
       </div>
 
@@ -29,13 +34,13 @@
         <h1 id="contenu-principal" tabindex="-1">{{ g.h1 }}</h1>
       </div>
 
-      <aside class="gite-hero-price-card" aria-label="Tarif de {{ g.name }}">
+      <aside class="gite-hero-price-card" aria-label="{{ gp.priceCardAria }} {{ g.name }}">
         <div class="price-line">
-          <span class="price-amount">Dès {{ g.priceFrom }} € <small style="font-size:0.95rem;font-family:var(--font-sans);font-weight:600;">/ nuit</small></span>
-          <span class="price-ota">Jusqu'à {{ g.maxGuests }} pers.</span>
+          <span class="price-amount">{{ gp.fromPrefix }} {{ g.priceFrom }} € <small style="font-size:0.95rem;font-family:var(--font-sans);font-weight:600;">{{ gp.perNight }}</small></span>
+          <span class="price-ota">{{ gp.upToPrefix }} {{ g.maxGuests }} {{ gp.guestsUnit }}</span>
         </div>
-        <a href="/reservation/?unit={{ g.unitKey }}" class="btn btn-forest" style="inline-size:100%;">Réserver {{ g.name }}</a>
-        <a href="/contact/" class="btn btn-outline" style="inline-size:100%;">Poser une question à Stéphanie &amp; Cyril</a>
+        <a href="{{ gp.bookingUrl }}?unit={{ g.unitKey }}" class="btn btn-forest" style="inline-size:100%;">{{ gp.bookCta }} {{ g.name }}</a>
+        <a href="{{ gp.contactUrl }}" class="btn btn-outline" style="inline-size:100%;">{{ gp.askCta }}</a>
       </aside>
     </div>
 
@@ -47,15 +52,15 @@
   <div class="container">
     <div class="gite-drawer-head" style="margin-block-end:1.5rem;">
       <div>
-        <span class="space-tag">Galerie complète · {{ g.photos.length }} photographies officielles</span>
-        <h2>Découvrir {{ g.name }} pièce par pièce</h2>
+        <span class="space-tag">{{ g.photos.length }} · {{ gp.galleryTag }}</span>
+        <h2>{{ gp.galleryHeadingPrefix }} {{ g.name }} {{ gp.galleryHeadingSuffix }}</h2>
       </div>
       <div class="gite-drawer-cta">
         <div>
-          <span class="unit-price-from">Meilleur tarif direct dès</span>
-          <strong class="unit-price-val">{{ g.priceFrom }} € <small>/ nuit</small></strong>
+          <span class="unit-price-from">{{ gp.bestDirectRate }}</span>
+          <strong class="unit-price-val">{{ g.priceFrom }} € <small>{{ gp.perNight }}</small></strong>
         </div>
-        <a href="/reservation/?unit={{ g.unitKey }}" class="btn btn-primary">Vérifier les dates</a>
+        <a href="{{ gp.bookingUrl }}?unit={{ g.unitKey }}" class="btn btn-primary">{{ gp.checkDates }}</a>
       </div>
     </div>
 
@@ -76,7 +81,7 @@
     </div>
 
     <!-- Pellicule des photos suivantes -->
-    <div class="gallery-filmstrip" aria-label="Autres photographies du gîte {{ g.name }}">
+    <div class="gallery-filmstrip" aria-label="{{ gp.otherPhotosAria }} {{ g.name }}">
       {% for photo in g.photos %}
         {% if loop.index > 5 %}
           {% set dim = photosMeta[photo.src] %}
@@ -101,19 +106,19 @@
         "caption": {{ photo.caption | dump | safe }},
         "src": "{{ photo.src | replace('/assets/', 'assets/') }}",
         "alt": {{ photo.alt | dump | safe }},
-        "url": "reservation/?unit={{ g.unitKey }}",
-        "ctaLabel": "Réserver {{ g.name }} (dès {{ g.priceFrom }} €/nuit)"
+        "url": "{{ gp.bookingUrl.slice(1) }}?unit={{ g.unitKey }}",
+        "ctaLabel": "{{ gp.bookCta }} {{ g.name }} ({{ gp.fromPrefix }} {{ g.priceFrom }} €{{ gp.perNight }})"
       }{% if not loop.last %},{% endif %}
       {% endfor %}
     ]
     </script>
 
-    <dialog class="hero-lightbox" data-hero-lightbox aria-label="Galerie photo plein écran · {{ g.name }}">
+    <dialog class="hero-lightbox" data-hero-lightbox aria-label="{{ gp.lightboxAria }} · {{ g.name }}">
       <div class="hero-lightbox-inner">
         <div class="hero-lightbox-bar">
           <span class="hero-lightbox-counter" data-lightbox-counter>1 / {{ g.photos.length }}</span>
-          <button type="button" class="hero-lightbox-close" data-lightbox-close aria-label="Fermer la visionneuse plein écran">
-            ✕ Fermer
+          <button type="button" class="hero-lightbox-close" data-lightbox-close aria-label="{{ gp.lightboxCloseAria }}">
+            {{ gp.lightboxClose }}
           </button>
         </div>
         <figure class="hero-lightbox-figure">
@@ -125,17 +130,17 @@
           </figcaption>
         </figure>
         <div class="hero-lightbox-controls">
-          <button type="button" class="hero-lightbox-nav" data-lightbox-prev aria-label="Photo précédente">← Précédente</button>
-          <a href="/reservation/?unit={{ g.unitKey }}" class="hero-lightbox-cta" data-lightbox-cta>Réserver {{ g.name }} (dès {{ g.priceFrom }} €/nuit) →</a>
-          <button type="button" class="hero-lightbox-nav" data-lightbox-next aria-label="Photo suivante">Suivante →</button>
+          <button type="button" class="hero-lightbox-nav" data-lightbox-prev aria-label="{{ gp.lightboxPrevAria }}">{{ gp.lightboxPrev }}</button>
+          <a href="{{ gp.bookingUrl }}?unit={{ g.unitKey }}" class="hero-lightbox-cta" data-lightbox-cta>{{ gp.bookCta }} {{ g.name }} ({{ gp.fromPrefix }} {{ g.priceFrom }} €{{ gp.perNight }}) →</a>
+          <button type="button" class="hero-lightbox-nav" data-lightbox-next aria-label="{{ gp.lightboxNextAria }}">{{ gp.lightboxNext }}</button>
         </div>
       </div>
     </dialog>
 
     <!-- Répartition des espaces & couchages -->
     <div class="section-header" style="margin-block-start:3rem;">
-      <span class="eyebrow">Répartition des pièces &amp; équipements vérifiés</span>
-      <h2>Tout le confort d'un meublé de tourisme 4 étoiles</h2>
+      <span class="eyebrow">{{ gp.spacesEyebrow }}</span>
+      <h2>{{ gp.spacesHeading }}</h2>
     </div>
     <div class="spaces-grid">
       {% for sp in g.spaces %}
@@ -152,13 +157,13 @@
     </div>
 
     <!-- Règles du domaine -->
-    <div class="house-rules-strip" aria-label="Informations pratiques du séjour">
-      <span class="rule-item"><strong>Arrivée :</strong> {{ site.rules.checkin }}</span>
-      <span class="rule-item"><strong>Départ :</strong> {{ site.rules.checkout }}</span>
-      <span class="rule-item"><strong>Tarif :</strong> À partir de {{ g.priceFrom }} €/nuit</span>
-      <span class="rule-item"><strong>Drive offert :</strong> Courses E.Leclerc d'Ifs rangées avant votre arrivée</span>
-      <span class="rule-item"><span class="rule-badge-restriction">Non-fumeur</span> Logement non-fumeur &amp; sans fêtes</span>
-      <span class="rule-item"><span class="rule-badge-restriction">Sans animaux</span> Animaux non admis</span>
+    <div class="house-rules-strip" aria-label="{{ gp.rulesAria }}">
+      <span class="rule-item"><strong>{{ gp.ruleCheckinLabel }}</strong> {{ checkinStr }}</span>
+      <span class="rule-item"><strong>{{ gp.ruleCheckoutLabel }}</strong> {{ checkoutStr }}</span>
+      <span class="rule-item"><strong>{{ gp.ruleRateLabel }}</strong> {{ gp.fromPrefix }} {{ g.priceFrom }} €{{ gp.perNight }}</span>
+      <span class="rule-item"><strong>{{ gp.ruleDriveLabel }}</strong> {{ gp.ruleDriveValue }}</span>
+      <span class="rule-item"><span class="rule-badge-restriction">{{ gp.ruleNonSmokingBadge }}</span> {{ gp.ruleNonSmokingText }}</span>
+      <span class="rule-item"><span class="rule-badge-restriction">{{ gp.ruleNoPetsBadge }}</span> {{ gp.ruleNoPetsText }}</span>
     </div>
   </div>
 </section>
@@ -167,13 +172,13 @@
 <section class="section section-sand">
   <div class="container">
     <div class="section-header">
-      <span class="eyebrow">Les autres maisons du Clos</span>
-      <h2>Découvrez également nos deux autres gîtes 4 étoiles</h2>
-      <p>Chaque maison dispose de sa propre entrée indépendante et de sa terrasse privative face au jardin.</p>
+      <span class="eyebrow">{{ gp.otherGitesEyebrow }}</span>
+      <h2>{{ gp.otherGitesHeading }}</h2>
+      <p>{{ gp.otherGitesIntro }}</p>
     </div>
 
     <div class="gite-summary-grid" style="grid-template-columns:repeat(auto-fit, minmax(min(100%, 18rem), 1fr));">
-      {% for other in gites %}
+      {% for other in gitesList %}
         {% if other.id != g.id %}
           {% set odim = photosMeta[other.heroPhoto] %}
           <article class="gite-summary-card">
@@ -185,8 +190,8 @@
               <h3>{{ other.name }}</h3>
               <p>{{ other.tagline }}</p>
               <div class="gite-summary-footer">
-                <strong>Dès {{ other.priceFrom }} € / nuit</strong>
-                <a href="{{ other.url }}" class="btn btn-outline">Voir {{ other.name }}</a>
+                <strong>{{ gp.fromPrefix }} {{ other.priceFrom }} € {{ gp.perNight }}</strong>
+                <a href="{{ other.url }}" class="btn btn-outline">{{ gp.viewCta }} {{ other.name }}</a>
               </div>
             </div>
           </article>
